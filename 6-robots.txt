@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ihabjaz0406-stack.github.io/sitemap.xml
