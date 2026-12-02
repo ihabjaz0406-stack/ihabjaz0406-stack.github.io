@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharm Secrets | Tours &amp; Excursions in Sharm El Sheikh</title>
+  <meta name="description" content="Sharm Secrets: snorkeling, Sinai desert safaris and hidden local gems in Sharm El Sheikh. Free cancellation up to 24 hours in advance." />
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#1A2B49',
+              800: '#243B64',
+              700: '#2F4D80',
+            },
+            coral: {
+              500: '#FF5533',
+              600: '#E64422',
+              50: '#FFF2EF',
+            },
+            teal: {
+              600: '#007A87',
+              50: '#E6F5F7',
+            },
+            gold: {
+              500: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tour-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tour-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(26, 43, 73, 0.14);
+    }
+    .tour-card:hover .tour-img { transform: scale(1.05); }
+    .tour-img { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="bg-white text-navy-900 antialiased selection:bg-coral-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC STOREFRONT (SHARM SECRETS)                    -->
+  <!-- ===================================================================== -->
+  <div id="storefront-view">
+
+    <!-- TOP ANNOUNCEMENT STRIP -->
+    <div class="bg-navy-900 text-white text-xs py-2 px-4 text-center font-medium">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 mx-auto">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span data-i18n="topFreeCancel">Free cancellation up to 24 hours in advance</span>
+          </span>
+          <span class="hidden sm:inline text-white/30">|</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <span data-i18n="topRated">4.8/5 Rated Local Red Sea &amp; Sinai Specialists</span>
+          </span>
+        </div>
+        <!-- Quick Admin Portal Switcher Pill -->
+        <button
+          onclick="openAdminPortal()"
+          class="inline-flex items-center gap-1.5 bg-coral-500 hover:bg-coral-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Admin Panel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STICKY HEADER NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20 gap-2 sm:gap-3">
+          
+          <!-- Brand Logo -->
+          <div class="flex items-center gap-4 lg:gap-6 shrink-0">
+            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-coral-500 to-amber-500 p-0.5 shadow-sm group-hover:shadow-md transition">
+                <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="22" cy="9" r="3.5" fill="#F59E0B" />
+                    <path d="M6 21L14.5 9L21 18.5L17 21H6Z" fill="#FF5533" />
+                    <path d="M14.5 9L21 18.5L16.2 21L14.5 9Z" fill="#FF8566" />
+                    <path d="M4 23.5C7 22 9.5 25 12.5 23.5C15.5 22 18 25 21 23.5C24 22 26 24.5 28 23.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M6 27C8.5 25.8 11 28 13.5 27C16 25.8 18.5 28 21 27C23.5 25.8 25 27.5 26.5 27" stroke="#00A8B5" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="leading-tight hidden sm:block">
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-900 block">Sharm</span>
+                <span class="font-display font-bold text-xs tracking-widest uppercase text-coral-500 block -mt-0.5">Secrets</span>
+              </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold text-navy-900">
+              <button onclick="selectCategory('Snorkeling & Diving'); scrollToTours();" data-i18n="catSnorkeling" class="px-3 py-2 rounded-full hover:bg-gray-100 transition">Snorkeling &amp; Diving</button>
+              <button onclick="selectCategory('Quads & ATVs'); scrollToTours();" data-i18n="catQuads" class="px-3 py-2 rounded-full hover:bg-gray-100 transition">Quads &amp; ATVs</button>
+              <a href="#inspiration-section" data-i18n="navInspiration" class="px-3 py-2 rounded-full hover:bg-gray-100 transition">Trip inspiration</a>
+            </nav>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-md lg:max-w-lg min-w-0">
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+              </svg>
+              <input
+                id="global-search-input"
+                type="text"
+                placeholder="Search tours, White Island, ATV, Farsha Cafe..."
+                class="w-full pl-10 pr-20 py-2.5 text-sm bg-gray-100 hover:bg-gray-200/70 focus:bg-white border border-transparent focus:border-navy-900 rounded-full outline-none transition placeholder:text-gray-500"
+              />
+              <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-16 text-gray-400 hover:text-navy-900 p-1" title="Clear search">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+              <button onclick="scrollToTours()" data-i18n="searchBtn" class="absolute right-1.5 bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold px-3 py-1.5 rounded-full transition">Search</button>
+            </div>
+          </div>
+
+          <!-- Controls: Language, Currency, Wishlist, Cart, Admin -->
+          <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <div class="relative">
+              <select id="language-selector" aria-label="Select language" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-bold pl-2.5 pr-6 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-coral-500 transition">
+                <option value="EN">🇬🇧 EN</option>
+                <option value="BG">🇧🇬 БГ</option>
+                <option value="RU">🇷🇺 РУ</option>
+              </select>
+              <svg class="w-3 h-3 text-navy-900 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <div class="relative">
+              <select id="currency-selector" aria-label="Select currency" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-bold pl-2.5 pr-6 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-coral-500 transition">
+                <option value="USD">USD $</option>
+                <option value="EUR">EUR €</option>
+                <option value="GBP">GBP £</option>
+                <option value="EGP">EGP E£</option>
+              </select>
+              <svg class="w-3 h-3 text-navy-900 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <button onclick="openDrawer('wishlist')" class="relative p-2 rounded-full hover:bg-gray-100 text-navy-900 transition" title="Wishlist">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 bg-coral-500 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </button>
+
+            <button onclick="openDrawer('cart')" class="relative p-2 rounded-full hover:bg-gray-100 text-navy-900 transition" title="Bookings">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 bg-teal-600 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </button>
+
+            <button onclick="openAdminPortal()" class="hidden md:inline-flex items-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2 rounded-full transition shadow-xs">
+              <svg class="w-3.5 h-3.5 text-coral-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="relative overflow-hidden bg-navy-900">
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=80"
+          onerror="this.src='https://placehold.co/1920x700/1A2B49/FFFFFF?text=Sharm+El-Sheikh+Red+Sea'"
+          alt="Sharm El-Sheikh Red Sea"
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/75 to-navy-900/35"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-white/80 mb-4 font-medium">
+          <a href="#" onclick="resetAllFilters(); return false;" data-i18n="crumbHome" class="hover:text-white hover:underline">Home</a>
+          <span>&rsaquo;</span>
+          <span data-i18n="crumbEgypt">Egypt</span>
+          <span>&rsaquo;</span>
+          <span data-i18n="crumbSinai">South Sinai</span>
+          <span>&rsaquo;</span>
+          <span data-i18n="crumbSharm" class="text-white font-semibold">Sharm El-Sheikh</span>
+        </nav>
+
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+            <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span>
+            <span id="hero-badge-dynamic">OFFICIAL LOCAL MARKETPLACE &bull; 16 CURATED EXPERIENCES</span>
+          </div>
+          <h1 data-i18n="heroTitle" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Explore Sharm El-Sheikh
+          </h1>
+          <p data-i18n="heroSubtitle" class="mt-3 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+            Uncover hidden coral reefs, Sinai desert safaris, and iconic local gems with Sharm Secrets — Free cancellation up to 24 hours in advance.
+          </p>
+        </div>
+
+        <!-- Quick Date & Traveler Filter Bar -->
+        <div class="mt-7 bg-white rounded-2xl p-2.5 sm:p-3 shadow-2xl max-w-4xl border border-gray-100">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-4 flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 border border-gray-200 sm:border-transparent">
+              <div class="w-9 h-9 rounded-lg bg-coral-50 text-coral-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="w-full">
+                <label for="hero-date-input" data-i18n="selectDateLabel" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Select Date</label>
+                <input id="hero-date-input" type="date" class="w-full text-sm font-semibold text-navy-900 bg-transparent outline-none cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="hidden sm:block sm:col-span-1 h-8 w-px bg-gray-200 mx-auto"></div>
+
+            <div class="sm:col-span-4 flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 border border-gray-200 sm:border-transparent">
+              <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div class="w-full">
+                <label for="hero-guests-select" data-i18n="travelersLabel" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Travelers</label>
+                <select id="hero-guests-select" class="w-full text-sm font-semibold text-navy-900 bg-transparent outline-none cursor-pointer"></select>
+              </div>
+            </div>
+
+            <div class="sm:col-span-3">
+              <button onclick="applyHeroAvailability()" class="w-full bg-coral-500 hover:bg-coral-600 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-coral-500/25 transition flex items-center justify-center gap-2">
+                <span data-i18n="checkAvailability">Check availability</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL CATEGORY PILLS -->
+    <section id="tours-anchor" class="sticky top-16 lg:top-20 z-30 bg-white border-b border-gray-200 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+    </section>
+
+    <!-- MAIN TOURS GRID -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 data-i18n="toursSectionTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Tours &amp; activities in Sharm El-Sheikh</h2>
+          <p id="results-count-text" class="text-sm text-gray-600 mt-1"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="filter-pickup-btn" onclick="toggleQuickFilter('pickup')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-gray-300 bg-white text-navy-900 hover:border-navy-900 transition">
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            <span data-i18n="filterPickup">Hotel pickup</span>
+          </button>
+
+          <button id="filter-deals-btn" onclick="toggleQuickFilter('deals')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-gray-300 bg-white text-navy-900 hover:border-navy-900 transition">
+            <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+            <span data-i18n="filterDeals">Special deals</span>
+          </button>
+
+          <div class="relative">
+            <select id="sort-selector" aria-label="Sort tours" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-semibold pl-3.5 pr-8 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-navy-900 transition"></select>
+            <svg class="w-4 h-4 text-navy-900 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="active-filter-banner" class="hidden mb-6 bg-coral-50 border border-coral-500/20 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-sm text-navy-900">
+          <span data-i18n="activeFiltersLabel" class="font-bold text-coral-500">Active filters:</span>
+          <span id="active-filter-summary" class="font-medium"></span>
+        </div>
+        <button onclick="resetAllFilters()" data-i18n="clearAllFilters" class="text-xs font-bold text-coral-500 hover:text-coral-600 underline">Clear all filters</button>
+      </div>
+
+      <div id="tours-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-gray-50 rounded-3xl border border-gray-200">
+        <h3 data-i18n="emptyTitle" class="font-display text-xl font-bold text-navy-900">No matching Sharm El-Sheikh tours found</h3>
+        <p data-i18n="emptyDesc" class="text-sm text-gray-600 mt-1 max-w-md mx-auto">Try clearing your search keywords or switching back to all experiences.</p>
+        <button onclick="resetAllFilters()" data-i18n="showAllBtn" class="mt-5 bg-coral-500 hover:bg-coral-600 text-white text-sm font-bold px-6 py-2.5 rounded-full transition">Show all activities</button>
+      </div>
+
+      <!-- TOP SIGHTS -->
+      <section class="mt-16 pt-12 border-t border-gray-200">
+        <div class="mb-6">
+          <span data-i18n="sightsEyebrow" class="text-xs font-bold uppercase tracking-wider text-coral-500">Must-Visit Landmarks</span>
+          <h2 data-i18n="sightsTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-0.5">Top sights in Sharm El-Sheikh</h2>
+        </div>
+        <div id="top-sights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- TRIP INSPIRATION -->
+      <section id="inspiration-section" class="mt-16 pt-12 border-t border-gray-200">
+        <div class="mb-6">
+          <span data-i18n="guidesEyebrow" class="text-xs font-bold uppercase tracking-wider text-coral-500">Insider Local Stories</span>
+          <h2 data-i18n="guidesTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-0.5">Insider Travel Guides &amp; Sharm Secrets</h2>
+        </div>
+        <div id="guides-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </section>
+
+      <!-- NEWSLETTER BANNER -->
+      <section class="mt-16">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-teal-900 p-8 sm:p-12 text-white shadow-xl">
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span data-i18n="newsBadge" class="inline-block bg-coral-500 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">Secret Deals &amp; Insider Maps</span>
+              <h2 data-i18n="newsTitle" class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">Discover the secrets of Sharm El-Sheikh every week</h2>
+              <p data-i18n="newsDesc" class="mt-2.5 text-sm sm:text-base text-white/80 max-w-xl">Get private sunset yacht discounts, hidden coral reef spots, and Sinai stargazing guides delivered straight to your inbox.</p>
+            </div>
+            <div class="lg:col-span-5">
+              <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/20 flex flex-col sm:flex-row gap-2">
+                <input id="newsletter-email" type="email" required placeholder="Enter your email address..." class="flex-1 bg-white text-navy-900 placeholder:text-gray-400 text-sm font-medium px-4 py-3 rounded-xl outline-none" />
+                <button type="submit" data-i18n="newsBtn" class="bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm px-6 py-3 rounded-xl transition shrink-0 shadow-md">Unlock Secrets</button>
+              </form>
+              <p id="newsletter-feedback" class="hidden mt-2.5 text-xs font-semibold text-emerald-300">Welcome aboard! Saved to admin subscriber list.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-900 text-white mt-16 border-t border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+        <p>&copy; 2026 Sharm Secrets. Crafted in South Sinai, Egypt.</p>
+        <div class="flex items-center gap-3">
+          <button onclick="openAdminPortal()" class="bg-white/10 hover:bg-coral-500 text-white font-bold px-3.5 py-2 rounded-xl transition">Open Admin Dashboard</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: SHARM SECRETS ADMIN PORTAL                           -->
+  <!-- ===================================================================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-slate-50 text-navy-900">
+    
+    <!-- ADMIN LOGIN GATE (Shown if admin not authenticated yet) -->
+    <div id="admin-login-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900">
+      <div class="bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl border border-gray-100">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-coral-500 text-white font-display font-extrabold text-xl flex items-center justify-center">S</div>
+            <div>
+              <span class="font-display font-extrabold text-lg text-navy-900 block leading-none">Sharm</span>
+              <span class="font-display font-bold text-[11px] tracking-widest uppercase text-coral-500 block">Admin Control</span>
+            </div>
+          </div>
+          <button onclick="exitAdminPortal()" class="text-xs font-bold text-gray-500 hover:text-navy-900 px-3 py-1.5 rounded-full bg-gray-100">
+            &larr; Storefront
+          </button>
+        </div>
+
+        <h1 class="font-display text-2xl font-extrabold text-navy-900">Sign in to Admin Portal</h1>
+        <p class="text-xs text-gray-500 mt-1">Manage tours, live pricing, customer bookings, and currency rates.</p>
+
+        <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Admin Email</label>
+            <input id="admin-email-input" type="email" value="admin@sharmsecrets.com" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-navy-900 outline-none text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Passcode</label>
+            <input id="admin-pass-input" type="password" value="sharm2026" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-navy-900 outline-none text-sm font-medium" />
+          </div>
+          <div class="bg-teal-50 border border-teal-600/20 rounded-xl p-3 text-xs text-teal-800 flex items-center justify-between">
+            <span>Demo credentials pre-filled (<code class="font-bold">sharm2026</code>)</span>
+            <span class="font-bold text-teal-600">1-Click Ready</span>
+          </div>
+          <button type="submit" class="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-coral-500/25 transition">
+            Access Admin Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATED ADMIN DASHBOARD SHELL -->
+    <div id="admin-dashboard-shell" class="hidden flex flex-col lg:flex-row min-h-screen">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="w-full lg:w-64 bg-navy-900 text-white flex flex-col justify-between shrink-0">
+        <div>
+          <!-- Admin Brand Header -->
+          <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-coral-500 flex items-center justify-center font-display font-extrabold text-white text-lg">S</div>
+              <div>
+                <span class="font-display font-extrabold text-base text-white block leading-none">Sharm Secrets</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-coral-500 block mt-0.5">Admin CMS v2.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nav Tabs -->
+          <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar">
+            <button id="admin-nav-overview" onclick="switchAdminTab('overview')" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition whitespace-nowrap">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>Overview</span>
+            </button>
+
+            <button id="admin-nav-tours" onclick="switchAdminTab('tours')" class="admin-nav-btn flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-bold transition whitespace-nowrap">
+              <span class="flex items-center gap-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Tours &amp; Excursions</span>
+              </span>
+              <span id="admin-tours-count-pill" class="bg-white/15 text-xs px-2 py-0.5 rounded-full">16</span>
+            </button>
+
+            <button id="admin-nav-bookings" onclick="switchAdminTab('bookings')" class="admin-nav-btn flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-sm font-bold transition whitespace-nowrap">
+              <span class="flex items-center gap-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span>Bookings</span>
+              </span>
+              <span id="admin-bookings-count-pill" class="bg-coral-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+
+            <button id="admin-nav-settings" onclick="switchAdminTab('settings')" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition whitespace-nowrap">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Rates &amp; Subscribers</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Bottom Storefront Return & Logout -->
+        <div class="p-4 border-t border-white/10 space-y-2">
+          <button onclick="exitAdminPortal()" class="w-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>View Live Storefront</span>
+          </button>
+          <button onclick="adminLogout()" class="w-full bg-white/10 hover:bg-white/20 text-white/80 text-xs font-semibold py-2 px-4 rounded-xl transition">
+            Lock Admin Session
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Admin Content Workspace -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Bar -->
+        <header class="bg-white border-b border-gray-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 id="admin-page-title" class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Dashboard Overview</h2>
+            <p class="text-xs text-gray-500">All edits sync automatically with your live Sharm Secrets storefront.</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="openTourEditorModal(null)" class="bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>Add New Tour</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic Tab Container -->
+        <div id="admin-main-content" class="p-6 space-y-6 flex-1 overflow-y-auto">
+          <!-- Injected dynamically via JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN TOUR CREATE / EDIT MODAL (TRILINGUAL EN / BG / RU)              -->
+  <!-- ===================================================================== -->
+  <div id="admin-tour-editor-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-900/75 backdrop-blur-xs p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-gray-100 overflow-hidden my-4">
+        <div class="px-6 py-5 bg-navy-900 text-white flex items-center justify-between">
+          <div>
+            <h3 id="editor-modal-heading" class="font-display text-xl font-extrabold">Add New Excursion</h3>
+            <p class="text-xs text-white/70">Configure trilingual titles (EN / BG / RU), pricing, category, and inclusions.</p>
+          </div>
+          <button onclick="closeTourEditorModal()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="tour-editor-form" onsubmit="saveTourFromEditor(event)" class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+          <input type="hidden" id="edit-tour-id" />
+
+          <!-- Trilingual Titles -->
+          <div class="grid grid-cols-1 gap-3 bg-slate-50 p-4 rounded-2xl border border-gray-200">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-navy-900">Tour Titles (Trilingual)</p>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">🇬🇧 English Title *</label>
+              <input id="edit-title-en" type="text" required placeholder="e.g. Sharm: Private Sunset Yacht & Ras Mohamed Snorkel" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium outline-none focus:border-navy-900" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">🇧🇬 Bulgarian Title (Български)</label>
+                <input id="edit-title-bg" type="text" placeholder="Auto-fills from English if blank" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium outline-none focus:border-navy-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">🇷🇺 Russian Title (Русский)</label>
+                <input id="edit-title-ru" type="text" placeholder="Auto-fills from English if blank" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium outline-none focus:border-navy-900" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Category, Badge & Duration -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Primary Category *</label>
+              <select id="edit-category" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold outline-none focus:border-navy-900"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Promo Badge</label>
+              <select id="edit-badge" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold outline-none focus:border-navy-900">
+                <option value="">None</option>
+                <option value="Top pick">Top pick</option>
+                <option value="Bestseller">Bestseller</option>
+                <option value="Secret Gem">Secret Gem</option>
+                <option value="Luxury">Luxury</option>
+                <option value="5.0 ★ Rated">5.0 ★ Rated</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Duration (Hours) *</label>
+              <input id="edit-duration-hours" type="number" step="0.5" min="0.5" max="48" required value="5" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold outline-none focus:border-navy-900" />
+            </div>
+          </div>
+
+          <!-- Pricing, Rating & Pickup -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Sale Price (USD $) *</label>
+              <input id="edit-price-usd" type="number" min="1" required value="35" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-bold text-coral-500 outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Original Price (Was $)</label>
+              <input id="edit-was-usd" type="number" min="0" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Star Rating</label>
+              <input id="edit-rating" type="number" step="0.1" min="1" max="5" value="4.9" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold outline-none focus:border-navy-900" />
+            </div>
+            <div class="flex items-end pb-2">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="edit-pickup" type="checkbox" checked class="w-4 h-4 accent-teal-600 rounded" />
+                <span class="text-xs font-bold text-navy-900">Free Hotel Pickup</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Image URL & Quick Presets -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Cover Image URL *</label>
+            <input id="edit-image" type="url" required value="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium outline-none focus:border-navy-900" />
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+              <span class="text-gray-400 font-semibold">Quick Presets:</span>
+              <button type="button" onclick="setEditorImagePreset('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80')" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 font-semibold">Red Sea Reef</button>
+              <button type="button" onclick="setEditorImagePreset('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80')" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 font-semibold">Sinai Desert</button>
+              <button type="button" onclick="setEditorImagePreset('https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=80')" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 font-semibold">Luxury Yacht</button>
+              <button type="button" onclick="setEditorImagePreset('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80')" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 font-semibold">Pyramids</button>
+            </div>
+          </div>
+
+          <!-- Highlights & Itinerary -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Highlights (One per line)</label>
+              <textarea id="edit-highlights" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-xs font-medium outline-none focus:border-navy-900">Guided snorkeling at coral reef walls
+Fresh buffet BBQ lunch on board
+Round-trip air-conditioned hotel transfers</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Sample Itinerary &amp; Inclusions</label>
+              <textarea id="edit-itinerary" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-xs font-medium outline-none focus:border-navy-900">08:30 Hotel pickup → 09:30 Marina departure → 12:30 Lunch → 16:00 Hotel drop-off.</textarea>
+            </div>
+          </div>
+
+          <!-- Save / Cancel Actions -->
+          <div class="pt-4 border-t border-gray-200 flex items-center justify-end gap-3">
+            <button type="button" onclick="closeTourEditorModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-gray-600 hover:bg-gray-50">Cancel</button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-sm font-bold shadow-md transition">Save &amp; Publish to Storefront</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STOREFRONT MODALS & DRAWERS (TOUR DETAIL, GUIDE, CART/WISHLIST)       -->
+  <!-- ===================================================================== -->
+  <div id="tour-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-900/70 backdrop-blur-xs p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden border border-gray-100 my-4">
+        <button onclick="closeTourModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-navy-900 shadow-md flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div id="tour-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-900/70 backdrop-blur-xs p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-gray-100 my-4">
+        <button onclick="closeGuideModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-navy-900 shadow-md flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div id="guide-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="side-drawer-overlay" class="fixed inset-0 z-50 hidden bg-navy-900/60 backdrop-blur-xs">
+    <div class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between">
+        <h3 id="drawer-title" class="font-display text-xl font-extrabold text-navy-900">Your Wishlist</h3>
+        <button onclick="closeDrawer()" class="p-2 rounded-full hover:bg-gray-100 text-gray-500 hover:text-navy-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 border-b border-gray-200 bg-gray-50 p-1.5 mx-6 mt-4 rounded-xl">
+        <button id="tab-wishlist-btn" onclick="switchDrawerTab('wishlist')" class="py-2 text-xs font-bold rounded-lg transition">Wishlist (0)</button>
+        <button id="tab-cart-btn" onclick="switchDrawerTab('cart')" class="py-2 text-xs font-bold rounded-lg transition">Reserved Tours (0)</button>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div id="drawer-footer" class="p-6 border-t border-gray-200 bg-gray-50"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE: PERSISTENT CMS + STOREFRONT + ADMIN PANEL          -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'sharm_secrets_cms_v1';
+
+    const DEFAULT_CURRENCIES = {
+      USD: { symbol: '$', rate: 1 },
+      EUR: { symbol: '€', rate: 0.92 },
+      GBP: { symbol: '£', rate: 0.79 },
+      EGP: { symbol: 'E£', rate: 49.5 }
+    };
+
+    const CATEGORIES = [
+      "All Activities", "Day trips", "Snorkeling & Diving", "Desert safaris",
+      "Quads & ATVs", "Boat cruises", "Culture & history", "Wellness & spas",
+      "Luxury", "Pyramids & Cairo"
+    ];
+
+    const CATEGORY_LABELS = {
+      "All Activities": { EN: "All Activities", BG: "Всички дейности", RU: "Все экскурсии" },
+      "Day trips": { EN: "Day trips", BG: "Еднодневни екскурзии", RU: "Однодневные туры" },
+      "Snorkeling & Diving": { EN: "Snorkeling & Diving", BG: "Шнорхелинг и гмуркане", RU: "Снорклинг и дайвинг" },
+      "Desert safaris": { EN: "Desert safaris", BG: "Сафари в пустинята", RU: "Сафари в пустыне" },
+      "Quads & ATVs": { EN: "Quads & ATVs", BG: "АТВ и бъгита", RU: "Квадроциклы и багги" },
+      "Boat cruises": { EN: "Boat cruises", BG: "Круизи с яхта", RU: "Морские прогулки" },
+      "Culture & history": { EN: "Culture & history", BG: "Култура и история", RU: "Культура и история" },
+      "Wellness & spas": { EN: "Wellness & spas", BG: "СПА и уелнес", RU: "СПА и оздоровление" },
+      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс" },
+      "Pyramids & Cairo": { EN: "Pyramids & Cairo", BG: "Пирамидите и Кайро", RU: "Пирамиды и Каир" }
+    };
+
+    const BADGE_STYLES = {
+      "Top pick": "bg-navy-900 text-white",
+      "Bestseller": "bg-coral-500 text-white",
+      "Secret Gem": "bg-teal-600 text-white",
+      "Luxury": "bg-amber-500 text-navy-900",
+      "5.0 ★ Rated": "bg-emerald-600 text-white"
+    };
+
+    const BADGE_LABELS = {
+      "Top pick": { EN: "Top pick", BG: "Топ избор", RU: "Выбор гостей" },
+      "Bestseller": { EN: "Bestseller", BG: "Бестселър", RU: "Хит продаж" },
+      "Secret Gem": { EN: "Secret Gem", BG: "Тайно бижу", RU: "Секретное место" },
+      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс" },
+      "5.0 ★ Rated": { EN: "5.0 ★ Rated", BG: "Оценка 5.0 ★", RU: "Рейтинг 5.0 ★" }
+    };
+
+    const DEFAULT_TOURS = [
+      {
+        id: 1,
+        title: {
+          EN: "Sharm: Ultimate Ras Mohamed & White Island Snorkeling w/ Lunch",
+          BG: "Шарм: Шнорхелинг в Рас Мохамед и Белия остров с обяд",
+          RU: "Шарм: Снорклинг в Рас-Мохаммеде и Белый остров с обедом"
+        },
+        category: "Snorkeling & Diving",
+        tags: ["Day trips", "Snorkeling & Diving", "Boat cruises"],
+        badge: "Top pick",
+        badgeColor: "bg-navy-900 text-white",
+        duration: { EN: "9 hours", BG: "9 часа", RU: "9 часов" },
+        durationHours: 9,
+        features: { EN: "Skip the line • Private option", BG: "Без чакане • Частна опция", RU: "Без очереди • Индивидуально" },
+        pickup: true,
+        rating: 4.8,
+        reviews: 4807,
+        wasPriceUSD: 32,
+        priceUSD: 29,
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Walk barefoot across the turquoise sandbar of White Island", "Guided snorkeling at two vibrant coral reefs in Ras Mohamed", "Freshly prepared open-buffet BBQ lunch & unlimited soft drinks"],
+          BG: ["Разходете се боси по тюркоазената пясъчна коса на Белия остров", "Шнорхелинг с гид на два коралови рифа в Рас Мохамед", "Прясно приготвен барбекю обяд и напитки"],
+          RU: ["Прогуляйтесь босиком по бирюзовой косе Белого острова", "Снорклинг с гидом на двух рифах Рас-Мохаммеда", "Свежеприготовленный обед-барбекю и напитки"]
+        },
+        itinerary: {
+          EN: "08:00 Hotel pickup → 09:00 Depart Marina → 10:30 Ras Mohamed → 12:30 White Island & Lunch → 16:30 Hotel drop-off.",
+          BG: "08:00 Трансфер → 09:00 Отплаване → 10:30 Рас Мохамед → 12:30 Белият остров → 16:30 Връщане.",
+          RU: "08:00 Выезд → 09:00 Отправление → 10:30 Рас-Мохаммед → 12:30 Белый остров → 16:30 Возвращение."
+        },
+        included: {
+          EN: ["Hotel pickup & drop-off", "Yacht cruise & guide", "Buffet lunch & drinks"],
+          BG: ["Двупосочен трансфер", "Круиз с яхта и гид", "Обяд и напитки"],
+          RU: ["Трансфер из/в отель", "Круиз на яхте и гид", "Обед и напитки"]
+        }
+      },
+      {
+        id: 2,
+        title: {
+          EN: "Sharm El Sheikh: White Island & Ras Mohamed Dive & Snorkel",
+          BG: "Шарм ел-Шейх: Гмуркане и шнорхелинг на Белия остров и Рас Мохамед",
+          RU: "Шарм-эль-Шейх: Дайвинг и снорклинг на Белом острове и в Рас-Мохаммеде"
+        },
+        category: "Snorkeling & Diving",
+        tags: ["Day trips", "Snorkeling & Diving", "Boat cruises"],
+        badge: "Bestseller",
+        badgeColor: "bg-coral-500 text-white",
+        duration: { EN: "9 hours", BG: "9 часа", RU: "9 часов" },
+        durationHours: 9,
+        features: { EN: "Pickup available • Intro dive option", BG: "Включен трансфер • Пробно гмуркане", RU: "Трансфер из отеля • Пробный дайвинг" },
+        pickup: true,
+        rating: 4.9,
+        reviews: 3953,
+        wasPriceUSD: 40,
+        priceUSD: 32,
+        image: "https://images.unsplash.com/photo-1682687982501-1e58ab814714?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Optional 1-on-1 introductory scuba dive with PADI instructor", "Explore Yolanda & Shark Reef drop-offs", "Three-deck luxury cruiser with shaded lounge"],
+          BG: ["Индивидуално пробно гмуркане с PADI инструктор", "Разгледайте рифовете Йоланда и Шарк Рийф", "Трипалубна луксозна яхта"],
+          RU: ["Индивидуальное погружение с инструктором PADI", "Рифы Иоланда и Шарк-Риф", "Трёхпалубная роскошная яхта"]
+        },
+        itinerary: {
+          EN: "08:15 Hotel transfer → 09:15 Sail → 10:45 Dive/snorkel stop → 13:00 White Island & Lunch → 16:30 Return.",
+          BG: "08:15 Трансфер → 09:15 Отплаване → 10:45 Гмуркане → 13:00 Белият остров → 16:30 Връщане.",
+          RU: "08:15 Трансфер → 09:15 Отправление → 10:45 Погружение → 13:00 Белый остров → 16:30 Возвращение."
+        },
+        included: {
+          EN: ["Round-trip transfers", "Professional dive master", "Lunch & beverages"],
+          BG: ["Двупосочен трансфер", "Професионален дайв мастър", "Обяд и напитки"],
+          RU: ["Трансфер в обе стороны", "Профессиональный дайв-мастер", "Обед и напитки"]
+        }
+      },
+      {
+        id: 3,
+        title: {
+          EN: "Sharm El Sheikh: 5-in-1 Quad, Camel, Bedouin Dinner & Stargazing",
+          BG: "Шарм ел-Шейх: 5-в-1 АТВ, камила, бедуинска вечеря и звезди",
+          RU: "Шарм-эль-Шейх: 5-в-1 Квадроциклы, верблюд, ужин бедуинов и звёзды"
+        },
+        category: "Desert safaris",
+        tags: ["Desert safaris", "Quads & ATVs", "Culture & history"],
+        badge: "Top pick",
+        badgeColor: "bg-navy-900 text-white",
+        duration: { EN: "5 hours", BG: "5 часа", RU: "5 часов" },
+        durationHours: 5,
+        features: { EN: "Pickup available • Sunset tour", BG: "Включен трансфер • Тур по залез", RU: "Трансфер • Тур на закате" },
+        pickup: true,
+        rating: 4.8,
+        reviews: 676,
+        wasPriceUSD: null,
+        priceUSD: 30,
+        image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Ride an automatic ATV quad across Sinai valleys", "Sunset camel trek to a Bedouin camp", "Candlelit Bedouin BBQ dinner & telescope stargazing"],
+          BG: ["Карайте автоматично АТВ в Синай", "Разходка с камила по залез", "Бедуинска вечеря и наблюдение с телескоп"],
+          RU: ["Поездка на квадроцикле по долинам Синая", "Прогулка на верблюде на закате", "Ужин бедуинов и телескоп"]
+        },
+        itinerary: {
+          EN: "15:30 Pickup → 16:15 Quad Safari → 17:15 Camel Ride → 18:30 Dinner & Show → 20:00 Stargazing.",
+          BG: "15:30 Трансфер → 16:15 АТВ → 17:15 Камила → 18:30 Вечеря → 20:00 Звезди.",
+          RU: "15:30 Трансфер → 16:15 Квадроциклы → 17:15 Верблюд → 18:30 Ужин → 20:00 Звёзды."
+        },
+        included: {
+          EN: ["Hotel transfers", "Quad bike & helmet", "Camel ride", "Bedouin dinner & tea"],
+          BG: ["Трансфер", "АТВ и каска", "Езда на камила", "Вечеря и чай"],
+          RU: ["Трансфер", "Квадроцикл и шлем", "Катание на верблюде", "Ужин и чай"]
+        }
+      },
+      {
+        id: 4,
+        title: {
+          EN: "Sharm El Sheikh City Tour: Old Market, Al Sahaba Mosque & Farsha Café",
+          BG: "Обиколка на Шарм ел-Шейх: Стария пазар, джамията Ал Сахаба и кафе Фарша",
+          RU: "Обзорная экскурсия по Шарм-эль-Шейху: Старый рынок, мечеть Аль-Сахаба и кафе Фарша"
+        },
+        category: "Culture & history",
+        tags: ["Culture & history"],
+        badge: "Secret Gem",
+        badgeColor: "bg-teal-600 text-white",
+        duration: { EN: "4 hours", BG: "4 часа", RU: "4 часа" },
+        durationHours: 4,
+        features: { EN: "Pickup available • Evening tour", BG: "Включен трансфер • Вечерен тур", RU: "Трансфер • Вечерний тур" },
+        pickup: true,
+        rating: 4.7,
+        reviews: 1786,
+        wasPriceUSD: 22,
+        priceUSD: 20,
+        image: "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Illuminated minarets of Al Sahaba Mosque", "Sunset lanterns at Farsha Cliffside Lounge", "Old Market spice bazaars & SOHO Square"],
+          BG: ["Освещените минарета на Ал Сахаба", "Фенерите по залез в кафене Фарша", "Старият пазар и SOHO Square"],
+          RU: ["Подсвеченные минареты Аль-Сахаба", "Закатные фонари в кафе Фарша", "Старый рынок и SOHO Square"]
+        },
+        itinerary: {
+          EN: "17:00 Pickup → 17:30 Farsha Lounge → 19:00 Al Sahaba & Old Market → 20:30 SOHO Square.",
+          BG: "17:00 Трансфер → 17:30 Фарша → 19:00 Ал Сахаба → 20:30 SOHO Square.",
+          RU: "17:00 Трансфер → 17:30 Фарша → 19:00 Аль-Сахаба → 20:30 SOHO Square."
+        },
+        included: {
+          EN: ["AC vehicle", "Local insider guide", "Bottled water", "Hotel transfers"],
+          BG: ["Климатизиран транспорт", "Местен гид", "Вода", "Трансфер"],
+          RU: ["Транспорт с кондиционером", "Местный гид", "Вода", "Трансфер"]
+        }
+      },
+      {
+        id: 5,
+        title: {
+          EN: "Sharm El Sheikh: Cairo Day Trip by Flight, Pyramids & GEM Museum",
+          BG: "Шарм ел-Шейх: Еднодневна екскурзия до Кайро със самолет, Пирамидите и музея GEM",
+          RU: "Шарм-эль-Шейх: Экскурсия в Каир на самолёте, Пирамиды и Большой музей (GEM)"
+        },
+        category: "Pyramids & Cairo",
+        tags: ["Pyramids & Cairo", "Day trips", "Culture & history"],
+        badge: "Top pick",
+        badgeColor: "bg-navy-900 text-white",
+        duration: { EN: "17 hours", BG: "17 часа", RU: "17 часов" },
+        durationHours: 17,
+        features: { EN: "Small group • Direct flights", BG: "Малка група • Директни полети", RU: "Мини-группа • Прямой перелёт" },
+        pickup: true,
+        rating: 4.9,
+        reviews: 730,
+        wasPriceUSD: null,
+        priceUSD: 313,
+        image: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["50-minute return flights from Sharm to Cairo", "Great Pyramids of Giza & Sphinx", "Grand Egyptian Museum (GEM) with Egyptologist"],
+          BG: ["50-минутни полети до Кайро", "Пирамидите в Гиза и Сфинкса", "Големият египетски музей с египтолог"],
+          RU: ["50-минутный перелёт в Каир", "Великие пирамиды Гизы и Сфинкс", "Большой Египетский музей с египтологом"]
+        },
+        itinerary: {
+          EN: "04:30 Pickup → 06:00 Flight → 08:30 Giza Pyramids → 14:00 GEM Museum → 19:30 Return flight.",
+          BG: "04:30 Трансфер → 06:00 Полет → 08:30 Пирамидите → 14:00 Музей GEM → 19:30 Полет обратно.",
+          RU: "04:30 Выезд → 06:00 Вылет → 08:30 Пирамиды → 14:00 Музей GEM → 19:30 Обратный рейс."
+        },
+        included: {
+          EN: ["Return domestic flights", "Egyptologist guide", "All entry fees", "Nile-side lunch"],
+          BG: ["Самолетни билети", "Египтолог", "Входни такси", "Обяд"],
+          RU: ["Авиабилеты туда-обратно", "Гид-египтолог", "Входные билеты", "Обед"]
+        }
+      },
+      {
+        id: 6,
+        title: {
+          EN: "Ras Mohammed Elite VIP Yacht Cruise and Seafood BBQ Lunch",
+          BG: "Елитен ВИП круиз с яхта до Рас Мохамед и барбекю с морски дарове",
+          RU: "Элитный VIP-круиз на яхте в Рас-Мохаммед и барбекю из морепродуктов"
+        },
+        category: "Luxury",
+        tags: ["Luxury", "Boat cruises", "Snorkeling & Diving"],
+        badge: "Luxury",
+        badgeColor: "bg-amber-500 text-navy-900",
+        duration: { EN: "7 hours", BG: "7 часа", RU: "7 часов" },
+        durationHours: 7,
+        features: { EN: "Pickup available • VIP 5-star yacht", BG: "Включен трансфер • ВИП 5-звездна яхта", RU: "Трансфер • VIP-яхта 5 звёзд" },
+        pickup: true,
+        rating: 4.8,
+        reviews: 190,
+        wasPriceUSD: 100,
+        priceUSD: 70,
+        image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Teak-decked VIP yacht with limited guest capacity", "Gourmet seafood & steak BBQ feast", "Plush sunbeds & espresso bar"],
+          BG: ["Тикова ВИП яхта с ограничен капацитет", "Гурме барбекю с морски дарове", "Меки шезлонги и еспресо бар"],
+          RU: ["Тиковая VIP-яхта с малым числом гостей", "Барбекю из морепродуктов", "Мягкие шезлонги и эспрессо-бар"]
+        },
+        itinerary: {
+          EN: "08:30 VIP pickup → 09:30 Depart → 11:00 Snorkel → 13:00 Seafood Lunch → 15:30 Return.",
+          BG: "08:30 ВИП трансфер → 09:30 Отплаване → 11:00 Шнорхелинг → 13:00 Обяд → 15:30 Връщане.",
+          RU: "08:30 VIP-трансфер → 09:30 Отправление → 11:00 Снорклинг → 13:00 Обед → 15:30 Возвращение."
+        },
+        included: {
+          EN: ["VIP transfers", "Luxury teak yacht", "Seafood BBQ & fresh juices", "Snorkeling gear"],
+          BG: ["ВИП трансфер", "Луксозна тикова яхта", "Барбекю и фрешове", "Екипировка"],
+          RU: ["VIP-трансфер", "Роскошная яхта", "Барбекю и фреши", "Снаряжение"]
+        }
+      },
+      {
+        id: 7,
+        title: {
+          EN: "120-Min Relaxation Hammam Spa With Full Body Massage",
+          BG: "120-мин релаксиращ турски хамам СПА с масаж на цяло тяло",
+          RU: "120-мин расслабляющий турецкий хаммам СПА с массажем всего тела"
+        },
+        category: "Wellness & spas",
+        tags: ["Wellness & spas", "Luxury"],
+        badge: null,
+        badgeColor: "",
+        duration: { EN: "2 hours", BG: "2 часа", RU: "2 часа" },
+        durationHours: 2,
+        features: { EN: "Pickup available • Couples rooms", BG: "Включен трансфер • Стаи за двойки", RU: "Трансфер • Комнаты для пар" },
+        pickup: true,
+        rating: 4.7,
+        reviews: 213,
+        wasPriceUSD: 20,
+        priceUSD: 18,
+        image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Heated marble Turkish Hammam ritual", "Full-body loofah & silky foam scrub", "50-minute Cleopatra oil massage"],
+          BG: ["Турски хамам на топъл мрамор", "Пилинг с кесе и пяна", "50-минутен масаж на Клеопатра"],
+          RU: ["Турецкий хаммам на тёплом мраморе", "Пилинг кесе и пенный массаж", "50-минутный массаж Клеопатры"]
+        },
+        itinerary: {
+          EN: "Flexible slots (10:00–20:00) → Pickup → 20m Sauna → 40m Scrub → 50m Massage → Tea.",
+          BG: "Гъвкави часове → Трансфер → Сауна → Пилинг → Масаж → Чай.",
+          RU: "Гибкое время → Трансфер → Сауна → Пилинг → Массаж → Чай."
+        },
+        included: {
+          EN: ["Hotel transfers", "Sauna & Jacuzzi", "Hammam scrub", "50-min massage"],
+          BG: ["Трансфер", "Сауна и джакузи", "Пилинг", "50-мин масаж"],
+          RU: ["Трансфер", "Сауна и джакузи", "Пилинг", "50-мин массаж"]
+        }
+      },
+      {
+        id: 8,
+        title: {
+          EN: "Sharm: Jeep, Colored Canyon, Blue Hole Snorkel, Camel & Dahab",
+          BG: "Шарм: Джип, Цветният каньон, Синята дупка, камила и Дахаб",
+          RU: "Шарм: Джипы, Цветной каньон, Голубая дыра, верблюды и Дахаб"
+        },
+        category: "Day trips",
+        tags: ["Day trips", "Snorkeling & Diving", "Desert safaris"],
+        badge: "Top pick",
+        badgeColor: "bg-navy-900 text-white",
+        duration: { EN: "13 hours", BG: "13 часа", RU: "13 часов" },
+        durationHours: 13,
+        features: { EN: "Skip the line • Pickup available", BG: "Без чакане • Включен трансфер", RU: "Без очереди • Трансфер" },
+        pickup: true,
+        rating: 4.8,
+        reviews: 1420,
+        wasPriceUSD: null,
+        priceUSD: 26,
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+        highlights: {
+          EN: ["Hike Salama Colored Canyon sandstone walls", "Snorkel Dahab's world-famous Blue Hole", "Seaside camel ride & beachfront lunch"],
+          BG: ["Преход през Цветния каньон Салама", "Шнорхелинг в Синята дупка в Дахаб", "Езда на камила и обяд на плажа"],
+          RU: ["Прогулка по Цветному каньону Салама", "Снорклинг в Голубой дыре в Дахабе", "Катание на верблюде и обед у моря"]
+        },
+        itinerary: {
+          EN: "07:00 Pickup → 09:00 Canyon hike → 11:30 Blue Hole snorkel → 14:00 Dahab lunch → 19:30 Return.",
+          BG: "07:00 Трансфер → 09:00 Каньон → 11:30 Синята дупка → 14:00 Обяд в Дахаб → 19:30 Връщане.",
+          RU: "07:00 Выезд → 09:00 Каньон → 11:30 Голубая дыра → 14:00 Обед в Дахабе → 19:30 Возвращение."
+        },
+        included: {
+          EN: ["4x4 Jeep & AC bus", "Park entry fees", "Dahab lunch", "Camel ride"],
+          BG: ["Джип 4х4 и бус", "Входни такси", "Обяд в Дахаб", "Езда на камила"],
+          RU: ["Джип 4x4 и автобус", "Входные сборы", "Обед в Дахабе", "Верблюд"]
+        }
+      }
+    ];
+
+    const TOP_SIGHTS = [
+      {
+        name: { EN: "Farsha Café", BG: "Кафене Фарша", RU: "Кафе Фарша" },
+        activitiesCount: 27, searchKeyword: "Farsha",
+        tagline: { EN: "Bohemian cliffside lounge glowing with antique lanterns", BG: "Бохемски скален лаундж с антични фенери", RU: "Богемный лаундж на скале с антикварными фонарями" },
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: { EN: "Ras Muhammad National Park", BG: "Национален парк Рас Мохамед", RU: "Национальный парк Рас-Мохаммед" },
+        activitiesCount: 34, searchKeyword: "Ras Mohamed",
+        tagline: { EN: "World-renowned coral walls, Magic Lake & White Island", BG: "Световноизвестни коралови рифове и Белия остров", RU: "Коралловые стены, Магическое озеро и Белый остров" },
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: { EN: "Old Market & Al Sahaba", BG: "Старият пазар и Ал Сахаба", RU: "Старый рынок и Аль-Сахаба" },
+        activitiesCount: 22, searchKeyword: "Old Market",
+        tagline: { EN: "Illuminated minarets, spice souks & handcrafted lamps", BG: "Освещени минарета и ароматни пазари", RU: "Подсвеченные минареты и рынки специй" },
+        image: "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const TRAVEL_GUIDES = [
+      {
+        id: 1,
+        readTime: { EN: "5 min read", BG: "5 мин четене", RU: "5 мин чтения" },
+        tag: { EN: "Bucket List", BG: "Задължителни", RU: "Маст-хэв" },
+        title: { EN: "Fun things to do in Sharm el-Sheikh you can't skip", BG: "Най-забавните неща в Шарм ел-Шейх", RU: "Лучшие развлечения в Шарм-эль-Шейхе" },
+        excerpt: { EN: "From walking on White Island's sandbar to sunset ATV safaris in Echo Valley...", BG: "От разходка по Белия остров до АТВ сафари по залез...", RU: "От прогулки по Белому острову до сафари на квадроциклах..." },
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+        fullContent: {
+          EN: ["Sharm El-Sheikh sits where the golden Sinai mountains meet the crystalline Red Sea.", "1. Sail to White Island & Ras Mohamed early in the morning.", "2. Sunset Quad Safari in Echo Valley followed by Bedouin habak tea."],
+          BG: ["Шарм ел-Шейх се намира между златните планини на Синай и Червено море.", "1. Отплавайте до Белия остров сутринта.", "2. АТВ сафари по залез в Долината на ехото."],
+          RU: ["Шарм-эль-Шейх расположен на стыке золотых гор Синая и Красного моря.", "1. Отправляйтесь утром на Белый остров и в Рас-Мохаммед.", "2. Закатное сафари на квадроциклах в Долине Эха."]
+        },
+        relatedSearch: "Ras Mohamed"
+      },
+      {
+        id: 2,
+        readTime: { EN: "4 min read", BG: "4 мин четене", RU: "4 мин чтения" },
+        tag: { EN: "Nightlife", BG: "Нощен живот", RU: "Ночная жизнь" },
+        title: { EN: "Sharm el-Sheikh at night: top experiences after sunset", BG: "Шарм ел-Шейх през нощта след залез слънце", RU: "Шарм-эль-Шейх ночью после заката" },
+        excerpt: { EN: "Illuminated mosques, Bedouin telescope stargazing, and cliffside lanterns...", BG: "Освещени джамии, наблюдение на звездите и фенери...", RU: "Подсвеченные мечети, телескоп в пустыне и фонари..." },
+        image: "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=800&q=80",
+        fullContent: {
+          EN: ["When the sun dips behind Sinai peaks, Sharm transforms into a lantern-lit oasis.", "Visit Al Sahaba Mosque at dusk and enjoy Farsha Café overlooking the reef."],
+          BG: ["След залез Шарм се превръща в оазис от фенери.", "Посетете джамията Ал Сахаба и кафене Фарша."],
+          RU: ["После заката Шарм превращается в оазис восточных фонарей.", "Посетите мечеть Аль-Сахаба и кафе Фарша."]
+        },
+        relatedSearch: "Old Market"
+      }
+    ];
+
+    const UI_STRINGS = {
+      EN: {
+        topFreeCancel: "Free cancellation up to 24 hours in advance",
+        topRated: "4.8/5 Rated Local Red Sea & Sinai Specialists",
+        catSnorkeling: "Snorkeling & Diving",
+        catQuads: "Quads & ATVs",
+        navInspiration: "Trip inspiration",
+        searchPlaceholder: "Search tours, White Island, ATV, Farsha Cafe...",
+        searchBtn: "Search",
+        crumbHome: "Home", crumbEgypt: "Egypt", crumbSinai: "South Sinai", crumbSharm: "Sharm El-Sheikh",
+        heroTitle: "Explore Sharm El-Sheikh",
+        heroSubtitle: "Uncover hidden coral reefs, Sinai desert safaris, and iconic local gems with Sharm Secrets — Free cancellation up to 24 hours in advance.",
+        selectDateLabel: "Select Date", travelersLabel: "Travelers",
+        guestOpt1: "1 Adult", guestOpt2: "2 Adults", guestOpt4: "Family (4 Guests)",
+        checkAvailability: "Check availability",
+        toursSectionTitle: "Tours & activities in Sharm El-Sheikh",
+        showingCount: (n) => `Showing <span class="font-bold text-navy-900">${n}</span> verified local ${n === 1 ? 'experience' : 'experiences'} &bull; Free cancellation available`,
+        filterPickup: "Hotel pickup", filterDeals: "Special deals",
+        sortRecommended: "Sort by: Recommended", sortPriceAsc: "Price: Low to High", sortPriceDesc: "Price: High to Low", sortRating: "Rating: Highest First",
+        activeFiltersLabel: "Active filters:", clearAllFilters: "Clear all filters",
+        emptyTitle: "No matching Sharm El-Sheikh tours found", emptyDesc: "Try clearing your search keywords or switching back to all activities.", showAllBtn: "Show all activities",
+        savePct: (pct) => `Save ${pct}%`, freeCancellation: "Free cancellation", wasPrice: (p) => `Was ${p}`, fromLabel: "From", perPerson: "per person",
+        sightsEyebrow: "Must-Visit Landmarks", sightsTitle: "Top sights in Sharm El-Sheikh", activitiesBadge: (n) => `${n} activities`,
+        guidesEyebrow: "Insider Local Stories", guidesTitle: "Insider Travel Guides & Sharm Secrets", readGuideBtn: "Read insider guide",
+        newsBadge: "Secret Deals & Insider Maps", newsTitle: "Discover the secrets of Sharm El-Sheikh every week",
+        newsDesc: "Get private sunset yacht discounts, hidden coral reef spots, and Sinai stargazing guides delivered straight to your inbox.",
+        newsBtn: "Unlock Secrets",
+        modalHighlights: "Experience Highlights", modalItinerary: "Sample Itinerary", modalIncluded: "What's Included",
+        modalPerAdult: "/ adult", modalTourDate: "Tour Date", modalAdultsLabel: "Adults (13+)", modalChildrenLabel: "Children (3–12)",
+        modalTotal: "Total", modalReserveBtn: "Reserve Now & Pay Later",
+        drawerWishlistTitle: "Saved Wishlist", drawerCartTitle: "Your Reservations"
+      },
+      BG: {
+        topFreeCancel: "Безплатно анулиране до 24 часа предварително",
+        topRated: "4.8/5 Оценка от местни специалисти за Червено море",
+        catSnorkeling: "Шнорхелинг и гмуркане",
+        catQuads: "АТВ и бъгита",
+        navInspiration: "Идеи за пътуване",
+        searchPlaceholder: "Търсене на турове, Белия остров, АТВ, Фарша...",
+        searchBtn: "Търсене",
+        crumbHome: "Начало", crumbEgypt: "Египет", crumbSinai: "Южен Синай", crumbSharm: "Шарм ел-Шейх",
+        heroTitle: "Разгледайте Шарм ел-Шейх",
+        heroSubtitle: "Открийте скрити коралови рифове и сафарита в пустинята Синай с Sharm Secrets.",
+        selectDateLabel: "Изберете дата", travelersLabel: "Пътуващи",
+        guestOpt1: "1 Възрастен", guestOpt2: "2 Възрастни", guestOpt4: "Семейство (4 Гости)",
+        checkAvailability: "Провери наличност",
+        toursSectionTitle: "Турове и дейности в Шарм ел-Шейх",
+        showingCount: (n) => `Показани <span class="font-bold text-navy-900">${n}</span> проверени екскурзии`,
+        filterPickup: "Трансфер от хотел", filterDeals: "Специални оферти",
+        sortRecommended: "Сортиране: Препоръчани", sortPriceAsc: "Цена: Ниска към висока", sortPriceDesc: "Цена: Висока към ниска", sortRating: "Рейтинг: Най-висок",
+        activeFiltersLabel: "Активни филтри:", clearAllFilters: "Изчисти всички",
+        emptyTitle: "Няма намерени турове", emptyDesc: "Опитайте да изчистите филтрите.", showAllBtn: "Покажи всички",
+        savePct: (pct) => `Спестете ${pct}%`, freeCancellation: "Безплатно анулиране", wasPrice: (p) => `Беше ${p}`, fromLabel: "От", perPerson: "на човек",
+        sightsEyebrow: "Задължителни забележителности", sightsTitle: "Топ забележителности в Шарм ел-Шейх", activitiesBadge: (n) => `${n} дейности`,
+        guidesEyebrow: "Местни истории", guidesTitle: "Пътеводители и тайните на Шарм ел-Шейх", readGuideBtn: "Прочетете",
+        newsBadge: "Тайни оферти", newsTitle: "Откривайте тайните на Шарм ел-Шейх всяка седмица",
+        newsDesc: "Получавайте отстъпки за частни яхти по залез и скрити рифове.",
+        newsBtn: "Отключи тайните",
+        modalHighlights: "Акценти", modalItinerary: "Програма", modalIncluded: "Включено",
+        modalPerAdult: "/ възрастен", modalTourDate: "Дата", modalAdultsLabel: "Възрастни (13+)", modalChildrenLabel: "Деца (3–12)",
+        modalTotal: "Общо", modalReserveBtn: "Резервирайте сега и платете по-късно",
+        drawerWishlistTitle: "Списък с желания", drawerCartTitle: "Вашите резервации"
+      },
+      RU: {
+        topFreeCancel: "Бесплатная отмена за 24 часа до начала",
+        topRated: "Рейтинг 4.8/5 от местных экспертов Красного моря",
+        catSnorkeling: "Снорклинг и дайвинг",
+        catQuads: "Квадроциклы и багги",
+        navInspiration: "Идеи для путешествий",
+        searchPlaceholder: "Поиск туров, Белый остров, квадроциклы, Фарша...",
+        searchBtn: "Поиск",
+        crumbHome: "Главная", crumbEgypt: "Египет", crumbSinai: "Южный Синай", crumbSharm: "Шарм-эль-Шейх",
+        heroTitle: "Откройте для себя Шарм-эль-Шейх",
+        heroSubtitle: "Исследуйте скрытые коралловые рифы и сафари в пустыне Синай с Sharm Secrets.",
+        selectDateLabel: "Выберите дату", travelersLabel: "Участники",
+        guestOpt1: "1 Взрослый", guestOpt2: "2 Взрослых", guestOpt4: "Семья (4 Гостя)",
+        checkAvailability: "Проверить наличие",
+        toursSectionTitle: "Экскурсии и развлечения в Шарм-эль-Шейхе",
+        showingCount: (n) => `Показано <span class="font-bold text-navy-900">${n}</span> проверенных экскурсий`,
+        filterPickup: "Трансфер из отеля", filterDeals: "Спецпредложения",
+        sortRecommended: "Сортировка: Рекомендуемые", sortPriceAsc: "Цена: по возрастанию", sortPriceDesc: "Цена: по убыванию", sortRating: "Рейтинг: высокий",
+        activeFiltersLabel: "Активные фильтры:", clearAllFilters: "Сбросить",
+        emptyTitle: "Экскурсий не найдено", emptyDesc: "Попробуйте сбросить фильтры.", showAllBtn: "Показать все",
+        savePct: (pct) => `Скидка ${pct}%`, freeCancellation: "Бесплатная отмена", wasPrice: (p) => `Было ${p}`, fromLabel: "От", perPerson: "за человека",
+        sightsEyebrow: "Обязательно к посещению", sightsTitle: "Главные достопримечательности Шарм-эль-Шейха", activitiesBadge: (n) => `${n} экскурсий`,
+        guidesEyebrow: "Советы экспертов", guidesTitle: "Путеводители и секреты Шарм-эль-Шейха", readGuideBtn: "Читать",
+        newsBadge: "Секретные скидки", newsTitle: "Открывайте секреты Шарм-эль-Шейха каждую неделю",
+        newsDesc: "Получайте скидки на закатные яхты и тайные рифы прямо на почту.",
+        newsBtn: "Открыть секреты",
+        modalHighlights: "Главные впечатления", modalItinerary: "Программа", modalIncluded: "Включено",
+        modalPerAdult: "/ взрослый", modalTourDate: "Дата", modalAdultsLabel: "Взрослые (13+)", modalChildrenLabel: "Дети (3–12)",
+        modalTotal: "Итого", modalReserveBtn: "Забронировать сейчас и оплатить позже",
+        drawerWishlistTitle: "Избранное", drawerCartTitle: "Ваши бронирования"
+      }
+    };
+
+    // PERSISTENT CMS STORE (Saved in localStorage)
+    function loadCMSData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.tours) && parsed.tours.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) { /* fallback to defaults */ }
+
+      const initialBookings = [
+        {
+          bookingId: 'SES-849201',
+          tourId: 1,
+          customerName: 'Elena Petrova',
+          customerEmail: 'elena.p@example.com',
+          date: new Date(Date.now() + 86400000 * 3).toISOString().split('T')[0],
+          adults: 2,
+          children: 1,
+          totalUSD: 73,
+          status: 'Confirmed'
+        },
+        {
+          bookingId: 'SES-849202',
+          tourId: 5,
+          customerName: 'Marcus Vance',
+          customerEmail: 'mvance@example.com',
+          date: new Date(Date.now() + 86400000 * 5).toISOString().split('T')[0],
+          adults: 2,
+          children: 0,
+          totalUSD: 626,
+          status: 'Pending'
+        }
+      ];
+
+      return {
+        tours: JSON.parse(JSON.stringify(DEFAULT_TOURS)),
+        currencies: JSON.parse(JSON.stringify(DEFAULT_CURRENCIES)),
+        bookings: initialBookings,
+        subscribers: [
+          { email: 'sarah.travels@example.com', joined: '2026-11-28' },
+          { email: 'ivan.sofia@example.bg', joined: '2026-11-30' }
+        ]
+      };
+    }
+
+    let cms = loadCMSData();
+
+    function saveCMSData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cms));
+      } catch (e) { /* ignore quota errors */ }
+      updateDynamicCounters();
+    }
+
+    // RUNTIME UI STATE
+    let state = {
+      lang: 'EN',
+      currency: 'USD',
+      selectedCategory: 'All Activities',
+      searchQuery: '',
+      sortBy: 'recommended',
+      quickFilters: { pickup: false, deals: false },
+      wishlist: [1, 4],
+      activeTour: null,
+      bookingForm: {
+        date: new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
+        adults: 2,
+        children: 0,
+        guestName: ''
+      },
+      adminAuthenticated: false,
+      adminTab: 'overview',
+      adminSearch: ''
+    };
+
+    function t(key, ...args) {
+      const dict = UI_STRINGS[state.lang] || UI_STRINGS.EN;
+      const val = dict[key] !== undefined ? dict[key] : UI_STRINGS.EN[key];
+      return typeof val === 'function' ? val(...args) : val;
+    }
+
+    function formatPrice(usdAmount) {
+      const curr = cms.currencies[state.currency] || cms.currencies.USD;
+      const converted = Math.round(usdAmount * curr.rate);
+      return `${curr.symbol}${converted.toLocaleString()}`;
+    }
+
+    function updateDynamicCounters() {
+      const heroBadge = document.getElementById('hero-badge-dynamic');
+      if (heroBadge) {
+        heroBadge.textContent = `OFFICIAL LOCAL MARKETPLACE • ${cms.tours.length} CURATED EXPERIENCES`;
+      }
+      const adminToursPill = document.getElementById('admin-tours-count-pill');
+      if (adminToursPill) adminToursPill.textContent = cms.tours.length;
+      const adminBookingsPill = document.getElementById('admin-bookings-count-pill');
+      if (adminBookingsPill) adminBookingsPill.textContent = cms.bookings.length;
+    }
+
+    // INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroDateInput = document.getElementById('hero-date-input');
+      if (heroDateInput) {
+        heroDateInput.value = state.bookingForm.date;
+        heroDateInput.min = new Date().toISOString().split('T')[0];
+      }
+
+      // Populate editor category dropdown
+      const editCatSelect = document.getElementById('edit-category');
+      editCatSelect.innerHTML = CATEGORIES.filter(c => c !== 'All Activities')
+        .map(c => `<option value="${c}">${c}</option>`).join('');
+
+      updateDynamicCounters();
+      applyLanguage('EN');
+      updateHeaderBadges();
+
+      document.getElementById('language-selector').addEventListener('change', (e) => {
+        applyLanguage(e.target.value);
+      });
+
+      document.getElementById('currency-selector').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        renderToursGrid();
+        if (state.activeTour) renderTourModal(state.activeTour);
+        renderDrawerContent();
+      });
+
+      document.getElementById('global-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim();
+        document.getElementById('clear-search-btn').classList.toggle('hidden', !state.searchQuery);
+        renderToursGrid();
+      });
+
+      document.getElementById('sort-selector').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderToursGrid();
+      });
+    });
+
+    // =====================================================================
+    // STOREFRONT RENDERING
+    // =====================================================================
+    function applyLanguage(newLang) {
+      state.lang = newLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (val) el.textContent = val;
+      });
+      document.getElementById('global-search-input').placeholder = t('searchPlaceholder');
+
+      const guestsSel = document.getElementById('hero-guests-select');
+      const prevGuests = guestsSel.value || "2";
+      guestsSel.innerHTML = `
+        <option value="1">${t('guestOpt1')}</option>
+        <option value="2">${t('guestOpt2')}</option>
+        <option value="4">${t('guestOpt4')}</option>
+      `;
+      guestsSel.value = prevGuests;
+
+      const sortSel = document.getElementById('sort-selector');
+      sortSel.innerHTML = `
+        <option value="recommended">${t('sortRecommended')}</option>
+        <option value="price-asc">${t('sortPriceAsc')}</option>
+        <option value="price-desc">${t('sortPriceDesc')}</option>
+        <option value="rating">${t('sortRating')}</option>
+      `;
+      sortSel.value = state.sortBy;
+
+      renderCategoryPills();
+      renderToursGrid();
+      renderTopSights();
+      renderTravelGuides();
+      if (state.activeTour) renderTourModal(state.activeTour);
+      renderDrawerContent();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills-container');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All Activities'
+          ? cms.tours.length
+          : cms.tours.filter(t => t.tags.includes(cat)).length;
+        const isActive = state.selectedCategory === cat;
+        const label = (CATEGORY_LABELS[cat] && CATEGORY_LABELS[cat][state.lang]) || cat;
+        return `
+          <button
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${
+              isActive
+                ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
+                : 'bg-white text-navy-900 border-gray-300 hover:border-navy-900 hover:bg-gray-50'
+            }"
+          >
+            ${label} <span class="${isActive ? 'text-white/75' : 'text-gray-400'} ml-0.5">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryPills();
+      renderToursGrid();
+    }
+
+    function toggleQuickFilter(key) {
+      state.quickFilters[key] = !state.quickFilters[key];
+      const btn = document.getElementById(`filter-${key}-btn`);
+      btn.classList.toggle('bg-navy-900', state.quickFilters[key]);
+      btn.classList.toggle('text-white', state.quickFilters[key]);
+      btn.classList.toggle('border-navy-900', state.quickFilters[key]);
+      btn.classList.toggle('bg-white', !state.quickFilters[key]);
+      btn.classList.toggle('text-navy-900', !state.quickFilters[key]);
+      renderToursGrid();
+    }
+
+    function filterBySearch(keyword) {
+      state.searchQuery = keyword;
+      state.selectedCategory = 'All Activities';
+      document.getElementById('global-search-input').value = keyword;
+      document.getElementById('clear-search-btn').classList.remove('hidden');
+      renderCategoryPills();
+      renderToursGrid();
+      scrollToTours();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderToursGrid();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'All Activities';
+      state.searchQuery = '';
+      state.sortBy = 'recommended';
+      state.quickFilters = { pickup: false, deals: false };
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      ['pickup', 'deals'].forEach(key => {
+        const btn = document.getElementById(`filter-${key}-btn`);
+        btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
+        btn.classList.add('bg-white', 'text-navy-900', 'border-gray-300');
+      });
+      renderCategoryPills();
+      renderToursGrid();
+    }
+
+    function scrollToTours() {
+      document.getElementById('tours-anchor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyHeroAvailability() {
+      const dateVal = document.getElementById('hero-date-input').value;
+      const guestsVal = parseInt(document.getElementById('hero-guests-select').value, 10);
+      if (dateVal) state.bookingForm.date = dateVal;
+      state.bookingForm.adults = guestsVal || 2;
+      scrollToTours();
+    }
+
+    function renderToursGrid() {
+      let filtered = [...cms.tours];
+
+      if (state.selectedCategory !== 'All Activities') {
+        filtered = filtered.filter(tour => tour.tags.includes(state.selectedCategory));
+      }
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        filtered = filtered.filter(tour =>
+          tour.title.EN.toLowerCase().includes(q) ||
+          (tour.title.BG || '').toLowerCase().includes(q) ||
+          (tour.title.RU || '').toLowerCase().includes(q) ||
+          tour.category.toLowerCase().includes(q)
+        );
+      }
+      if (state.quickFilters.pickup) filtered = filtered.filter(tour => tour.pickup);
+      if (state.quickFilters.deals) filtered = filtered.filter(tour => tour.wasPriceUSD && tour.wasPriceUSD > tour.priceUSD);
+
+      switch (state.sortBy) {
+        case 'price-asc': filtered.sort((a, b) => a.priceUSD - b.priceUSD); break;
+        case 'price-desc': filtered.sort((a, b) => b.priceUSD - a.priceUSD); break;
+        case 'rating': filtered.sort((a, b) => b.rating - a.rating); break;
+        default: filtered.sort((a, b) => a.id - b.id);
+      }
+
+      document.getElementById('results-count-text').innerHTML = t('showingCount', filtered.length);
+
+      const activeBanner = document.getElementById('active-filter-banner');
+      const activeParts = [];
+      if (state.selectedCategory !== 'All Activities') activeParts.push(CATEGORY_LABELS[state.selectedCategory]?.[state.lang] || state.selectedCategory);
+      if (state.searchQuery) activeParts.push(`"${state.searchQuery}"`);
+      if (state.quickFilters.pickup) activeParts.push(t('filterPickup'));
+      if (state.quickFilters.deals) activeParts.push(t('filterDeals'));
+
+      if (activeParts.length > 0) {
+        activeBanner.classList.remove('hidden');
+        document.getElementById('active-filter-summary').textContent = activeParts.join(' • ');
+      } else {
+        activeBanner.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('tours-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(tour => {
+        const isWishlisted = state.wishlist.includes(tour.id);
+        const discountPct = (tour.wasPriceUSD && tour.wasPriceUSD > tour.priceUSD)
+          ? Math.round(((tour.wasPriceUSD - tour.priceUSD) / tour.wasPriceUSD) * 100)
+          : 0;
+        const tourTitle = tour.title[state.lang] || tour.title.EN;
+        const tourCategory = CATEGORY_LABELS[tour.category]?.[state.lang] || tour.category;
+        const tourDuration = tour.duration[state.lang] || tour.duration.EN;
+        const tourFeatures = tour.features[state.lang] || tour.features.EN;
+        const tourBadge = tour.badge ? (BADGE_LABELS[tour.badge]?.[state.lang] || tour.badge) : null;
+
+        return `
+          <article onclick="openTourModal(${tour.id})" class="tour-card group bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col cursor-pointer">
+            <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+              <img src="${tour.image}" onerror="this.src='https://placehold.co/600x400/1A2B49/FFFFFF?text=Sharm+Secrets'" alt="${tourTitle}" loading="lazy" class="tour-img w-full h-full object-cover" />
+              ${tourBadge ? `<span class="absolute top-3 left-3 ${tour.badgeColor || 'bg-navy-900 text-white'} text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg shadow-sm">${tourBadge}</span>` : ''}
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist(${tour.id});" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition">
+                <svg class="w-5 h-5 ${isWishlisted ? 'text-coral-500 fill-coral-500' : 'text-navy-900'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </button>
+              ${discountPct > 0 ? `<span class="absolute bottom-2.5 left-3 bg-coral-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md shadow-xs">${t('savePct', discountPct)}</span>` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500">${tourCategory}</p>
+                <h3 class="mt-1 font-display font-bold text-[15px] leading-snug text-navy-900 group-hover:text-coral-500 transition line-clamp-2">${tourTitle}</h3>
+                <p class="mt-2 text-xs text-gray-600 font-medium">${tourDuration} &bull; ${tourFeatures}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gray-100">
+                <div class="flex items-center gap-1 text-xs">
+                  <svg class="w-4 h-4 text-gold-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <span class="font-extrabold text-navy-900">${Number(tour.rating).toFixed(1)}</span>
+                  <span class="text-gray-500">(${Number(tour.reviews).toLocaleString()})</span>
+                </div>
+                <div class="mt-1.5">
+                  ${discountPct > 0 ? `<span class="text-xs text-gray-400 line-through block">${t('wasPrice', formatPrice(tour.wasPriceUSD))}</span>` : `<span class="text-[11px] text-teal-600 font-semibold block">${t('freeCancellation')}</span>`}
+                  <div class="flex items-baseline gap-1 flex-wrap">
+                    <span class="text-xs text-gray-500 font-medium">${t('fromLabel')}</span>
+                    <span class="font-display text-lg font-extrabold ${discountPct > 0 ? 'text-coral-500' : 'text-navy-900'}">${formatPrice(tour.priceUSD)}</span>
+                    <span class="text-xs text-gray-500">${t('perPerson')}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTopSights() {
+      document.getElementById('top-sights-grid').innerHTML = TOP_SIGHTS.map(sight => {
+        const sName = sight.name[state.lang] || sight.name.EN;
+        const sTagline = sight.tagline[state.lang] || sight.tagline.EN;
+        return `
+          <div onclick="filterBySearch('${sight.searchKeyword}')" class="group relative h-52 rounded-2xl overflow-hidden cursor-pointer shadow-sm border border-gray-200">
+            <img src="${sight.image}" alt="${sName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/35 to-transparent"></div>
+            <div class="absolute top-3.5 left-3.5">
+              <span class="bg-white/95 text-navy-900 text-xs font-extrabold px-3 py-1 rounded-full">${t('activitiesBadge', sight.activitiesCount)}</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <h3 class="font-display text-lg font-extrabold group-hover:text-coral-400 transition">${sName}</h3>
+              <p class="text-xs text-white/80 line-clamp-1 mt-0.5">${sTagline}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTravelGuides() {
+      document.getElementById('guides-grid').innerHTML = TRAVEL_GUIDES.map(guide => {
+        const gTitle = guide.title[state.lang] || guide.title.EN;
+        const gExcerpt = guide.excerpt[state.lang] || guide.excerpt.EN;
+        const gTag = guide.tag[state.lang] || guide.tag.EN;
+        const gRead = guide.readTime[state.lang] || guide.readTime.EN;
+        return `
+          <article onclick="openGuideModal(${guide.id})" class="group bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col cursor-pointer hover:shadow-lg transition">
+            <div class="relative aspect-[16/10] overflow-hidden bg-gray-100">
+              <img src="${guide.image}" alt="${gTitle}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 bg-white/95 text-navy-900 text-[11px] font-bold px-2.5 py-1 rounded-lg">${gTag}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-semibold text-gray-400">${gRead}</span>
+                <h3 class="mt-1 font-display font-bold text-base text-navy-900 group-hover:text-coral-500 transition leading-snug">${gTitle}</h3>
+                <p class="mt-2 text-xs text-gray-600 line-clamp-2">${gExcerpt}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gray-100 text-xs font-bold text-coral-500">${t('readGuideBtn')} &rarr;</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // TOUR DETAIL & LIVE RESERVATION MODAL
+    function openTourModal(tourId) {
+      const tour = cms.tours.find(item => item.id === tourId);
+      if (!tour) return;
+      state.activeTour = tour;
+      renderTourModal(tour);
+      document.getElementById('tour-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeTourModal() {
+      document.getElementById('tour-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      state.activeTour = null;
+    }
+
+    function updateBookingGuests(type, delta) {
+      if (type === 'adults') state.bookingForm.adults = Math.max(1, Math.min(15, state.bookingForm.adults + delta));
+      else state.bookingForm.children = Math.max(0, Math.min(10, state.bookingForm.children + delta));
+      if (state.activeTour) renderTourModal(state.activeTour);
+    }
+
+    function renderTourModal(tour) {
+      const adultPriceUSD = tour.priceUSD;
+      const childPriceUSD = Math.round(tour.priceUSD * 0.5);
+      const totalUSD = (adultPriceUSD * state.bookingForm.adults) + (childPriceUSD * state.bookingForm.children);
+      const tourTitle = tour.title[state.lang] || tour.title.EN;
+      const tourCategory = CATEGORY_LABELS[tour.category]?.[state.lang] || tour.category;
+      const tourDuration = tour.duration[state.lang] || tour.duration.EN;
+      const tourHighlights = tour.highlights[state.lang] || tour.highlights.EN;
+      const tourItinerary = tour.itinerary[state.lang] || tour.itinerary.EN;
+      const tourIncluded = tour.included[state.lang] || tour.included.EN;
+
+      document.getElementById('tour-modal-content').innerHTML = `
+        <div class="relative h-56 sm:h-64 bg-navy-900">
+          <img src="${tour.image}" alt="${tourTitle}" class="w-full h-full object-cover opacity-85" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/30 to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-14 text-white">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="bg-coral-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md">${tourCategory}</span>
+              <span class="bg-white/20 backdrop-blur-xs text-white text-xs font-semibold px-2.5 py-0.5 rounded-md">★ ${Number(tour.rating).toFixed(1)} (${Number(tour.reviews).toLocaleString()})</span>
+              <span class="bg-white/20 backdrop-blur-xs text-white text-xs font-semibold px-2.5 py-0.5 rounded-md">${tourDuration}</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold leading-snug">${tourTitle}</h2>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <h3 class="font-display font-bold text-base text-navy-900 mb-2.5">${t('modalHighlights')}</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                ${tourHighlights.map(item => `
+                  <li class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-4 border border-gray-200">
+              <h4 class="font-display font-bold text-sm text-navy-900 mb-1">${t('modalItinerary')}</h4>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${tourItinerary}</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-sm text-navy-900 mb-2">${t('modalIncluded')}</h4>
+              <div class="flex flex-wrap gap-2">
+                ${tourIncluded.map(inc => `<span class="bg-teal-50 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">${inc}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 space-y-3.5">
+              <div class="flex items-baseline justify-between border-b border-gray-200 pb-3">
+                <div>
+                  <span class="font-display text-2xl font-extrabold text-navy-900">${formatPrice(tour.priceUSD)}</span>
+                  <span class="text-xs text-gray-500"> ${t('modalPerAdult')}</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">Guest Full Name</label>
+                <input type="text" placeholder="e.g. Sophia Laurent" value="${state.bookingForm.guestName}" oninput="state.bookingForm.guestName = this.value" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm font-medium text-navy-900 outline-none focus:border-navy-900" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">${t('modalTourDate')}</label>
+                <input type="date" value="${state.bookingForm.date}" min="${new Date().toISOString().split('T')[0]}" onchange="state.bookingForm.date = this.value" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm font-semibold text-navy-900 outline-none" />
+              </div>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-gray-200">
+                <div>
+                  <span class="text-xs font-bold text-navy-900 block">${t('modalAdultsLabel')}</span>
+                  <span class="text-[11px] text-gray-500">${formatPrice(adultPriceUSD)}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="updateBookingGuests('adults', -1)" class="w-7 h-7 rounded-full bg-gray-100 font-bold">-</button>
+                  <span class="font-bold text-sm w-4 text-center">${state.bookingForm.adults}</span>
+                  <button type="button" onclick="updateBookingGuests('adults', 1)" class="w-7 h-7 rounded-full bg-gray-100 font-bold">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-gray-200">
+                <div>
+                  <span class="text-xs font-bold text-navy-900 block">${t('modalChildrenLabel')}</span>
+                  <span class="text-[11px] text-gray-500">${formatPrice(childPriceUSD)}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="updateBookingGuests('children', -1)" class="w-7 h-7 rounded-full bg-gray-100 font-bold">-</button>
+                  <span class="font-bold text-sm w-4 text-center">${state.bookingForm.children}</span>
+                  <button type="button" onclick="updateBookingGuests('children', 1)" class="w-7 h-7 rounded-full bg-gray-100 font-bold">+</button>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-gray-200 flex items-center justify-between">
+                <span class="text-sm font-bold text-navy-900">${t('modalTotal')}</span>
+                <span class="font-display text-2xl font-extrabold text-coral-500">${formatPrice(totalUSD)}</span>
+              </div>
+              <button type="button" onclick="confirmTourBooking(${tour.id})" class="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-coral-500/25 transition">
+                ${t('modalReserveBtn')}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmTourBooking(tourId) {
+      const tour = cms.tours.find(item => item.id === tourId);
+      if (!tour) return;
+
+      const totalUSD = (tour.priceUSD * state.bookingForm.adults) + (Math.round(tour.priceUSD * 0.5) * state.bookingForm.children);
+      const guestName = state.bookingForm.guestName.trim() || 'Online Guest';
+
+      cms.bookings.unshift({
+        bookingId: 'SES-' + Math.floor(100000 + Math.random() * 900000),
+        tourId: tour.id,
+        customerName: guestName,
+        customerEmail: 'guest@sharmsecrets.com',
+        date: state.bookingForm.date,
+        adults: state.bookingForm.adults,
+        children: state.bookingForm.children,
+        totalUSD,
+        status: 'Confirmed'
+      });
+
+      saveCMSData();
+      updateHeaderBadges();
+      closeTourModal();
+      openDrawer('cart');
+      showToast(`Reservation confirmed! Sent to Admin Bookings.`);
+    }
+
+    function openGuideModal(guideId) {
+      const guide = TRAVEL_GUIDES.find(g => g.id === guideId);
+      if (!guide) return;
+      const gTitle = guide.title[state.lang] || guide.title.EN;
+      const gContent = guide.fullContent[state.lang] || guide.fullContent.EN;
+      document.getElementById('guide-modal-content').innerHTML = `
+        <div class="relative h-52 bg-navy-900">
+          <img src="${guide.image}" alt="${gTitle}" class="w-full h-full object-cover opacity-85" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 to-transparent"></div>
+          <h2 class="absolute bottom-4 left-6 right-12 font-display text-xl font-extrabold text-white">${gTitle}</h2>
+        </div>
+        <div class="p-6 space-y-3">
+          ${gContent.map(p => `<p class="text-sm text-gray-700 leading-relaxed">${p}</p>`).join('')}
+        </div>
+      `;
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guide-modal').classList.add('hidden');
+    }
+
+    // WISHLIST & CART DRAWER
+    let activeDrawerTab = 'wishlist';
+
+    function toggleWishlist(tourId) {
+      const idx = state.wishlist.indexOf(tourId);
+      if (idx > -1) state.wishlist.splice(idx, 1);
+      else state.wishlist.push(tourId);
+      updateHeaderBadges();
+      renderToursGrid();
+      renderDrawerContent();
+    }
+
+    function updateHeaderBadges() {
+      const wBadge = document.getElementById('wishlist-badge');
+      const cBadge = document.getElementById('cart-badge');
+      wBadge.textContent = state.wishlist.length;
+      wBadge.classList.toggle('hidden', state.wishlist.length === 0);
+      cBadge.textContent = cms.bookings.length;
+      cBadge.classList.toggle('hidden', cms.bookings.length === 0);
+    }
+
+    function openDrawer(tab = 'wishlist') {
+      activeDrawerTab = tab;
+      document.getElementById('side-drawer-overlay').classList.remove('hidden');
+      switchDrawerTab(tab);
+    }
+
+    function closeDrawer() {
+      document.getElementById('side-drawer-overlay').classList.add('hidden');
+    }
+
+    function switchDrawerTab(tab) {
+      activeDrawerTab = tab;
+      const wBtn = document.getElementById('tab-wishlist-btn');
+      const cBtn = document.getElementById('tab-cart-btn');
+      document.getElementById('drawer-title').textContent = tab === 'wishlist' ? t('drawerWishlistTitle') : t('drawerCartTitle');
+      wBtn.className = tab === 'wishlist' ? 'py-2 text-xs font-bold rounded-lg bg-white text-navy-900 shadow-xs' : 'py-2 text-xs font-bold rounded-lg text-gray-500';
+      cBtn.className = tab === 'cart' ? 'py-2 text-xs font-bold rounded-lg bg-white text-navy-900 shadow-xs' : 'py-2 text-xs font-bold rounded-lg text-gray-500';
+      renderDrawerContent();
+    }
+
+    function renderDrawerContent() {
+      document.getElementById('tab-wishlist-btn').textContent = `Wishlist (${state.wishlist.length})`;
+      document.getElementById('tab-cart-btn').textContent = `Reserved (${cms.bookings.length})`;
+      const body = document.getElementById('drawer-body');
+      const footer = document.getElementById('drawer-footer');
+
+      if (activeDrawerTab === 'wishlist') {
+        const saved = cms.tours.filter(tour => state.wishlist.includes(tour.id));
+        body.innerHTML = saved.length === 0
+          ? `<p class="text-center text-xs text-gray-500 py-10">No saved tours yet.</p>`
+          : saved.map(tour => `
+              <div class="flex gap-3 bg-white p-3 rounded-2xl border border-gray-200">
+                <img src="${tour.image}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-display font-bold text-xs text-navy-900 line-clamp-2">${tour.title[state.lang] || tour.title.EN}</h4>
+                  <p class="text-xs font-extrabold text-coral-500 mt-1">${formatPrice(tour.priceUSD)}</p>
+                  <button onclick="closeDrawer(); openTourModal(${tour.id});" class="mt-1.5 text-[11px] font-bold bg-navy-900 text-white px-2.5 py-1 rounded-lg">Book</button>
+                </div>
+              </div>
+            `).join('');
+        footer.innerHTML = `<button onclick="closeDrawer()" class="w-full bg-navy-900 text-white text-sm font-bold py-3 rounded-xl">Continue Exploring</button>`;
+      } else {
+        body.innerHTML = cms.bookings.length === 0
+          ? `<p class="text-center text-xs text-gray-500 py-10">No reservations yet.</p>`
+          : cms.bookings.map(b => {
+              const tourObj = cms.tours.find(t => t.id === b.tourId);
+              const title = tourObj ? (tourObj.title[state.lang] || tourObj.title.EN) : 'Sharm Excursion';
+              return `
+                <div class="bg-white p-4 rounded-2xl border border-gray-200 space-y-1.5">
+                  <div class="flex justify-between items-center">
+                    <span class="text-[11px] font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">${b.status} &bull; ${b.bookingId}</span>
+                    <span class="font-display font-extrabold text-sm text-navy-900">${formatPrice(b.totalUSD)}</span>
+                  </div>
+                  <h4 class="font-display font-bold text-xs text-navy-900">${title}</h4>
+                  <p class="text-[11px] text-gray-500">Date: <strong>${b.date}</strong> &bull; ${b.adults} Adult(s)</p>
+                </div>
+              `;
+            }).join('');
+        footer.innerHTML = `<button onclick="closeDrawer(); openAdminPortal(); switchAdminTab('bookings');" class="w-full bg-teal-600 text-white text-sm font-bold py-3 rounded-xl">Manage in Admin Panel</button>`;
+      }
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input.value) {
+        cms.subscribers.unshift({ email: input.value.trim(), joined: new Date().toISOString().split('T')[0] });
+        saveCMSData();
+        document.getElementById('newsletter-feedback').classList.remove('hidden');
+        input.value = '';
+        showToast('Subscribed! Added to Admin Subscribers.');
+      }
+    }
+
+    // =====================================================================
+    // ADMIN PORTAL ENGINE (LOGIN, OVERVIEW, CRUD TOURS, BOOKINGS, RATES)
+    // =====================================================================
+    function openAdminPortal() {
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      if (state.adminAuthenticated) {
+        document.getElementById('admin-login-gate').classList.add('hidden');
+        document.getElementById('admin-dashboard-shell').classList.remove('hidden');
+        switchAdminTab(state.adminTab);
+      } else {
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+        document.getElementById('admin-dashboard-shell').classList.add('hidden');
+      }
+    }
+
+    function exitAdminPortal() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('storefront-view').classList.remove('hidden');
+      renderCategoryPills();
+      renderToursGrid();
+      updateHeaderBadges();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass-input').value.trim();
+      if (pass === 'sharm2026' || pass.length >= 4) {
+        state.adminAuthenticated = true;
+        document.getElementById('admin-login-gate').classList.add('hidden');
+        document.getElementById('admin-dashboard-shell').classList.remove('hidden');
+        switchAdminTab('overview');
+        showToast('Welcome to Sharm Secrets Admin');
+      } else {
+        showToast('Invalid passcode. Use sharm2026');
+      }
+    }
+
+    function adminLogout() {
+      state.adminAuthenticated = false;
+      openAdminPortal();
+      showToast('Admin session locked');
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        btn.classList.remove('bg-coral-500', 'text-white');
+        btn.classList.add('text-white/75', 'hover:bg-white/10');
+      });
+      const activeBtn = document.getElementById(`admin-nav-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-coral-500', 'text-white');
+        activeBtn.classList.remove('text-white/75', 'hover:bg-white/10');
+      }
+
+      const titles = {
+        overview: 'Dashboard Overview',
+        tours: 'Tours & Excursions Manager',
+        bookings: 'Customer Reservations',
+        settings: 'Exchange Rates & Subscribers'
+      };
+      document.getElementById('admin-page-title').textContent = titles[tab] || 'Admin Dashboard';
+
+      if (tab === 'overview') renderAdminOverview();
+      else if (tab === 'tours') renderAdminToursTable();
+      else if (tab === 'bookings') renderAdminBookingsTable();
+      else if (tab === 'settings') renderAdminSettings();
+    }
+
+    // TAB 1: ADMIN OVERVIEW
+    function renderAdminOverview() {
+      const totalRevenueUSD = cms.bookings
+        .filter(b => b.status !== 'Cancelled')
+        .reduce((sum, b) => sum + Number(b.totalUSD || 0), 0);
+      const avgRating = (cms.tours.reduce((s, t) => s + Number(t.rating), 0) / (cms.tours.length || 1)).toFixed(2);
+      const dealCount = cms.tours.filter(t => t.wasPriceUSD && t.wasPriceUSD > t.priceUSD).length;
+
+      document.getElementById('admin-main-content').innerHTML = `
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Projected Revenue</span>
+            <p class="font-display text-3xl font-extrabold text-navy-900 mt-1">$${totalRevenueUSD.toLocaleString()}</p>
+            <span class="inline-block mt-2 text-xs font-semibold text-teal-600 bg-teal-50 px-2.5 py-0.5 rounded-full">${cms.bookings.length} total reservations</span>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Live Excursions</span>
+            <p class="font-display text-3xl font-extrabold text-navy-900 mt-1">${cms.tours.length}</p>
+            <span class="inline-block mt-2 text-xs font-semibold text-coral-500 bg-coral-50 px-2.5 py-0.5 rounded-full">${dealCount} active promo deals</span>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Average Tour Rating</span>
+            <p class="font-display text-3xl font-extrabold text-navy-900 mt-1">${avgRating} <span class="text-gold-500 text-2xl">★</span></p>
+            <span class="inline-block mt-2 text-xs font-semibold text-gray-500">Across EN / BG / RU</span>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Newsletter Leads</span>
+            <p class="font-display text-3xl font-extrabold text-navy-900 mt-1">${cms.subscribers.length}</p>
+            <span class="inline-block mt-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">10% Secret Deal List</span>
+          </div>
+        </div>
+
+        <!-- Recent Bookings & Quick Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-gray-200 p-5 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-base text-navy-900">Recent Bookings</h3>
+              <button onclick="switchAdminTab('bookings')" class="text-xs font-bold text-coral-500 hover:underline">View all &rarr;</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-gray-200 text-gray-400 text-[11px] uppercase">
+                    <th class="py-2.5">Ref</th>
+                    <th class="py-2.5">Guest</th>
+                    <th class="py-2.5">Excursion</th>
+                    <th class="py-2.5">Date</th>
+                    <th class="py-2.5">Total</th>
+                    <th class="py-2.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  ${cms.bookings.slice(0, 5).map(b => {
+                    const tour = cms.tours.find(t => t.id === b.tourId);
+                    const badgeClass = b.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : b.status === 'Cancelled' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700';
+                    return `
+                      <tr>
+                        <td class="py-3 font-bold text-navy-900">${b.bookingId}</td>
+                        <td class="py-3 font-medium">${b.customerName}</td>
+                        <td class="py-3 text-gray-600 max-w-[200px] truncate">${tour ? tour.title.EN : 'Excursion'}</td>
+                        <td class="py-3 text-gray-600">${b.date}</td>
+                        <td class="py-3 font-extrabold text-navy-900">$${b.totalUSD}</td>
+                        <td class="py-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${b.status}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-gray-200 p-5 shadow-xs space-y-4">
+            <h3 class="font-display font-bold text-base text-navy-900">Quick CMS Actions</h3>
+            <button onclick="openTourEditorModal(null)" class="w-full text-left p-3.5 rounded-xl bg-coral-50 hover:bg-coral-100 border border-coral-500/20 transition flex items-center justify-between">
+              <div>
+                <span class="font-bold text-sm text-coral-600 block">+ Create New Excursion</span>
+                <span class="text-xs text-gray-600">Publish to EN, BG &amp; RU storefront</span>
+              </div>
+              <span class="text-coral-500 font-bold">&rarr;</span>
+            </button>
+            <button onclick="switchAdminTab('tours')" class="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-gray-200 transition flex items-center justify-between">
+              <div>
+                <span class="font-bold text-sm text-navy-900 block">Edit Prices &amp; Promo Badges</span>
+                <span class="text-xs text-gray-600">Instant live price updates</span>
+              </div>
+              <span class="text-navy-900 font-bold">&rarr;</span>
+            </button>
+            <button onclick="resetCMSToDefaults()" class="w-full text-left p-3.5 rounded-xl bg-white hover:bg-red-50 border border-gray-200 transition flex items-center justify-between">
+              <div>
+                <span class="font-bold text-xs text-gray-500 block">Reset Demo Catalog to Factory Defaults</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // TAB 2: TOURS & EXCURSIONS MANAGER (CREATE, INLINE PRICE EDIT, FULL EDIT, DELETE)
+    function renderAdminToursTable() {
+      const q = state.adminSearch.toLowerCase();
+      const filtered = cms.tours.filter(t =>
+        t.title.EN.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
+      );
+
+      document.getElementById('admin-main-content').innerHTML = `
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <input
+              type="text"
+              value="${state.adminSearch}"
+              oninput="state.adminSearch = this.value; renderAdminToursTable();"
+              placeholder="Filter tours by title or category..."
+              class="w-full sm:max-w-sm px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none focus:border-navy-900"
+            />
+            <span class="text-xs font-semibold text-gray-500">Showing ${filtered.length} of ${cms.tours.length} active tours</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 text-gray-400 text-[11px] uppercase">
+                  <th class="py-3">Excursion</th>
+                  <th class="py-3">Category</th>
+                  <th class="py-3">Badge</th>
+                  <th class="py-3">Price (USD)</th>
+                  <th class="py-3">Rating</th>
+                  <th class="py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${filtered.map(tour => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="py-3.5 pr-4">
+                      <div class="flex items-center gap-3">
+                        <img src="${tour.image}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-gray-100" />
+                        <div>
+                          <p class="font-bold text-navy-900 line-clamp-1">${tour.title.EN}</p>
+                          <p class="text-[11px] text-gray-400">${tour.duration.EN} &bull; ${tour.pickup ? 'Hotel pickup' : 'Meeting point'}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5">
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 text-xs font-semibold">${tour.category}</span>
+                    </td>
+                    <td class="py-3.5">
+                      ${tour.badge ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${tour.badgeColor || 'bg-navy-900 text-white'}">${tour.badge}</span>` : '<span class="text-gray-400 text-xs">—</span>'}
+                    </td>
+                    <td class="py-3.5">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-gray-400 font-bold">$</span>
+                        <input
+                          type="number"
+                          min="1"
+                          value="${tour.priceUSD}"
+                          onchange="quickUpdateTourPrice(${tour.id}, this.value)"
+                          class="w-20 px-2.5 py-1.5 rounded-lg border border-gray-300 font-extrabold text-coral-500 bg-white focus:border-navy-900 outline-none"
+                        />
+                      </div>
+                    </td>
+                    <td class="py-3.5 font-bold text-navy-900">
+                      ★ ${Number(tour.rating).toFixed(1)} <span class="text-gray-400 font-normal text-xs">(${tour.reviews})</span>
+                    </td>
+                    <td class="py-3.5 text-right whitespace-nowrap space-x-1.5">
+                      <button onclick="openTourEditorModal(${tour.id})" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">Edit</button>
+                      <button onclick="deleteTourById(${tour.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">Delete</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickUpdateTourPrice(tourId, newPrice) {
+      const tour = cms.tours.find(t => t.id === tourId);
+      const parsed = parseFloat(newPrice);
+      if (tour && !isNaN(parsed) && parsed > 0) {
+        tour.priceUSD = Math.round(parsed);
+        saveCMSData();
+        showToast(`Updated price to $${tour.priceUSD} on storefront`);
+      }
+    }
+
+    function deleteTourById(tourId) {
+      cms.tours = cms.tours.filter(t => t.id !== tourId);
+      saveCMSData();
+      renderAdminToursTable();
+      showToast('Excursion removed from storefront');
+    }
+
+    // TOUR EDITOR MODAL (ADD / EDIT)
+    function openTourEditorModal(tourId) {
+      const modal = document.getElementById('admin-tour-editor-modal');
+      const heading = document.getElementById('editor-modal-heading');
+
+      if (tourId === null) {
+        heading.textContent = 'Add New Excursion';
+        document.getElementById('edit-tour-id').value = '';
+        document.getElementById('edit-title-en').value = '';
+        document.getElementById('edit-title-bg').value = '';
+        document.getElementById('edit-title-ru').value = '';
+        document.getElementById('edit-category').value = 'Snorkeling & Diving';
+        document.getElementById('edit-badge').value = 'Top pick';
+        document.getElementById('edit-duration-hours').value = '6';
+        document.getElementById('edit-price-usd').value = '35';
+        document.getElementById('edit-was-usd').value = '45';
+        document.getElementById('edit-rating').value = '4.9';
+        document.getElementById('edit-pickup').checked = true;
+        document.getElementById('edit-image').value = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80';
+        document.getElementById('edit-highlights').value = 'Guided snorkeling at crystal-clear Red Sea reefs\nFresh buffet lunch & unlimited soft drinks\nRound-trip air-conditioned hotel transfers';
+        document.getElementById('edit-itinerary').value = '08:30 Hotel pickup → 09:30 Marina departure → 12:30 Lunch → 16:00 Return to hotel.';
+      } else {
+        const tour = cms.tours.find(t => t.id === tourId);
+        if (!tour) return;
+        heading.textContent = `Edit Excursion #${tour.id}`;
+        document.getElementById('edit-tour-id').value = tour.id;
+        document.getElementById('edit-title-en').value = tour.title.EN;
+        document.getElementById('edit-title-bg').value = tour.title.BG || '';
+        document.getElementById('edit-title-ru').value = tour.title.RU || '';
+        document.getElementById('edit-category').value = tour.category;
+        document.getElementById('edit-badge').value = tour.badge || '';
+        document.getElementById('edit-duration-hours').value = tour.durationHours || 5;
+        document.getElementById('edit-price-usd').value = tour.priceUSD;
+        document.getElementById('edit-was-usd').value = tour.wasPriceUSD || '';
+        document.getElementById('edit-rating').value = tour.rating;
+        document.getElementById('edit-pickup').checked = Boolean(tour.pickup);
+        document.getElementById('edit-image').value = tour.image;
+        document.getElementById('edit-highlights').value = (tour.highlights.EN || []).join('\n');
+        document.getElementById('edit-itinerary').value = tour.itinerary.EN || '';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeTourEditorModal() {
+      document.getElementById('admin-tour-editor-modal').classList.add('hidden');
+    }
+
+    function setEditorImagePreset(url) {
+      document.getElementById('edit-image').value = url;
+    }
+
+    function saveTourFromEditor(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('edit-tour-id').value;
+      const titleEN = document.getElementById('edit-title-en').value.trim();
+      const titleBG = document.getElementById('edit-title-bg').value.trim() || titleEN;
+      const titleRU = document.getElementById('edit-title-ru').value.trim() || titleEN;
+      const category = document.getElementById('edit-category').value;
+      const badge = document.getElementById('edit-badge').value || null;
+      const durationHours = parseFloat(document.getElementById('edit-duration-hours').value) || 5;
+      const priceUSD = Math.round(parseFloat(document.getElementById('edit-price-usd').value) || 25);
+      const wasRaw = document.getElementById('edit-was-usd').value;
+      const wasPriceUSD = wasRaw ? Math.round(parseFloat(wasRaw)) : null;
+      const rating = Math.min(5, Math.max(1, parseFloat(document.getElementById('edit-rating').value) || 4.8));
+      const pickup = document.getElementById('edit-pickup').checked;
+      const image = document.getElementById('edit-image').value.trim();
+      const highlightsList = document.getElementById('edit-highlights').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const itineraryText = document.getElementById('edit-itinerary').value.trim();
+
+      const tourPayload = {
+        id: idVal ? parseInt(idVal, 10) : (Math.max(0, ...cms.tours.map(t => t.id)) + 1),
+        title: { EN: titleEN, BG: titleBG, RU: titleRU },
+        category,
+        tags: [category, 'Day trips'],
+        badge,
+        badgeColor: badge ? (BADGE_STYLES[badge] || 'bg-navy-900 text-white') : '',
+        duration: { EN: `${durationHours} hours`, BG: `${durationHours} часа`, RU: `${durationHours} часов` },
+        durationHours,
+        features: {
+          EN: pickup ? 'Pickup available • Instant confirmation' : 'Meeting point • Instant confirmation',
+          BG: pickup ? 'Включен трансфер • Моментално потвърждение' : 'Сборен пункт • Моментално потвърждение',
+          RU: pickup ? 'Трансфер из отеля • Мгновенное подтверждение' : 'Место встречи • Мгновенное подтверждение'
+        },
+        pickup,
+        rating,
+        reviews: idVal ? (cms.tours.find(t => t.id === parseInt(idVal, 10))?.reviews || 120) : 1,
+        wasPriceUSD: (wasPriceUSD && wasPriceUSD > priceUSD) ? wasPriceUSD : null,
+        priceUSD,
+        image,
+        highlights: { EN: highlightsList, BG: highlightsList, RU: highlightsList },
+        itinerary: { EN: itineraryText, BG: itineraryText, RU: itineraryText },
+        included: {
+          EN: [pickup ? 'Hotel pickup & drop-off' : 'Local guide', 'All equipment & taxes'],
+          BG: [pickup ? 'Двупосочен трансфер' : 'Местен гид', 'Екипировка и такси'],
+          RU: [pickup ? 'Трансфер из/в отель' : 'Местный гид', 'Снаряжение и сборы']
+        }
+      };
+
+      if (idVal) {
+        const idx = cms.tours.findIndex(t => t.id === tourPayload.id);
+        if (idx > -1) cms.tours[idx] = tourPayload;
+        showToast('Excursion updated & published live!');
+      } else {
+        cms.tours.unshift(tourPayload);
+        showToast('New excursion published to storefront!');
+      }
+
+      saveCMSData();
+      closeTourEditorModal();
+      switchAdminTab('tours');
+    }
+
+    // TAB 3: BOOKINGS MANAGER
+    function renderAdminBookingsTable() {
+      document.getElementById('admin-main-content').innerHTML = `
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-base text-navy-900">All Reservations (${cms.bookings.length})</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-gray-200 text-gray-400 text-[11px] uppercase">
+                  <th class="py-3">Booking ID</th>
+                  <th class="py-3">Customer</th>
+                  <th class="py-3">Excursion</th>
+                  <th class="py-3">Tour Date</th>
+                  <th class="py-3">Guests</th>
+                  <th class="py-3">Total</th>
+                  <th class="py-3">Status</th>
+                  <th class="py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${cms.bookings.map(b => {
+                  const tour = cms.tours.find(t => t.id === b.tourId);
+                  const statusColor = b.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : b.status === 'Cancelled' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700';
+                  return `
+                    <tr>
+                      <td class="py-3.5 font-extrabold text-navy-900">${b.bookingId}</td>
+                      <td class="py-3.5 font-semibold">${b.customerName}</td>
+                      <td class="py-3.5 text-gray-600 max-w-[220px] truncate">${tour ? tour.title.EN : 'Excursion'}</td>
+                      <td class="py-3.5 font-medium">${b.date}</td>
+                      <td class="py-3.5 text-gray-600">${b.adults} Ad${b.children ? `, ${b.children} Ch` : ''}</td>
+                      <td class="py-3.5 font-extrabold text-coral-500">$${b.totalUSD}</td>
+                      <td class="py-3.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${b.status}</span></td>
+                      <td class="py-3.5 text-right whitespace-nowrap space-x-1">
+                        <button onclick="updateBookingStatus('${b.bookingId}', 'Confirmed')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Confirm</button>
+                        <button onclick="updateBookingStatus('${b.bookingId}', 'Cancelled')" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-red-50 text-red-600 text-xs font-bold">Cancel</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateBookingStatus(bookingId, newStatus) {
+      const item = cms.bookings.find(b => b.bookingId === bookingId);
+      if (item) {
+        item.status = newStatus;
+        saveCMSData();
+        renderAdminBookingsTable();
+        showToast(`Booking ${bookingId} marked as ${newStatus}`);
+      }
+    }
+
+    // TAB 4: EXCHANGE RATES & SUBSCRIBERS
+    function renderAdminSettings() {
+      document.getElementById('admin-main-content').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Currency Rates -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs space-y-4">
+            <h3 class="font-display font-bold text-base text-navy-900">Storefront Exchange Rates (Base: 1 USD)</h3>
+            <p class="text-xs text-gray-500">Adjust live conversion multipliers used across the website currency selector.</p>
+            <div class="space-y-3">
+              ${Object.keys(cms.currencies).map(code => `
+                <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-gray-200">
+                  <span class="font-bold text-sm text-navy-900">${code} (${cms.currencies[code].symbol})</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value="${cms.currencies[code].rate}"
+                    ${code === 'USD' ? 'disabled' : ''}
+                    onchange="updateCurrencyRate('${code}', this.value)"
+                    class="w-28 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-sm font-bold text-right outline-none"
+                  />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Newsletter Subscribers -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs space-y-4">
+            <h3 class="font-display font-bold text-base text-navy-900">Secret Deals Subscribers (${cms.subscribers.length})</h3>
+            <div class="divide-y divide-gray-100 max-h-72 overflow-y-auto">
+              ${cms.subscribers.map(sub => `
+                <div class="py-2.5 flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-semibold text-navy-900">${sub.email}</span>
+                  <span class="text-gray-400 text-xs">Joined ${sub.joined}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCurrencyRate(code, val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        cms.currencies[code].rate = num;
+        saveCMSData();
+        showToast(`Updated ${code} exchange rate to ${num}`);
+      }
+    }
+
+    function resetCMSToDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      cms = loadCMSData();
+      saveCMSData();
+      switchAdminTab('overview');
+      showToast('Restored default Sharm Secrets catalog');
+    }
+
+    // TOAST NOTIFICATION HELPER
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-navy-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 transition-all duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-coral-500 shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+  </script>
+</body>
+</html>
