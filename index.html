@@ -242,6 +242,16 @@
       </div>
     </section>
 
+    <!-- AIRPORT SERVICES: own category, at the top -->
+    <section id="airport-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+      <div class="mb-4">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700" data-i18n="airportEyebrow">Airport</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="airportTitle">Airport services at Sharm El-Sheikh (SSH)</h2>
+        <p class="text-sm text-gray-600 mt-1" data-i18n="airportSub">Meet &amp; Assist, VIP lounge and ramp transfer. Pick the level you want.</p>
+      </div>
+      <div id="airport-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
     <!-- MAIN TOURS GRID -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
@@ -897,6 +907,7 @@
         heroSubtitle: "Uncover hidden coral reefs, Sinai desert safaris, and iconic local gems with Sharm Secrets.",
         selectDateLabel: "Select Date", travelersLabel: "Travelers",
         guestOpt1: "1 Adult", guestOpt2: "2 Adults", guestOpt4: "Family (4 Guests)",
+        airportEyebrow: "Airport", airportTitle: "Airport services at Sharm El-Sheikh (SSH)", airportSub: "Meet & Assist, VIP lounge and ramp transfer. Pick the level you want.", airportView: "View details",
         checkAvailability: "Check availability",
         toursSectionTitle: "Tours & activities in Sharm El-Sheikh",
         showingCount: (n) => `Showing <span class="font-bold text-navy-900">${n}</span> verified local ${n === 1 ? 'experience' : 'experiences'}`,
@@ -927,6 +938,7 @@
         heroSubtitle: "Открийте скрити коралови рифове и сафарита в пустинята Синай с Sharm Secrets.",
         selectDateLabel: "Изберете дата", travelersLabel: "Пътуващи",
         guestOpt1: "1 Възрастен", guestOpt2: "2 Възрастни", guestOpt4: "Семейство (4 Гости)",
+        airportEyebrow: "Летище", airportTitle: "Летищни услуги в Шарм ел-Шейх (SSH)", airportSub: "Meet & Assist, VIP салон и трансфер до самолета.", airportView: "Вижте детайли",
         checkAvailability: "Провери наличност",
         toursSectionTitle: "Турове и дейности в Шарм ел-Шейх",
         showingCount: (n) => `Показани <span class="font-bold text-navy-900">${n}</span> проверени екскурзии`,
@@ -957,6 +969,7 @@
         heroSubtitle: "Исследуйте скрытые коралловые рифы и сафари в пустыне Синай с Sharm Secrets.",
         selectDateLabel: "Выберите дату", travelersLabel: "Участники",
         guestOpt1: "1 Взрослый", guestOpt2: "2 Взрослых", guestOpt4: "Семья (4 Гостя)",
+        airportEyebrow: "Аэропорт", airportTitle: "Аэропортовые услуги в Шарм-эль-Шейхе (SSH)", airportSub: "Meet & Assist, VIP-зал и трансфер к самолету.", airportView: "Подробнее",
         checkAvailability: "Проверить наличие",
         toursSectionTitle: "Экскурсии и развлечения в Шарм-эль-Шейхе",
         showingCount: (n) => `Показано <span class="font-bold text-navy-900">${n}</span> проверенных экскурсий`,
@@ -1112,6 +1125,7 @@
       sortSel.value = state.sortBy;
 
       renderCategoryPills();
+      renderAirportSection();
       renderToursGrid();
       renderTopSights();
       renderTravelGuides();
@@ -1119,12 +1133,37 @@
       renderDrawerContent();
     }
 
+    function renderAirportSection() {
+      const grid = document.getElementById('airport-grid');
+      if (!grid) return;
+      const items = cms.tours.filter(t => t.category === 'Airport services').sort((a, b) => a.priceUSD - b.priceUSD);
+      grid.innerHTML = items.map(tour => {
+        const tourTitle = tour.title[state.lang] || tour.title.EN;
+        const tourDuration = tour.duration[state.lang] || tour.duration.EN;
+        return `
+          <article onclick="openTourModal(${tour.id})" class="group bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col cursor-pointer hover:shadow-lg transition">
+            <div class="relative aspect-[16/9] bg-gray-100 overflow-hidden">
+              <img src="${tour.image}" onerror="this.src='https://placehold.co/600x400/1A2B49/FFFFFF?text=Sharm+Secrets'" alt="${tourTitle}" loading="lazy" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-teal-700 text-white text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg">${t('airportEyebrow')}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 class="font-display font-extrabold text-navy-900 text-sm leading-snug">${tourTitle}</h3>
+              <p class="text-xs text-gray-500 mt-1">${tourDuration}</p>
+              <div class="mt-3 flex items-center justify-between">
+                <span class="font-display text-xl font-extrabold text-navy-900">${formatPrice(tour.priceUSD)}</span>
+                <span class="text-xs font-bold text-coral-500">${t('airportView')} →</span>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
     function renderCategoryPills() {
       const container = document.getElementById('category-pills-container');
-      container.innerHTML = CATEGORIES.map(cat => {
+      container.innerHTML = CATEGORIES.filter(cat => cat !== 'Airport services').map(cat => {
         const count = cat === 'All Activities'
-          ? cms.tours.length
-          : cms.tours.filter(t => t.tags.includes(cat)).length;
+          ? cms.tours.filter(t => t.category !== 'Airport services').length
+          : cms.tours.filter(t => t.category !== 'Airport services' && t.tags.includes(cat)).length;
         const isActive = state.selectedCategory === cat;
         const label = (CATEGORY_LABELS[cat] && CATEGORY_LABELS[cat][state.lang]) || cat;
         return `
@@ -1205,7 +1244,7 @@
     }
 
     function renderToursGrid() {
-      let filtered = [...cms.tours];
+      let filtered = cms.tours.filter(t => t.category !== 'Airport services');
 
       if (state.selectedCategory !== 'All Activities') {
         filtered = filtered.filter(tour => tour.tags.includes(state.selectedCategory));
