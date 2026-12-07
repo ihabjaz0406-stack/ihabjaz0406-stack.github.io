@@ -912,7 +912,7 @@
         newsBtn: "Unlock Secrets",
         modalHighlights: "Experience Highlights", modalItinerary: "Sample Itinerary", modalIncluded: "What's Included",
         modalPerAdult: "/ adult", modalTourDate: "Tour Date", modalAdultsLabel: "Adults (13+)", modalChildrenLabel: "Children (3–12)",
-        modalTotal: "Total", modalReserveBtn: "Reserve Now & Pay Later",
+        modalTotal: "Total", modalReserveBtn: "Reserve Now & Pay Later", selectAdultsFirst: "Please add at least one adult before booking.",
         drawerWishlistTitle: "Saved Wishlist", drawerCartTitle: "Your Reservations"
       },
       BG: {
@@ -942,7 +942,7 @@
         newsBtn: "Отключи тайните",
         modalHighlights: "Акценти", modalItinerary: "Програма", modalIncluded: "Включено",
         modalPerAdult: "/ възрастен", modalTourDate: "Дата", modalAdultsLabel: "Възрастни (13+)", modalChildrenLabel: "Деца (3–12)",
-        modalTotal: "Общо", modalReserveBtn: "Резервирайте сега и платете по-късно",
+        modalTotal: "Общо", modalReserveBtn: "Резервирайте сега и платете по-късно", selectAdultsFirst: "Моля, добавете поне един възрастен преди резервация.",
         drawerWishlistTitle: "Списък с желания", drawerCartTitle: "Вашите резервации"
       },
       RU: {
@@ -972,7 +972,7 @@
         newsBtn: "Открыть секреты",
         modalHighlights: "Главные впечатления", modalItinerary: "Программа", modalIncluded: "Включено",
         modalPerAdult: "/ взрослый", modalTourDate: "Дата", modalAdultsLabel: "Взрослые (13+)", modalChildrenLabel: "Дети (3–12)",
-        modalTotal: "Итого", modalReserveBtn: "Забронировать сейчас и оплатить позже",
+        modalTotal: "Итого", modalReserveBtn: "Забронировать сейчас и оплатить позже", selectAdultsFirst: "Пожалуйста, добавьте хотя бы одного взрослого перед бронированием.",
         drawerWishlistTitle: "Избранное", drawerCartTitle: "Ваши бронирования"
       }
     };
@@ -1019,8 +1019,8 @@
       wishlist: [],
       activeTour: null,
       bookingForm: {
-        date: new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
-        adults: 2,
+        date: '',
+        adults: 0,
         children: 0,
         guestName: ''
       },
@@ -1093,8 +1093,9 @@
       document.getElementById('global-search-input').placeholder = t('searchPlaceholder');
 
       const guestsSel = document.getElementById('hero-guests-select');
-      const prevGuests = guestsSel.value || "2";
+      const prevGuests = guestsSel.value || "";
       guestsSel.innerHTML = `
+        <option value="">${t('travelersLabel')}</option>
         <option value="1">${t('guestOpt1')}</option>
         <option value="2">${t('guestOpt2')}</option>
         <option value="4">${t('guestOpt4')}</option>
@@ -1199,7 +1200,7 @@
       const dateVal = document.getElementById('hero-date-input').value;
       const guestsVal = parseInt(document.getElementById('hero-guests-select').value, 10);
       if (dateVal) state.bookingForm.date = dateVal;
-      state.bookingForm.adults = guestsVal || 2;
+      state.bookingForm.adults = guestsVal || 0;
       scrollToTours();
     }
 
@@ -1364,7 +1365,7 @@
     }
 
     function updateBookingGuests(type, delta) {
-      if (type === 'adults') state.bookingForm.adults = Math.max(1, Math.min(15, state.bookingForm.adults + delta));
+      if (type === 'adults') state.bookingForm.adults = Math.max(0, Math.min(15, state.bookingForm.adults + delta));
       else state.bookingForm.children = Math.max(0, Math.min(10, state.bookingForm.children + delta));
       if (state.activeTour) renderTourModal(state.activeTour);
     }
@@ -1462,7 +1463,7 @@
                 <span class="text-sm font-bold text-navy-900">${t('modalTotal')}</span>
                 <span class="font-display text-2xl font-extrabold text-coral-500">${formatPrice(totalUSD)}</span>
               </div>
-              <button type="button" onclick="confirmTourBooking(${tour.id})" class="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-coral-500/25 transition">
+              <button type="button" onclick="confirmTourBooking(${tour.id})" class="w-full ${state.bookingForm.adults < 1 ? 'bg-gray-300 text-gray-500 cursor-not-allowed' : 'bg-coral-500 hover:bg-coral-600 text-white shadow-lg shadow-coral-500/25'} font-bold text-sm py-3.5 px-5 rounded-xl transition">
                 ${t('modalReserveBtn')}
               </button>
             </div>
@@ -1480,11 +1481,15 @@
     function confirmTourBooking(tourId) {
       const tour = cms.tours.find(item => item.id === tourId);
       if (!tour) return;
+      if (state.bookingForm.adults < 1) {
+        showToast(t('selectAdultsFirst'));
+        return;
+      }
 
       const totalUSD = (tour.priceUSD * state.bookingForm.adults) + (Math.round(tour.priceUSD * 0.5) * state.bookingForm.children);
       const tourTitle = tour.title[state.lang] || tour.title.EN;
       const guests = state.bookingForm.adults + ' adult(s)' + (state.bookingForm.children > 0 ? ' + ' + state.bookingForm.children + ' child(ren)' : '');
-      const message = 'Hello Sharm Secrets! I would like to book: ' + tourTitle + ' on ' + state.bookingForm.date + ' for ' + guests + '. Estimated total: ' + formatPrice(totalUSD) + '. Thank you!';
+      const message = 'Hello Sharm Secrets! I would like to book: ' + tourTitle + ' on ' + (state.bookingForm.date || 'a date to be confirmed') + ' for ' + guests + '. Estimated total: ' + formatPrice(totalUSD) + '. Thank you!';
 
       window.open(whatsappUrl(message), '_blank');
       closeTourModal();
