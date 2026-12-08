@@ -444,16 +444,14 @@
       "Top pick": "bg-navy-900 text-white",
       "Bestseller": "bg-coral-500 text-white",
       "Secret Gem": "bg-teal-600 text-white",
-      "Luxury": "bg-amber-500 text-navy-900",
-      "5.0 ★ Rated": "bg-emerald-600 text-white"
+      "Luxury": "bg-amber-500 text-navy-900"
     };
 
     const BADGE_LABELS = {
       "Top pick": { EN: "Top pick", BG: "Топ избор", RU: "Выбор гостей" },
       "Bestseller": { EN: "Bestseller", BG: "Бестселър", RU: "Хит продаж" },
       "Secret Gem": { EN: "Secret Gem", BG: "Тайно бижу", RU: "Секретное место" },
-      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс" },
-      "5.0 ★ Rated": { EN: "5.0 ★ Rated", BG: "Оценка 5.0 ★", RU: "Рейтинг 5.0 ★" }
+      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс" }
     };
 
     const DEFAULT_TOURS = [
@@ -912,7 +910,6 @@
 
     const UI_STRINGS = {
       EN: {
-        topRated: "4.8/5 Rated Local Red Sea & Sinai Specialists",
         catSnorkeling: "Snorkeling & Diving",
         catQuads: "Quads & ATVs",
         navInspiration: "Trip inspiration",
@@ -943,7 +940,6 @@
         drawerWishlistTitle: "Saved Wishlist", drawerCartTitle: "Your Reservations"
       },
       BG: {
-        topRated: "4.8/5 Оценка от местни специалисти за Червено море",
         catSnorkeling: "Шнорхелинг и гмуркане",
         catQuads: "АТВ и бъгита",
         navInspiration: "Идеи за пътуване",
@@ -974,7 +970,6 @@
         drawerWishlistTitle: "Списък с желания", drawerCartTitle: "Вашите резервации"
       },
       RU: {
-        topRated: "Рейтинг 4.8/5 от местных экспертов Красного моря",
         catSnorkeling: "Снорклинг и дайвинг",
         catQuads: "Квадроциклы и багги",
         navInspiration: "Идеи для путешествий",
@@ -1136,7 +1131,6 @@
         <option value="recommended">${t('sortRecommended')}</option>
         <option value="price-asc">${t('sortPriceAsc')}</option>
         <option value="price-desc">${t('sortPriceDesc')}</option>
-        <option value="rating">${t('sortRating')}</option>
       `;
       sortSel.value = state.sortBy;
 
@@ -1338,11 +1332,6 @@
                 <p class="mt-2 text-xs text-gray-600 font-medium">${tourDuration} &bull; ${tourFeatures}</p>
               </div>
               <div class="mt-4 pt-3 border-t border-gray-100">
-                <div class="flex items-center gap-1 text-xs">
-                  <svg class="w-4 h-4 text-gold-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                  <span class="font-extrabold text-navy-900">${Number(tour.rating).toFixed(1)}</span>
-                  <span class="text-gray-500">(${Number(tour.reviews).toLocaleString()})</span>
-                </div>
                 <div class="mt-1.5">
                   ${discountPct > 0 ? `<span class="text-xs text-gray-400 line-through block">${t('wasPrice', formatPrice(tour.wasPriceUSD))}</span>` : ''}
                   <div class="flex items-baseline gap-1 flex-wrap">
@@ -1444,7 +1433,6 @@
           <div class="absolute bottom-4 left-6 right-14 text-white">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="bg-coral-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md">${tourCategory}</span>
-              <span class="bg-white/20 backdrop-blur-xs text-white text-xs font-semibold px-2.5 py-0.5 rounded-md">★ ${Number(tour.rating).toFixed(1)} (${Number(tour.reviews).toLocaleString()})</span>
               <span class="bg-white/20 backdrop-blur-xs text-white text-xs font-semibold px-2.5 py-0.5 rounded-md">${tourDuration}</span>
             </div>
             <h2 class="font-display text-xl sm:text-2xl font-extrabold leading-snug">${tourTitle}</h2>
