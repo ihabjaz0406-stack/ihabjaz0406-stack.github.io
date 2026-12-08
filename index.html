@@ -266,11 +266,6 @@
             <span data-i18n="filterPickup">Hotel pickup</span>
           </button>
 
-          <button id="filter-deals-btn" onclick="toggleQuickFilter('deals')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-gray-300 bg-white text-navy-900 hover:border-navy-900 transition">
-            <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-            <span data-i18n="filterDeals">Special deals</span>
-          </button>
-
           <div class="relative">
             <select id="sort-selector" aria-label="Sort tours" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-semibold pl-3.5 pr-8 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-navy-900 transition"></select>
             <svg class="w-4 h-4 text-navy-900 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -924,11 +919,11 @@
         checkAvailability: "Check availability",
         toursSectionTitle: "Tours & activities in Sharm El-Sheikh",
         showingCount: (n) => `Showing <span class="font-bold text-navy-900">${n}</span> verified local ${n === 1 ? 'experience' : 'experiences'}`,
-        filterPickup: "Hotel pickup", filterDeals: "Special deals",
+        filterPickup: "Hotel pickup",
         sortRecommended: "Sort by: Recommended", sortPriceAsc: "Price: Low to High", sortPriceDesc: "Price: High to Low", sortRating: "Rating: Highest First",
         activeFiltersLabel: "Active filters:", clearAllFilters: "Clear all filters",
         emptyTitle: "No matching Sharm El-Sheikh tours found", emptyDesc: "Try clearing your search keywords or switching back to all activities.", showAllBtn: "Show all activities",
-        savePct: (pct) => `Save ${pct}%`, wasPrice: (p) => `Was ${p}`, fromLabel: "From", perPerson: "per person",
+        fromLabel: "From", perPerson: "per person",
         sightsEyebrow: "Must-Visit Landmarks", sightsTitle: "Top sights in Sharm El-Sheikh", activitiesBadge: (n) => `${n} activities`,
         guidesEyebrow: "Insider Local Stories", guidesTitle: "Insider Travel Guides & Sharm Secrets", readGuideBtn: "Read insider guide",
         newsBadge: "Secret Deals & Insider Maps", newsTitle: "Discover the secrets of Sharm El-Sheikh every week",
@@ -954,11 +949,11 @@
         checkAvailability: "Провери наличност",
         toursSectionTitle: "Турове и дейности в Шарм ел-Шейх",
         showingCount: (n) => `Показани <span class="font-bold text-navy-900">${n}</span> проверени екскурзии`,
-        filterPickup: "Трансфер от хотел", filterDeals: "Специални оферти",
+        filterPickup: "Трансфер от хотел",
         sortRecommended: "Сортиране: Препоръчани", sortPriceAsc: "Цена: Ниска към висока", sortPriceDesc: "Цена: Висока към ниска", sortRating: "Рейтинг: Най-висок",
         activeFiltersLabel: "Активни филтри:", clearAllFilters: "Изчисти всички",
         emptyTitle: "Няма намерени турове", emptyDesc: "Опитайте да изчистите филтрите.", showAllBtn: "Покажи всички",
-        savePct: (pct) => `Спестете ${pct}%`, wasPrice: (p) => `Беше ${p}`, fromLabel: "От", perPerson: "на човек",
+        fromLabel: "От", perPerson: "на човек",
         sightsEyebrow: "Задължителни забележителности", sightsTitle: "Топ забележителности в Шарм ел-Шейх", activitiesBadge: (n) => `${n} дейности`,
         guidesEyebrow: "Местни истории", guidesTitle: "Пътеводители и тайните на Шарм ел-Шейх", readGuideBtn: "Прочетете",
         newsBadge: "Тайни оферти", newsTitle: "Откривайте тайните на Шарм ел-Шейх всяка седмица",
@@ -984,11 +979,11 @@
         checkAvailability: "Проверить наличие",
         toursSectionTitle: "Экскурсии и развлечения в Шарм-эль-Шейхе",
         showingCount: (n) => `Показано <span class="font-bold text-navy-900">${n}</span> проверенных экскурсий`,
-        filterPickup: "Трансфер из отеля", filterDeals: "Спецпредложения",
+        filterPickup: "Трансфер из отеля",
         sortRecommended: "Сортировка: Рекомендуемые", sortPriceAsc: "Цена: по возрастанию", sortPriceDesc: "Цена: по убыванию", sortRating: "Рейтинг: высокий",
         activeFiltersLabel: "Активные фильтры:", clearAllFilters: "Сбросить",
         emptyTitle: "Экскурсий не найдено", emptyDesc: "Попробуйте сбросить фильтры.", showAllBtn: "Показать все",
-        savePct: (pct) => `Скидка ${pct}%`, wasPrice: (p) => `Было ${p}`, fromLabel: "От", perPerson: "за человека",
+        fromLabel: "От", perPerson: "за человека",
         sightsEyebrow: "Обязательно к посещению", sightsTitle: "Главные достопримечательности Шарм-эль-Шейха", activitiesBadge: (n) => `${n} экскурсий`,
         guidesEyebrow: "Советы экспертов", guidesTitle: "Путеводители и секреты Шарм-эль-Шейха", readGuideBtn: "Читать",
         newsBadge: "Секретные скидки", newsTitle: "Открывайте секреты Шарм-эль-Шейха каждую неделю",
@@ -1039,7 +1034,7 @@
       selectedCategory: 'All Activities',
       searchQuery: '',
       sortBy: 'recommended',
-      quickFilters: { pickup: false, deals: false },
+      quickFilters: { pickup: false },
       wishlist: [],
       activeTour: null,
       bookingForm: {
@@ -1229,10 +1224,10 @@
       state.selectedCategory = 'All Activities';
       state.searchQuery = '';
       state.sortBy = 'recommended';
-      state.quickFilters = { pickup: false, deals: false };
+      state.quickFilters = { pickup: false };
       document.getElementById('global-search-input').value = '';
       document.getElementById('clear-search-btn').classList.add('hidden');
-      ['pickup', 'deals'].forEach(key => {
+      ['pickup'].forEach(key => {
         const btn = document.getElementById(`filter-${key}-btn`);
         btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
         btn.classList.add('bg-white', 'text-navy-900', 'border-gray-300');
@@ -1269,7 +1264,6 @@
         );
       }
       if (state.quickFilters.pickup) filtered = filtered.filter(tour => tour.pickup);
-      if (state.quickFilters.deals) filtered = filtered.filter(tour => tour.wasPriceUSD && tour.wasPriceUSD > tour.priceUSD);
 
       switch (state.sortBy) {
         case 'price-asc': filtered.sort((a, b) => a.priceUSD - b.priceUSD); break;
@@ -1285,7 +1279,6 @@
       if (state.selectedCategory !== 'All Activities') activeParts.push(CATEGORY_LABELS[state.selectedCategory]?.[state.lang] || state.selectedCategory);
       if (state.searchQuery) activeParts.push(`"${state.searchQuery}"`);
       if (state.quickFilters.pickup) activeParts.push(t('filterPickup'));
-      if (state.quickFilters.deals) activeParts.push(t('filterDeals'));
 
       if (activeParts.length > 0) {
         activeBanner.classList.remove('hidden');
@@ -1306,9 +1299,6 @@
 
       grid.innerHTML = filtered.map(tour => {
         const isWishlisted = state.wishlist.includes(tour.id);
-        const discountPct = (tour.wasPriceUSD && tour.wasPriceUSD > tour.priceUSD)
-          ? Math.round(((tour.wasPriceUSD - tour.priceUSD) / tour.wasPriceUSD) * 100)
-          : 0;
         const tourTitle = tour.title[state.lang] || tour.title.EN;
         const tourCategory = CATEGORY_LABELS[tour.category]?.[state.lang] || tour.category;
         const tourDuration = tour.duration[state.lang] || tour.duration.EN;
@@ -1323,7 +1313,6 @@
               <button type="button" onclick="event.stopPropagation(); toggleWishlist(${tour.id});" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition">
                 <svg class="w-5 h-5 ${isWishlisted ? 'text-coral-500 fill-coral-500' : 'text-navy-900'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
               </button>
-              ${discountPct > 0 ? `<span class="absolute bottom-2.5 left-3 bg-coral-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md shadow-xs">${t('savePct', discountPct)}</span>` : ''}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
@@ -1333,10 +1322,9 @@
               </div>
               <div class="mt-4 pt-3 border-t border-gray-100">
                 <div class="mt-1.5">
-                  ${discountPct > 0 ? `<span class="text-xs text-gray-400 line-through block">${t('wasPrice', formatPrice(tour.wasPriceUSD))}</span>` : ''}
                   <div class="flex items-baseline gap-1 flex-wrap">
                     <span class="text-xs text-gray-500 font-medium">${t('fromLabel')}</span>
-                    <span class="font-display text-lg font-extrabold ${discountPct > 0 ? 'text-coral-500' : 'text-navy-900'}">${formatPrice(tour.priceUSD)}</span>
+                    <span class="font-display text-lg font-extrabold text-navy-900">${formatPrice(tour.priceUSD)}</span>
                     <span class="text-xs text-gray-500">${t('perPerson')}</span>
                   </div>
                 </div>
