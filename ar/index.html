@@ -327,7 +327,7 @@
                 <input id="newsletter-email" type="email" required placeholder="Enter your email address..." class="flex-1 bg-white text-navy-900 placeholder:text-gray-400 text-sm font-medium px-4 py-3 rounded-xl outline-none" />
                 <button type="submit" data-i18n="newsBtn" class="bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm px-6 py-3 rounded-xl transition shrink-0 shadow-md">Unlock Secrets</button>
               </form>
-              <p id="newsletter-feedback" class="hidden mt-2.5 text-xs font-semibold text-emerald-300">Welcome aboard! Thank you for subscribing.</p>
+              <p id="newsletter-feedback" class="hidden mt-2.5 text-xs font-semibold text-emerald-300" data-i18n="subscribed" data-i18n="subscribed" data-i18n="subscribed">Welcome aboard! Thank you for subscribing.</p>
             </div>
           </div>
         </div>
@@ -337,20 +337,8 @@
     <!-- FOOTER -->
     <footer class="bg-navy-900 text-white mt-16 border-t border-navy-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-white/50">Trips &amp; airport services</h2>
-        <ul class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-1.5 text-xs">
-          <li><a href="/tours/ras-mohamed-white-island-snorkeling.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Ras Mohamed &amp; White Island snorkeling</a></li>
-          <li><a href="/tours/ras-mohamed-dive-and-snorkel.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">White Island &amp; Ras Mohamed dive &amp; snorkel</a></li>
-          <li><a href="/tours/quad-camel-bedouin-dinner-stargazing.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Quad, camel, Bedouin dinner &amp; stargazing</a></li>
-          <li><a href="/tours/sharm-city-tour-old-market-farsha.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Sharm city tour: Old Market, Al Sahaba, Farsha</a></li>
-          <li><a href="/tours/cairo-day-trip-pyramids-gem.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Cairo day trip by flight (Pyramids &amp; GEM)</a></li>
-          <li><a href="/tours/ras-mohammed-vip-yacht-cruise.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Ras Mohammed VIP yacht cruise</a></li>
-          <li><a href="/tours/hammam-spa-full-body-massage.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Hammam spa with full-body massage</a></li>
-          <li><a href="/tours/jeep-colored-canyon-blue-hole-dahab.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Jeep, Colored Canyon, Blue Hole &amp; Dahab</a></li>
-          <li><a href="/tours/airport-meet-and-assist.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Airport Meet &amp; Assist (SSH)</a></li>
-          <li><a href="/tours/airport-vip-plus-lounge.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Airport VIP Plus + lounge</a></li>
-          <li><a href="/tours/airport-vip-elite-ramp-transfer.html" class="text-white/75 hover:text-white underline-offset-2 hover:underline">Airport VIP Elite + ramp transfer</a></li>
-        </ul>
+        <h2 data-i18n="footerTrips" class="text-[11px] font-extrabold uppercase tracking-wider text-white/50">Trips &amp; airport services</h2>
+        <ul id="footer-tour-links" class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-1.5 text-xs"></ul>
       </div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
         <p>&copy; 2026 Sharm Secrets. Crafted in South Sinai, Egypt.</p>
@@ -800,7 +788,7 @@
         tags: ["Airport services"],
         badge: "Airport service",
         badgeColor: "bg-teal-600 text-white",
-        duration: { EN: "Per flight", BG: "На полет", RU: "За рейс" },
+        duration: { EN: "Per flight", BG: "На полет", RU: "За рейс", AR: "للرحلة" },
         durationHours: 1,
         features: { EN: "Name-sign greeting • All queues escorted", BG: "Посрещане с табелка • Придружаване на опашките", RU: "Встреча с табличкой • Сопровождение очередей" },
         pickup: false,
@@ -841,7 +829,7 @@
         tags: ["Airport services"],
         badge: "Airport service",
         badgeColor: "bg-teal-600 text-white",
-        duration: { EN: "Per flight", BG: "На полет", RU: "За рейс" },
+        duration: { EN: "Per flight", BG: "На полет", RU: "За рейс", AR: "للرحلة" },
         durationHours: 1,
         features: { EN: "Everything in Meet & Assist • VIP lounge", BG: "Всичко от Meet & Assist • VIP лаундж", RU: "Всё из Meet & Assist • VIP-зал" },
         pickup: false,
@@ -882,7 +870,7 @@
         tags: ["Airport services"],
         badge: "Airport service",
         badgeColor: "bg-teal-600 text-white",
-        duration: { EN: "Per flight", BG: "На полет", RU: "За рейс" },
+        duration: { EN: "Per flight", BG: "На полет", RU: "За рейс", AR: "للرحلة" },
         durationHours: 1,
         features: { EN: "Everything in VIP Plus • Ramp service to the aircraft", BG: "Всичко от VIP Plus • Трансфер до самолета", RU: "Всё из VIP Plus • Доставка к самолёту" },
         pickup: false,
@@ -969,6 +957,9 @@
 
     const UI_STRINGS = {
       AR: {
+        heroBadge: (n) => `سوق محلي رسمي • ${n} تجربة مختارة`,
+        footerTrips: "الرحلات وخدمات المطار",
+        subscribed: "أهلاً بيك! شكراً لاشتراكك.",
         catSnorkeling: "سنوركلينج وغطس",
         catQuads: "كواد وبيتش باجي",
         navInspiration: "أفكار للرحلات",
@@ -999,6 +990,9 @@
         drawerWishlistTitle: "قائمة الأمنيات", drawerCartTitle: "حجوزاتك"
       },
       EN: {
+        heroBadge: (n) => `OFFICIAL LOCAL MARKETPLACE • ${n} CURATED EXPERIENCES`,
+        footerTrips: "Trips & airport services",
+        subscribed: "Welcome aboard! Thank you for subscribing.",
         catSnorkeling: "Snorkeling & Diving",
         catQuads: "Quads & ATVs",
         navInspiration: "Trip inspiration",
@@ -1029,6 +1023,9 @@
         drawerWishlistTitle: "Saved Wishlist", drawerCartTitle: "Your Reservations"
       },
       BG: {
+        heroBadge: (n) => `ОФИЦИАЛЕН МЕСТЕН ПАЗАР • ${n} ИЗБРАНИ ИЗЖИВЯВАНИЯ`,
+        footerTrips: "Екскурзии и летищни услуги",
+        subscribed: "Добре дошли! Благодарим за абонамента.",
         catSnorkeling: "Шнорхелинг и гмуркане",
         catQuads: "АТВ и бъгита",
         navInspiration: "Идеи за пътуване",
@@ -1059,6 +1056,9 @@
         drawerWishlistTitle: "Списък с желания", drawerCartTitle: "Вашите резервации"
       },
       RU: {
+        heroBadge: (n) => `ОФИЦИАЛЬНЫЙ МЕСТНЫЙ МАРКЕТПЛЕЙС • ${n} ОТОБРАННЫХ ВПЕЧАТЛЕНИЙ`,
+        footerTrips: "Туры и аэропортовые услуги",
+        subscribed: "Добро пожаловать! Спасибо за подписку.",
         catSnorkeling: "Снорклинг и дайвинг",
         catQuads: "Квадроциклы и багги",
         navInspiration: "Идеи для путешествий",
@@ -1155,7 +1155,7 @@
     function updateDynamicCounters() {
       const heroBadge = document.getElementById('hero-badge-dynamic');
       if (heroBadge) {
-        heroBadge.textContent = `OFFICIAL LOCAL MARKETPLACE • ${cms.tours.length} CURATED EXPERIENCES`;
+        heroBadge.textContent = t('heroBadge', cms.tours.length);
       }
     }
 
@@ -1201,6 +1201,16 @@
     // =====================================================================
     // STOREFRONT RENDERING
     // =====================================================================
+    function renderFooterLinks() {
+      const ul = document.getElementById('footer-tour-links');
+      if (!ul) return;
+      ul.innerHTML = cms.tours.map(tour => {
+        const name = (tour.title && (tour.title[state.lang] || tour.title.EN)) || '';
+        const url = tourPageUrl(tour.id) || '#';
+        return `<li><a href="${url}" class="text-white/75 hover:text-white underline-offset-2 hover:underline">${name}</a></li>`;
+      }).join('');
+    }
+
     function applyLanguage(newLang) {
       state.lang = newLang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1209,6 +1219,7 @@
         if (val) el.textContent = val;
       });
       document.getElementById('global-search-input').placeholder = t('searchPlaceholder');
+      renderFooterLinks();
 
       const guestsSel = document.getElementById('hero-guests-select');
       const prevGuests = guestsSel.value || "";
