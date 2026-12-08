@@ -935,6 +935,11 @@
 
     const UI_STRINGS = {
       AR: {
+        drawerTitleWishlist: "قائمة الأمنيات",
+        drawerTitleCart: "حجوزاتك",
+        tabWishlist: "الأمنيات ({n})",
+        tabCart: "محجوز ({n})",
+        noSavedTours: "مفيش رحلات محفوظة لسه.",
         heroBadge: (n) => `سوق محلي رسمي • ${n} تجربة مختارة`,
         footerTrips: "الرحلات وخدمات المطار",
         subscribed: "أهلاً بيك! شكراً لاشتراكك.",
@@ -968,6 +973,11 @@
         drawerWishlistTitle: "قائمة الأمنيات", drawerCartTitle: "حجوزاتك"
       },
       EN: {
+        drawerTitleWishlist: "Your Wishlist",
+        drawerTitleCart: "Your Reservations",
+        tabWishlist: "Wishlist ({n})",
+        tabCart: "Reserved ({n})",
+        noSavedTours: "No saved tours yet.",
         heroBadge: (n) => `OFFICIAL LOCAL MARKETPLACE • ${n} CURATED EXPERIENCES`,
         footerTrips: "Trips & airport services",
         subscribed: "Welcome aboard! Thank you for subscribing.",
@@ -1001,6 +1011,11 @@
         drawerWishlistTitle: "Saved Wishlist", drawerCartTitle: "Your Reservations"
       },
       BG: {
+        drawerTitleWishlist: "Списък с желания",
+        drawerTitleCart: "Вашите резервации",
+        tabWishlist: "Желания ({n})",
+        tabCart: "Резервирано ({n})",
+        noSavedTours: "Още няма запазени турове.",
         heroBadge: (n) => `ОФИЦИАЛЕН МЕСТЕН ПАЗАР • ${n} ИЗБРАНИ ИЗЖИВЯВАНИЯ`,
         footerTrips: "Екскурзии и летищни услуги",
         subscribed: "Добре дошли! Благодарим за абонамента.",
@@ -1034,6 +1049,11 @@
         drawerWishlistTitle: "Списък с желания", drawerCartTitle: "Вашите резервации"
       },
       RU: {
+        drawerTitleWishlist: "Список желаний",
+        drawerTitleCart: "Ваши бронирования",
+        tabWishlist: "Желания ({n})",
+        tabCart: "Забронировано ({n})",
+        noSavedTours: "Пока нет сохранённых туров.",
         heroBadge: (n) => `ОФИЦИАЛЬНЫЙ МЕСТНЫЙ МАРКЕТПЛЕЙС • ${n} ОТОБРАННЫХ ВПЕЧАТЛЕНИЙ`,
         footerTrips: "Туры и аэропортовые услуги",
         subscribed: "Добро пожаловать! Спасибо за подписку.",
@@ -1686,15 +1706,15 @@
     }
 
     function renderDrawerContent() {
-      document.getElementById('tab-wishlist-btn').textContent = `Wishlist (${state.wishlist.length})`;
-      document.getElementById('tab-cart-btn').textContent = `Reserved (${cms.bookings.length})`;
+      document.getElementById('tab-wishlist-btn').textContent = t('tabWishlist').replace('{n}', state.wishlist.length);
+      document.getElementById('tab-cart-btn').textContent = t('tabCart').replace('{n}', cms.bookings.length);
       const body = document.getElementById('drawer-body');
       const footer = document.getElementById('drawer-footer');
 
       if (activeDrawerTab === 'wishlist') {
         const saved = cms.tours.filter(tour => state.wishlist.includes(tour.id));
         body.innerHTML = saved.length === 0
-          ? `<p class="text-center text-xs text-gray-500 py-10">No saved tours yet.</p>`
+          ? `<p class="text-center text-xs text-gray-500 py-10">${t('noSavedTours')}</p>`
           : saved.map(tour => `
               <div class="flex gap-3 bg-white p-3 rounded-2xl border border-gray-200">
                 <img src="${tour.image}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
