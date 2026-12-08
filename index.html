@@ -66,6 +66,11 @@
     .tour-card:hover .tour-img { transform: scale(1.05); }
     .tour-img { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
+<link rel="alternate" hreflang="en" href="https://ihabjaz0406-stack.github.io/">
+<link rel="alternate" hreflang="ar" href="https://ihabjaz0406-stack.github.io/ar/">
+<link rel="alternate" hreflang="bg" href="https://ihabjaz0406-stack.github.io/bg/">
+<link rel="alternate" hreflang="ru" href="https://ihabjaz0406-stack.github.io/ru/">
+<link rel="alternate" hreflang="x-default" href="https://ihabjaz0406-stack.github.io/">
 </head>
 <body class="bg-white text-navy-900 antialiased selection:bg-coral-500 selection:text-white">
 
@@ -132,6 +137,7 @@
             <div class="relative">
               <select id="language-selector" aria-label="Select language" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-bold pl-2.5 pr-6 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-coral-500 transition">
                 <option value="EN">🇬🇧 EN</option>
+                <option value="AR">🇪🇬 العربية</option>
                 <option value="BG">🇧🇬 БГ</option>
                 <option value="RU">🇷🇺 РУ</option>
               </select>
@@ -422,17 +428,17 @@
     ];
 
     const CATEGORY_LABELS = {
-      "All Activities": { EN: "All Activities", BG: "Всички дейности", RU: "Все экскурсии" },
-      "Airport services": { EN: "Airport services", BG: "Летищни услуги", RU: "Аэропортовые услуги" },
-      "Day trips": { EN: "Day trips", BG: "Еднодневни екскурзии", RU: "Однодневные туры" },
-      "Snorkeling & Diving": { EN: "Snorkeling & Diving", BG: "Шнорхелинг и гмуркане", RU: "Снорклинг и дайвинг" },
-      "Desert safaris": { EN: "Desert safaris", BG: "Сафари в пустинята", RU: "Сафари в пустыне" },
-      "Quads & ATVs": { EN: "Quads & ATVs", BG: "АТВ и бъгита", RU: "Квадроциклы и багги" },
-      "Boat cruises": { EN: "Boat cruises", BG: "Круизи с яхта", RU: "Морские прогулки" },
-      "Culture & history": { EN: "Culture & history", BG: "Култура и история", RU: "Культура и история" },
-      "Wellness & spas": { EN: "Wellness & spas", BG: "СПА и уелнес", RU: "СПА и оздоровление" },
-      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс" },
-      "Pyramids & Cairo": { EN: "Pyramids & Cairo", BG: "Пирамидите и Кайро", RU: "Пирамиды и Каир" }
+      "All Activities": { EN: "All Activities", BG: "Всички дейности", RU: "Все экскурсии", AR: "كل الأنشطة" },
+      "Airport services": { EN: "Airport services", BG: "Летищни услуги", RU: "Аэропортовые услуги", AR: "خدمات المطار" },
+      "Day trips": { EN: "Day trips", BG: "Еднодневни екскурзии", RU: "Однодневные туры", AR: "رحلات يوم واحد" },
+      "Snorkeling & Diving": { EN: "Snorkeling & Diving", BG: "Шнорхелинг и гмуркане", RU: "Снорклинг и дайвинг", AR: "سنوركلينج وغطس" },
+      "Desert safaris": { EN: "Desert safaris", BG: "Сафари в пустинята", RU: "Сафари в пустыне", AR: "سفاري صحراء" },
+      "Quads & ATVs": { EN: "Quads & ATVs", BG: "АТВ и бъгита", RU: "Квадроциклы и багги", AR: "كواد وبيتش باجي" },
+      "Boat cruises": { EN: "Boat cruises", BG: "Круизи с яхта", RU: "Морские прогулки", AR: "رحلات يخت" },
+      "Culture & history": { EN: "Culture & history", BG: "Култура и история", RU: "Культура и история", AR: "ثقافة وتاريخ" },
+      "Wellness & spas": { EN: "Wellness & spas", BG: "СПА и уелнес", RU: "СПА и оздоровление", AR: "سبا واستجمام" },
+      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс", AR: "رحلات فاخرة" },
+      "Pyramids & Cairo": { EN: "Pyramids & Cairo", BG: "Пирамидите и Кайро", RU: "Пирамиды и Каир", AR: "أهرامات والقاهرة" }
     };
 
     const BADGE_STYLES = {
@@ -443,10 +449,11 @@
     };
 
     const BADGE_LABELS = {
-      "Top pick": { EN: "Top pick", BG: "Топ избор", RU: "Выбор гостей" },
-      "Bestseller": { EN: "Bestseller", BG: "Бестселър", RU: "Хит продаж" },
-      "Secret Gem": { EN: "Secret Gem", BG: "Тайно бижу", RU: "Секретное место" },
-      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс" }
+      "Airport service": { EN: "Airport service", BG: "Летищна услуга", RU: "Аэропортовая услуга", AR: "خدمة مطار" },
+      "Top pick": { EN: "Top pick", BG: "Топ избор", RU: "Выбор гостей", AR: "الأنسب" },
+      "Bestseller": { EN: "Bestseller", BG: "Бестселър", RU: "Хит продаж", AR: "الأكثر حجزاً" },
+      "Secret Gem": { EN: "Secret Gem", BG: "Тайно бижу", RU: "Секретное место", AR: "مكان سري" },
+      "Luxury": { EN: "Luxury", BG: "Лукс", RU: "Люкс", AR: "فاخر" }
     };
 
     const DEFAULT_TOURS = [
@@ -455,7 +462,8 @@
         title: {
           EN: "Sharm: Ultimate Ras Mohamed & White Island Snorkeling w/ Lunch",
           BG: "Шарм: Шнорхелинг в Рас Мохамед и Белия остров с обяд",
-          RU: "Шарм: Снорклинг в Рас-Мохаммеде и Белый остров с обедом"
+          RU: "Шарм: Снорклинг в Рас-Мохаммеде и Белый остров с обедом",
+          AR: "رحلة راس محمد والجزيرة البيضاء بالسنوركلينج"
         },
         category: "Snorkeling & Diving",
         tags: ["Day trips", "Snorkeling & Diving", "Boat cruises"],
@@ -472,17 +480,22 @@
         highlights: {
           EN: ["Walk barefoot across the turquoise sandbar of White Island", "Guided snorkeling at two vibrant coral reefs in Ras Mohamed", "Freshly prepared open-buffet BBQ lunch & unlimited soft drinks"],
           BG: ["Разходете се боси по тюркоазената пясъчна коса на Белия остров", "Шнорхелинг с гид на два коралови рифа в Рас Мохамед", "Прясно приготвен барбекю обяд и напитки"],
-          RU: ["Прогуляйтесь босиком по бирюзовой косе Белого острова", "Снорклинг с гидом на двух рифах Рас-Мохаммеда", "Свежеприготовленный обед-барбекю и напитки"]
+          RU: ["Прогуляйтесь босиком по бирюзовой косе Белого острова", "Снорклинг с гидом на двух рифах Рас-Мохаммеда", "Свежеприготовленный обед-барбекю и напитки"],
+          AR: "9 ساعات",
+          AR: "من غير طوابير • خيار خاص",
+          AR: ["مشي على الرملة البيضاء في الجزيرة البيضاء", "سنوركلينج على شعاب مرجانية في راس محمد", "غدا بوفيه مشويات ومشروبات سوفت"]
         },
         itinerary: {
           EN: "08:00 Hotel pickup → 09:00 Depart Marina → 10:30 Ras Mohamed → 12:30 White Island & Lunch → 16:30 Hotel drop-off.",
           BG: "08:00 Трансфер → 09:00 Отплаване → 10:30 Рас Мохамед → 12:30 Белият остров → 16:30 Връщане.",
-          RU: "08:00 Выезд → 09:00 Отправление → 10:30 Рас-Мохаммед → 12:30 Белый остров → 16:30 Возвращение."
+          RU: "08:00 Выезд → 09:00 Отправление → 10:30 Рас-Мохаммед → 12:30 Белый остров → 16:30 Возвращение.",
+          AR: "08:00 الاستقبال من الفندق → 09:00 الإبحار من المارينا → 10:30 راس محمد → 12:30 الجزيرة البيضاء والغدا → 16:30 الرجوع للفندق."
         },
         included: {
           EN: ["Hotel pickup & drop-off", "Yacht cruise & guide", "Buffet lunch & drinks"],
           BG: ["Двупосочен трансфер", "Круиз с яхта и гид", "Обяд и напитки"],
-          RU: ["Трансфер из/в отель", "Круиз на яхте и гид", "Обед и напитки"]
+          RU: ["Трансфер из/в отель", "Круиз на яхте и гид", "Обед и напитки"],
+          AR: ["الاستقبال والتوصيل من الفندق", "يخت ومرشد", "غدا بوفيه ومشروبات"]
         }
       },
       {
@@ -490,7 +503,8 @@
         title: {
           EN: "Sharm El Sheikh: White Island & Ras Mohamed Dive & Snorkel",
           BG: "Шарм ел-Шейх: Гмуркане и шнорхелинг на Белия остров и Рас Мохамед",
-          RU: "Шарм-эль-Шейх: Дайвинг и снорклинг на Белом острове и в Рас-Мохаммеде"
+          RU: "Шарм-эль-Шейх: Дайвинг и снорклинг на Белом острове и в Рас-Мохаммеде",
+          AR: "رحلة غطس وسنوركلينج في راس محمد والجزيرة البيضاء"
         },
         category: "Snorkeling & Diving",
         tags: ["Day trips", "Snorkeling & Diving", "Boat cruises"],
@@ -507,17 +521,22 @@
         highlights: {
           EN: ["Optional 1-on-1 introductory scuba dive with PADI instructor", "Explore Yolanda & Shark Reef drop-offs", "Three-deck luxury cruiser with shaded lounge"],
           BG: ["Индивидуално пробно гмуркане с PADI инструктор", "Разгледайте рифовете Йоланда и Шарк Рийф", "Трипалубна луксозна яхта"],
-          RU: ["Индивидуальное погружение с инструктором PADI", "Рифы Иоланда и Шарк-Риф", "Трёхпалубная роскошная яхта"]
+          RU: ["Индивидуальное погружение с инструктором PADI", "Рифы Иоланда и Шарк-Риф", "Трёхпалубная роскошная яхта"],
+          AR: "9 ساعات",
+          AR: "استقبال من الفندق • غطسة تعريفية اختيارية",
+          AR: ["غطسة تعريفية فردية مع مدرب PADI", "شعاب يلاندا وشارك ريف", "يخت فاخر بثلاث أدوار وصالة مظللة"]
         },
         itinerary: {
           EN: "08:15 Hotel transfer → 09:15 Sail → 10:45 Dive/snorkel stop → 13:00 White Island & Lunch → 16:30 Return.",
           BG: "08:15 Трансфер → 09:15 Отплаване → 10:45 Гмуркане → 13:00 Белият остров → 16:30 Връщане.",
-          RU: "08:15 Трансфер → 09:15 Отправление → 10:45 Погружение → 13:00 Белый остров → 16:30 Возвращение."
+          RU: "08:15 Трансфер → 09:15 Отправление → 10:45 Погружение → 13:00 Белый остров → 16:30 Возвращение.",
+          AR: "08:15 التوصيل من الفندق → 09:15 الإبحار → 10:45 وقفة غطس وسنوركلينج → 13:00 الجزيرة البيضاء والغدا → 16:30 الرجوع."
         },
         included: {
           EN: ["Round-trip transfers", "Professional dive master", "Lunch & beverages"],
           BG: ["Двупосочен трансфер", "Професионален дайв мастър", "Обяд и напитки"],
-          RU: ["Трансфер в обе стороны", "Профессиональный дайв-мастер", "Обед и напитки"]
+          RU: ["Трансфер в обе стороны", "Профессиональный дайв-мастер", "Обед и напитки"],
+          AR: ["التوصيل ذهاب وعودة", "مدرب غطس محترف", "غدا ومشروبات"]
         }
       },
       {
@@ -525,7 +544,8 @@
         title: {
           EN: "Sharm El Sheikh: 5-in-1 Quad, Camel, Bedouin Dinner & Stargazing",
           BG: "Шарм ел-Шейх: 5-в-1 АТВ, камила, бедуинска вечеря и звезди",
-          RU: "Шарм-эль-Шейх: 5-в-1 Квадроциклы, верблюд, ужин бедуинов и звёзды"
+          RU: "Шарм-эль-Шейх: 5-в-1 Квадроциклы, верблюд, ужин бедуинов и звёзды",
+          AR: "سفاري بيتش باجي وجمل وعشاء بدوي في شرم الشيخ"
         },
         category: "Desert safaris",
         tags: ["Desert safaris", "Quads & ATVs", "Culture & history"],
@@ -543,17 +563,22 @@
         highlights: {
           EN: ["Ride an automatic ATV quad across Sinai valleys", "Sunset camel trek to a Bedouin camp", "Candlelit Bedouin BBQ dinner & telescope stargazing"],
           BG: ["Карайте автоматично АТВ в Синай", "Разходка с камила по залез", "Бедуинска вечеря и наблюдение с телескоп"],
-          RU: ["Поездка на квадроцикле по долинам Синая", "Прогулка на верблюде на закате", "Ужин бедуинов и телескоп"]
+          RU: ["Поездка на квадроцикле по долинам Синая", "Прогулка на верблюде на закате", "Ужин бедуинов и телескоп"],
+          AR: "5 ساعات",
+          AR: "استقبال من الفندق • رحلة الغروب",
+          AR: ["بيتش باجي (كواد) أوتوماتيك في وديان سيناء", "جمال وقت الغروب لحد المخيم البدوي", "عشاء بدوي على الشمع ورصد نجوم بتليسكوب"]
         },
         itinerary: {
           EN: "15:30 Pickup → 16:15 Quad Safari → 17:15 Camel Ride → 18:30 Dinner & Show → 20:00 Stargazing.",
           BG: "15:30 Трансфер → 16:15 АТВ → 17:15 Камила → 18:30 Вечеря → 20:00 Звезди.",
-          RU: "15:30 Трансфер → 16:15 Квадроциклы → 17:15 Верблюд → 18:30 Ужин → 20:00 Звёзды."
+          RU: "15:30 Трансфер → 16:15 Квадроциклы → 17:15 Верблюд → 18:30 Ужин → 20:00 Звёзды.",
+          AR: "15:30 الاستقبال من الفندق → 16:15 بيتش باجي (كواد) → 17:15 الجمال → 18:30 العشاء والعرض → 20:00 رصد النجوم."
         },
         included: {
           EN: ["Hotel transfers", "Quad bike & helmet", "Camel ride", "Bedouin dinner & tea"],
           BG: ["Трансфер", "АТВ и каска", "Езда на камила", "Вечеря и чай"],
-          RU: ["Трансфер", "Квадроцикл и шлем", "Катание на верблюде", "Ужин и чай"]
+          RU: ["Трансфер", "Квадроцикл и шлем", "Катание на верблюде", "Ужин и чай"],
+          AR: ["التوصيل من وإلى الفندق", "بيتش باجي (كواد) وخوذة", "ركوب جمال", "عشاء بدوي وشاي"]
         }
       },
       {
@@ -561,7 +586,8 @@
         title: {
           EN: "Sharm El Sheikh City Tour: Old Market, Al Sahaba Mosque & Farsha Café",
           BG: "Обиколка на Шарм ел-Шейх: Стария пазар, джамията Ал Сахаба и кафе Фарша",
-          RU: "Обзорная экскурсия по Шарм-эль-Шейху: Старый рынок, мечеть Аль-Сахаба и кафе Фарша"
+          RU: "Обзорная экскурсия по Шарм-эль-Шейху: Старый рынок, мечеть Аль-Сахаба и кафе Фарша",
+          AR: "جولة سياحية في شرم الشيخ: السوق القديم وجامع الصحابة وفرشة"
         },
         category: "Culture & history",
         tags: ["Culture & history"],
@@ -579,17 +605,22 @@
         highlights: {
           EN: ["Illuminated minarets of Al Sahaba Mosque", "Sunset lanterns at Farsha Cliffside Lounge", "Old Market spice bazaars & SOHO Square"],
           BG: ["Освещените минарета на Ал Сахаба", "Фенерите по залез в кафене Фарша", "Старият пазар и SOHO Square"],
-          RU: ["Подсвеченные минареты Аль-Сахаба", "Закатные фонари в кафе Фарша", "Старый рынок и SOHO Square"]
+          RU: ["Подсвеченные минареты Аль-Сахаба", "Закатные фонари в кафе Фарша", "Старый рынок и SOHO Square"],
+          AR: "4 ساعات",
+          AR: "استقبال من الفندق • رحلة مسائية",
+          AR: ["مآذن جامع الصحابة منوّرة", "فوانيس الفرشا على الجبل وقت الغروب", "السوق القديم وسوهو سكوير"]
         },
         itinerary: {
           EN: "17:00 Pickup → 17:30 Farsha Lounge → 19:00 Al Sahaba & Old Market → 20:30 SOHO Square.",
           BG: "17:00 Трансфер → 17:30 Фарша → 19:00 Ал Сахаба → 20:30 SOHO Square.",
-          RU: "17:00 Трансфер → 17:30 Фарша → 19:00 Аль-Сахаба → 20:30 SOHO Square."
+          RU: "17:00 Трансфер → 17:30 Фарша → 19:00 Аль-Сахаба → 20:30 SOHO Square.",
+          AR: "17:00 الاستقبال → 17:30 الفرشا → 19:00 جامع الصحابة والسوق القديم → 20:30 سوهو سكوير."
         },
         included: {
           EN: ["AC vehicle", "Local insider guide", "Bottled water", "Hotel transfers"],
           BG: ["Климатизиран транспорт", "Местен гид", "Вода", "Трансфер"],
-          RU: ["Транспорт с кондиционером", "Местный гид", "Вода", "Трансфер"]
+          RU: ["Транспорт с кондиционером", "Местный гид", "Вода", "Трансфер"],
+          AR: ["عربية مكيفة", "مرشد محلي", "مياه", "التوصيل من وإلى الفندق"]
         }
       },
       {
@@ -597,7 +628,8 @@
         title: {
           EN: "Sharm El Sheikh: Cairo Day Trip by Flight, Pyramids & GEM Museum",
           BG: "Шарм ел-Шейх: Еднодневна екскурзия до Кайро със самолет, Пирамидите и музея GEM",
-          RU: "Шарм-эль-Шейх: Экскурсия в Каир на самолёте, Пирамиды и Большой музей (GEM)"
+          RU: "Шарм-эль-Шейх: Экскурсия в Каир на самолёте, Пирамиды и Большой музей (GEM)",
+          AR: "رحلة يوم واحد للقاهرة بالطيران: الأهرامات والمتحف المصري الكبير"
         },
         category: "Pyramids & Cairo",
         tags: ["Pyramids & Cairo", "Day trips", "Culture & history"],
@@ -614,17 +646,22 @@
         highlights: {
           EN: ["50-minute return flights from Sharm to Cairo", "Great Pyramids of Giza & Sphinx", "Grand Egyptian Museum (GEM) with Egyptologist"],
           BG: ["50-минутни полети до Кайро", "Пирамидите в Гиза и Сфинкса", "Големият египетски музей с египтолог"],
-          RU: ["50-минутный перелёт в Каир", "Великие пирамиды Гизы и Сфинкс", "Большой Египетский музей с египтологом"]
+          RU: ["50-минутный перелёт в Каир", "Великие пирамиды Гизы и Сфинкс", "Большой Египетский музей с египтологом"],
+          AR: "17 ساعة",
+          AR: "مجموعة صغيرة • طيران مباشر",
+          AR: ["طيران ذهاب وعودة 50 دقيقة من شرم للقاهرة", "الأهرامات وأبو الهول", "المتحف المصري الكبير مع مرشد آثار"]
         },
         itinerary: {
           EN: "04:30 Pickup → 06:00 Flight → 08:30 Giza Pyramids → 14:00 GEM Museum → 19:30 Return flight.",
           BG: "04:30 Трансфер → 06:00 Полет → 08:30 Пирамидите → 14:00 Музей GEM → 19:30 Полет обратно.",
-          RU: "04:30 Выезд → 06:00 Вылет → 08:30 Пирамиды → 14:00 Музей GEM → 19:30 Обратный рейс."
+          RU: "04:30 Выезд → 06:00 Вылет → 08:30 Пирамиды → 14:00 Музей GEM → 19:30 Обратный рейс.",
+          AR: "04:30 الاستقبال من الفندق → 06:00 الطيارة → 08:30 الأهرامات → 14:00 المتحف المصري الكبير → 19:30 طيارة العودة."
         },
         included: {
           EN: ["Return domestic flights", "Egyptologist guide", "All entry fees", "Nile-side lunch"],
           BG: ["Самолетни билети", "Египтолог", "Входни такси", "Обяд"],
-          RU: ["Авиабилеты туда-обратно", "Гид-египтолог", "Входные билеты", "Обед"]
+          RU: ["Авиабилеты туда-обратно", "Гид-египтолог", "Входные билеты", "Обед"],
+          AR: ["تذاكر الطيران الداخلي ذهاب وعودة", "مرشد آثار", "تذاكر الدخول", "غدا جنب النيل"]
         }
       },
       {
@@ -632,7 +669,8 @@
         title: {
           EN: "Ras Mohammed Elite VIP Yacht Cruise and Seafood BBQ Lunch",
           BG: "Елитен ВИП круиз с яхта до Рас Мохамед и барбекю с морски дарове",
-          RU: "Элитный VIP-круиз на яхте в Рас-Мохаммед и барбекю из морепродуктов"
+          RU: "Элитный VIP-круиз на яхте в Рас-Мохаммед и барбекю из морепродуктов",
+          AR: "رحلة يخت VIP إلى راس محمد مع غدا سيفود"
         },
         category: "Luxury",
         tags: ["Luxury", "Boat cruises", "Snorkeling & Diving"],
@@ -649,17 +687,22 @@
         highlights: {
           EN: ["Teak-decked VIP yacht with limited guest capacity", "Gourmet seafood & steak BBQ feast", "Plush sunbeds & espresso bar"],
           BG: ["Тикова ВИП яхта с ограничен капацитет", "Гурме барбекю с морски дарове", "Меки шезлонги и еспресо бар"],
-          RU: ["Тиковая VIP-яхта с малым числом гостей", "Барбекю из морепродуктов", "Мягкие шезлонги и эспрессо-бар"]
+          RU: ["Тиковая VIP-яхта с малым числом гостей", "Барбекю из морепродуктов", "Мягкие шезлонги и эспрессо-бар"],
+          AR: "7 ساعات",
+          AR: "استقبال من الفندق • يخت VIP 5 نجوم",
+          AR: ["يخت VIP بخشب تيك بعدد ضيوف محدود", "غدا سيفود ومشويات", "كراسي شمس مريحة وقهوة إسبريسو"]
         },
         itinerary: {
           EN: "08:30 VIP pickup → 09:30 Depart → 11:00 Snorkel → 13:00 Seafood Lunch → 15:30 Return.",
           BG: "08:30 ВИП трансфер → 09:30 Отплаване → 11:00 Шнорхелинг → 13:00 Обяд → 15:30 Връщане.",
-          RU: "08:30 VIP-трансфер → 09:30 Отправление → 11:00 Снорклинг → 13:00 Обед → 15:30 Возвращение."
+          RU: "08:30 VIP-трансфер → 09:30 Отправление → 11:00 Снорклинг → 13:00 Обед → 15:30 Возвращение.",
+          AR: "08:30 استقبال VIP → 09:30 الإبحار → 11:00 سنوركلينج → 13:00 غدا سيفود → 15:30 الرجوع."
         },
         included: {
           EN: ["VIP transfers", "Luxury teak yacht", "Seafood BBQ & fresh juices", "Snorkeling gear"],
           BG: ["ВИП трансфер", "Луксозна тикова яхта", "Барбекю и фрешове", "Екипировка"],
-          RU: ["VIP-трансфер", "Роскошная яхта", "Барбекю и фреши", "Снаряжение"]
+          RU: ["VIP-трансфер", "Роскошная яхта", "Барбекю и фреши", "Снаряжение"],
+          AR: ["توصيل VIP", "يخت فاخر", "غدا سيفود وعصائر طازة", "أدوات سنوركلينج"]
         }
       },
       {
@@ -667,7 +710,8 @@
         title: {
           EN: "120-Min Relaxation Hammam Spa With Full Body Massage",
           BG: "120-мин релаксиращ турски хамам СПА с масаж на цяло тяло",
-          RU: "120-мин расслабляющий турецкий хаммам СПА с массажем всего тела"
+          RU: "120-мин расслабляющий турецкий хаммам СПА с массажем всего тела",
+          AR: "حمام مغربي ومساج ١٢٠ دقيقة في شرم الشيخ"
         },
         category: "Wellness & spas",
         tags: ["Wellness & spas", "Luxury"],
@@ -684,17 +728,22 @@
         highlights: {
           EN: ["Heated marble Turkish Hammam ritual", "Full-body loofah & silky foam scrub", "50-minute Cleopatra oil massage"],
           BG: ["Турски хамам на топъл мрамор", "Пилинг с кесе и пяна", "50-минутен масаж на Клеопатра"],
-          RU: ["Турецкий хаммам на тёплом мраморе", "Пилинг кесе и пенный массаж", "50-минутный массаж Клеопатры"]
+          RU: ["Турецкий хаммам на тёплом мраморе", "Пилинг кесе и пенный массаж", "50-минутный массаж Клеопатры"],
+          AR: "ساعتين",
+          AR: "استقبال من الفندق • غرف للأزواج",
+          AR: ["حمام تركي على رخام سخن", "تقشير كامل للجسم بالليفة والرغوة", "مساج كليوباترا بالزيت 50 دقيقة"]
         },
         itinerary: {
           EN: "Flexible slots (10:00–20:00) → Pickup → 20m Sauna → 40m Scrub → 50m Massage → Tea.",
           BG: "Гъвкави часове → Трансфер → Сауна → Пилинг → Масаж → Чай.",
-          RU: "Гибкое время → Трансфер → Сауна → Пилинг → Массаж → Чай."
+          RU: "Гибкое время → Трансфер → Сауна → Пилинг → Массаж → Чай.",
+          AR: "مواعيد مرنة من 10 الصبح لـ 8 بالليل → الاستقبال → 20 دقيقة ساونا → 40 دقيقة تقشير → 50 دقيقة مساج → شاي."
         },
         included: {
           EN: ["Hotel transfers", "Sauna & Jacuzzi", "Hammam scrub", "50-min massage"],
           BG: ["Трансфер", "Сауна и джакузи", "Пилинг", "50-мин масаж"],
-          RU: ["Трансфер", "Сауна и джакузи", "Пилинг", "50-мин массаж"]
+          RU: ["Трансфер", "Сауна и джакузи", "Пилинг", "50-мин массаж"],
+          AR: ["التوصيل من وإلى الفندق", "ساونا وجاكوزي", "تقشير الحمام", "مساج 50 دقيقة"]
         }
       },
       {
@@ -702,7 +751,8 @@
         title: {
           EN: "Sharm: Jeep, Colored Canyon, Blue Hole Snorkel, Camel & Dahab",
           BG: "Шарм: Джип, Цветният каньон, Синята дупка, камила и Дахаб",
-          RU: "Шарм: Джипы, Цветной каньон, Голубая дыра, верблюды и Дахаб"
+          RU: "Шарм: Джипы, Цветной каньон, Голубая дыра, верблюды и Дахаб",
+          AR: "رحلة جيب إلى الوادي الملون والبلوهول ودهب من شرم الشيخ"
         },
         category: "Day trips",
         tags: ["Day trips", "Snorkeling & Diving", "Desert safaris"],
@@ -720,17 +770,22 @@
         highlights: {
           EN: ["Hike Salama Colored Canyon sandstone walls", "Snorkel Dahab's world-famous Blue Hole", "Seaside camel ride & beachfront lunch"],
           BG: ["Преход през Цветния каньон Салама", "Шнорхелинг в Синята дупка в Дахаб", "Езда на камила и обяд на плажа"],
-          RU: ["Прогулка по Цветному каньону Салама", "Снорклинг в Голубой дыре в Дахабе", "Катание на верблюде и обед у моря"]
+          RU: ["Прогулка по Цветному каньону Салама", "Снорклинг в Голубой дыре в Дахабе", "Катание на верблюде и обед у моря"],
+          AR: "13 ساعة",
+          AR: "من غير طوابير • استقبال من الفندق",
+          AR: ["مشي في الوادي الملون", "سنوركلينج في البلو هول في دهب", "ركوب جمال وغدا على البحر"]
         },
         itinerary: {
           EN: "07:00 Pickup → 09:00 Canyon hike → 11:30 Blue Hole snorkel → 14:00 Dahab lunch → 19:30 Return.",
           BG: "07:00 Трансфер → 09:00 Каньон → 11:30 Синята дупка → 14:00 Обяд в Дахаб → 19:30 Връщане.",
-          RU: "07:00 Выезд → 09:00 Каньон → 11:30 Голубая дыра → 14:00 Обед в Дахабе → 19:30 Возвращение."
+          RU: "07:00 Выезд → 09:00 Каньон → 11:30 Голубая дыра → 14:00 Обед в Дахабе → 19:30 Возвращение.",
+          AR: "07:00 الاستقبال → 09:00 الوادي الملون → 11:30 سنوركلينج البلو هول → 14:00 غدا في دهب → 19:30 الرجوع."
         },
         included: {
           EN: ["4x4 Jeep & AC bus", "Park entry fees", "Dahab lunch", "Camel ride"],
           BG: ["Джип 4х4 и бус", "Входни такси", "Обяд в Дахаб", "Езда на камила"],
-          RU: ["Джип 4x4 и автобус", "Входные сборы", "Обед в Дахабе", "Верблюд"]
+          RU: ["Джип 4x4 и автобус", "Входные сборы", "Обед в Дахабе", "Верблюд"],
+          AR: ["جيب 4x4 وأتوبيس مكيف", "تذاكر دخول المحمية", "غدا في دهب", "ركوب جمال"]
         }
       },
       {
@@ -738,7 +793,8 @@
         title: {
           EN: "Meet & Assist at Sharm El Sheikh Airport (SSH)",
           BG: "Meet & Assist на летище Шарм ел-Шейх (SSH)",
-          RU: "Meet & Assist в аэропорту Шарм-эль-Шейха (SSH)"
+          RU: "Meet & Assist в аэропорту Шарм-эль-Шейха (SSH)",
+          AR: "استقبال ومساعدة في مطار شرم الشيخ"
         },
         category: "Airport services",
         tags: ["Airport services"],
@@ -755,17 +811,22 @@
         highlights: {
           EN: ["Personal greeter waiting inside the terminal with your name sign", "Escorted through the security, check-in and passport control queues", "Arrivals and departures at SSH, coordinated on WhatsApp"],
           BG: ["Личен посрещач в терминала с табелка с вашето име", "Придружаване през опашките за проверка, чек-ин и паспортен контрол", "Пристигания и заминавания на SSH, уговорено в WhatsApp"],
-          RU: ["Личная встреча в терминале с табличкой с вашим именем", "Сопровождение через очереди досмотра, регистрации и паспортного контроля", "Прилёты и вылеты в SSH, координация в WhatsApp"]
+          RU: ["Личная встреча в терминале с табличкой с вашим именем", "Сопровождение через очереди досмотра, регистрации и паспортного контроля", "Прилёты и вылеты в SSH, координация в WhatsApp"],
+          AR: "",
+          AR: "استقبال بلوحة الاسم • مرافقة في كل الطوابير",
+          AR: ["مندوب بيستناك جوّه الصالة بلوحة اسمك", "مرافقة في طوابير الأمن والتسجيل والجوازات", "للوصول والمغادرة، والتنسيق على واتساب"]
         },
         itinerary: {
           EN: "Your greeter meets you inside the terminal holding your name sign, then walks you through every queue until you are on your way.",
           BG: "Посрещачът ви очаква в терминала с табелка и ви води през всяка опашка, докато тръгнете.",
-          RU: "Гид встречает вас в терминале с табличкой и ведёт через все очереди до конца."
+          RU: "Гид встречает вас в терминале с табличкой и ведёт через все очереди до конца.",
+          AR: "المندوب بيقابلك جوّه الصالة بلوحة اسمك، ويمشي معاك في كل الطوابير لحد ما تخلص وتطلع في طريقك."
         },
         included: {
           EN: ["Name-sign greeting", "Escort at security, check-in & passport queues", "WhatsApp coordination before your flight"],
           BG: ["Посрещане с табелка", "Придружаване на всички опашки", "Координация в WhatsApp"],
-          RU: ["Встреча с табличкой", "Сопровождение всех очередей", "Координация в WhatsApp"]
+          RU: ["Встреча с табличкой", "Сопровождение всех очередей", "Координация в WhatsApp"],
+          AR: ["استقبال بلوحة الاسم", "مرافقة في الأمن والتسجيل والجوازات", "تنسيق على واتساب قبل الرحلة"]
         }
       },
       {
@@ -773,7 +834,8 @@
         title: {
           EN: "VIP Plus: Meet & Assist + VIP Lounge at SSH Airport",
           BG: "VIP Plus: Meet & Assist + VIP лаундж на летище SSH",
-          RU: "VIP Plus: Meet & Assist + VIP-зал в аэропорту SSH"
+          RU: "VIP Plus: Meet & Assist + VIP-зал в аэропорту SSH",
+          AR: "استقبال VIP في مطار شرم الشيخ مع صالة كبار الزوار"
         },
         category: "Airport services",
         tags: ["Airport services"],
@@ -790,17 +852,22 @@
         highlights: {
           EN: ["Everything in Meet & Assist: name-sign greeting and all queues escorted", "VIP lounge access while you wait, with drinks and snacks", "Arrivals and departures at SSH, coordinated on WhatsApp"],
           BG: ["Всичко от Meet & Assist: табелка и придружаване на опашките", "Достъп до VIP лаундж с напитки и закуски, докато чакате", "Пристигания и заминавания на SSH, уговорено в WhatsApp"],
-          RU: ["Всё из Meet & Assist: табличка и сопровождение очередей", "Доступ в VIP-зал с напитками и закусками", "Прилёты и вылеты в SSH, координация в WhatsApp"]
+          RU: ["Всё из Meet & Assist: табличка и сопровождение очередей", "Доступ в VIP-зал с напитками и закусками", "Прилёты и вылеты в SSH, координация в WhatsApp"],
+          AR: "",
+          AR: "كل حاجة في الاستقبال • صالة VIP",
+          AR: ["كل حاجة في خدمة الاستقبال: لوحة الاسم ومرافقة في الطوابير", "دخول صالة VIP بمشروبات وسناكس", "للوصول والمغادرة، والتنسيق على واتساب"]
         },
         itinerary: {
           EN: "Greeting with your name sign, escort through every queue, then relax in the VIP lounge until boarding.",
           BG: "Посрещане с табелка, придружаване през опашките и почивка във VIP лаунджа до качване.",
-          RU: "Встреча с табличкой, сопровождение через очереди и отдых в VIP-зале до посадки."
+          RU: "Встреча с табличкой, сопровождение через очереди и отдых в VIP-зале до посадки.",
+          AR: "استقبال بلوحة الاسم، مرافقة في كل الطوابير، وبعدين ترتاح في صالة VIP لحد الطيارة."
         },
         included: {
           EN: ["Name-sign greeting", "Escort at all queues", "VIP lounge access"],
           BG: ["Посрещане с табелка", "Придружаване на всички опашки", "Достъп до VIP лаундж"],
-          RU: ["Встреча с табличкой", "Сопровождение всех очередей", "Доступ в VIP-зал"]
+          RU: ["Встреча с табличкой", "Сопровождение всех очередей", "Доступ в VIP-зал"],
+          AR: ["استقبال بلوحة الاسم", "مرافقة في كل الطوابير", "دخول صالة VIP"]
         }
       },
       {
@@ -808,7 +875,8 @@
         title: {
           EN: "VIP Elite Service: Lounge + Ramp Transfer at SSH Airport",
           BG: "VIP Elite: Лаундж + трансфер до самолета на летище SSH",
-          RU: "VIP Elite: Зал + доставка к самолёту в аэропорту SSH"
+          RU: "VIP Elite: Зал + доставка к самолёту в аэропорту SSH",
+          AR: "خدمة VIP Elite في مطار شرم الشيخ: صالة كبار الزوار وتوصيل للطيارة"
         },
         category: "Airport services",
         tags: ["Airport services"],
@@ -825,38 +893,43 @@
         highlights: {
           EN: ["Everything in VIP Plus: greeting, queue escort and VIP lounge", "Ramp service: a bus takes you from the gate straight to the aircraft", "The full VIP treatment at SSH, arrivals and departures"],
           BG: ["Всичко от VIP Plus: посрещане, опашки и VIP лаундж", "Трансфер на перона: автобус от гейта до самолета", "Пълно VIP обслужване на SSH, пристигания и заминавания"],
-          RU: ["Всё из VIP Plus: встреча, очереди и VIP-зал", "Перрон: автобус от выхода прямо к самолёту", "Полное VIP-обслуживание в SSH, прилёты и вылеты"]
+          RU: ["Всё из VIP Plus: встреча, очереди и VIP-зал", "Перрон: автобус от выхода прямо к самолёту", "Полное VIP-обслуживание в SSH, прилёты и вылеты"],
+          AR: "",
+          AR: "كل حاجة في VIP Plus • توصيل للطيارة",
+          AR: ["كل حاجة في VIP Plus: استقبال ومرافقة وصالة", "أتوبيس من البوابة للطيارة مباشرة", "خدمة VIP كاملة في الوصول والمغادرة"]
         },
         itinerary: {
           EN: "Name-sign greeting, escorted queues, VIP lounge, then a ramp bus drives you from the gate to the aircraft stairs.",
           BG: "Табелка, опашки, VIP лаундж и накрая автобус от гейта до стълбите на самолета.",
-          RU: "Табличка, очереди, VIP-зал, затем автобус от выхода к трапу самолёта."
+          RU: "Табличка, очереди, VIP-зал, затем автобус от выхода к трапу самолёта.",
+          AR: "استقبال بلوحة الاسم، مرافقة في كل الطوابير، صالة VIP، وبعدين أتوبيس من البوابة لسلم الطيارة."
         },
         included: {
           EN: ["Name-sign greeting", "Escort at all queues", "VIP lounge access", "Ramp bus to the aircraft"],
           BG: ["Посрещане с табелка", "Придружаване на всички опашки", "VIP лаундж", "Автобус до самолета"],
-          RU: ["Встреча с табличкой", "Сопровождение всех очередей", "VIP-зал", "Автобус к самолёту"]
+          RU: ["Встреча с табличкой", "Сопровождение всех очередей", "VIP-зал", "Автобус к самолёту"],
+          AR: ["استقبال بلوحة الاسم", "مرافقة في كل الطوابير", "دخول صالة VIP", "أتوبيس للطيارة"]
         }
       }
     ];
 
     const TOP_SIGHTS = [
       {
-        name: { EN: "Farsha Café", BG: "Кафене Фарша", RU: "Кафе Фарша" },
+        name: { EN: "Farsha Café", BG: "Кафене Фарша", RU: "Кафе Фарша", AR: "قهوة الفرشا" },
         activitiesCount: 27, searchKeyword: "Farsha",
-        tagline: { EN: "Bohemian cliffside lounge glowing with antique lanterns", BG: "Бохемски скален лаундж с антични фенери", RU: "Богемный лаундж на скале с антикварными фонарями" },
+        tagline: { EN: "Bohemian cliffside lounge glowing with antique lanterns", BG: "Бохемски скален лаундж с антични фенери", RU: "Богемный лаундж на скале с антикварными фонарями", AR: "قهوة على الجبل بفوانيس قديمة" },
         image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
       },
       {
-        name: { EN: "Ras Muhammad National Park", BG: "Национален парк Рас Мохамед", RU: "Национальный парк Рас-Мохаммед" },
+        name: { EN: "Ras Muhammad National Park", BG: "Национален парк Рас Мохамед", RU: "Национальный парк Рас-Мохаммед", AR: "محمية راس محمد" },
         activitiesCount: 34, searchKeyword: "Ras Mohamed",
-        tagline: { EN: "World-renowned coral walls, Magic Lake & White Island", BG: "Световноизвестни коралови рифове и Белия остров", RU: "Коралловые стены, Магическое озеро и Белый остров" },
+        tagline: { EN: "World-renowned coral walls, Magic Lake & White Island", BG: "Световноизвестни коралови рифове и Белия остров", RU: "Коралловые стены, Магическое озеро и Белый остров", AR: "شعاب مرجانية عالمية، والبحيرة السحرية، والجزيرة البيضاء" },
         image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80"
       },
       {
-        name: { EN: "Old Market & Al Sahaba", BG: "Старият пазар и Ал Сахаба", RU: "Старый рынок и Аль-Сахаба" },
+        name: { EN: "Old Market & Al Sahaba", BG: "Старият пазар и Ал Сахаба", RU: "Старый рынок и Аль-Сахаба", AR: "السوق القديم وجامع الصحابة" },
         activitiesCount: 22, searchKeyword: "Old Market",
-        tagline: { EN: "Illuminated minarets, spice souks & handcrafted lamps", BG: "Освещени минарета и ароматни пазари", RU: "Подсвеченные минареты и рынки специй" },
+        tagline: { EN: "Illuminated minarets, spice souks & handcrafted lamps", BG: "Освещени минарета и ароматни пазари", RU: "Подсвеченные минареты и рынки специй", AR: "مآذن منوّرة، أسواق بهارات، وفوانيس مصنوعة بإيد" },
         image: "https://upload.wikimedia.org/wikipedia/commons/4/42/Al-Sahaba_Mosque_in_Sharm_El-Sheikh.jpg"
       }
     ];
@@ -864,35 +937,67 @@
     const TRAVEL_GUIDES = [
       {
         id: 1,
-        readTime: { EN: "5 min read", BG: "5 мин четене", RU: "5 мин чтения" },
-        tag: { EN: "Bucket List", BG: "Задължителни", RU: "Маст-хэв" },
-        title: { EN: "Fun things to do in Sharm el-Sheikh you can't skip", BG: "Най-забавните неща в Шарм ел-Шейх", RU: "Лучшие развлечения в Шарм-эль-Шейхе" },
-        excerpt: { EN: "From walking on White Island's sandbar to sunset ATV safaris in Echo Valley...", BG: "От разходка по Белия остров до АТВ сафари по залез...", RU: "От прогулки по Белому острову до сафари на квадроциклах..." },
+        readTime: { EN: "5 min read", BG: "5 мин четене", RU: "5 мин чтения", AR: "قراءة 5 دقايق" },
+        tag: { EN: "Bucket List", BG: "Задължителни", RU: "Маст-хэв", AR: "لازم تعملها" },
+        title: { EN: "Fun things to do in Sharm el-Sheikh you can't skip", BG: "Най-забавните неща в Шарм ел-Шейх", RU: "Лучшие развлечения в Шарм-эль-Шейхе", AR: "حاجات تعملها في شرم الشيخ متفوتهاش" },
+        excerpt: { EN: "From walking on White Island's sandbar to sunset ATV safaris in Echo Valley...", BG: "От разходка по Белия остров до АТВ сафари по залез...", RU: "От прогулки по Белому острову до сафари на квадроциклах...", AR: "من المشي على رملة الجزيرة البيضاء لسفاري بيتش باجي وقت الغروب..." },
         image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
         fullContent: {
           EN: ["Sharm El-Sheikh sits where the golden Sinai mountains meet the crystalline Red Sea.", "1. Sail to White Island & Ras Mohamed early in the morning.", "2. Sunset Quad Safari in Echo Valley followed by Bedouin habak tea."],
           BG: ["Шарм ел-Шейх се намира между златните планини на Синай и Червено море.", "1. Отплавайте до Белия остров сутринта.", "2. АТВ сафари по залез в Долината на ехото."],
-          RU: ["Шарм-эль-Шейх расположен на стыке золотых гор Синая и Красного моря.", "1. Отправляйтесь утром на Белый остров и в Рас-Мохаммед.", "2. Закатное сафари на квадроциклах в Долине Эха."]
+          RU: ["Шарм-эль-Шейх расположен на стыке золотых гор Синая и Красного моря.", "1. Отправляйтесь утром на Белый остров и в Рас-Мохаммед.", "2. Закатное сафари на квадроциклах в Долине Эха."],
+            AR: ["شرم الشيخ بين جبال سيناء الذهبية والبحر الأحمر.", "1. اطلع بدري للجزيرة البيضاء وراس محمد.", "2. سفاري بيتش باجي وقت الغروب في وادي الصدى وشاي حبك بدوي."]
         },
         relatedSearch: "Ras Mohamed"
       },
       {
         id: 2,
-        readTime: { EN: "4 min read", BG: "4 мин четене", RU: "4 мин чтения" },
-        tag: { EN: "Nightlife", BG: "Нощен живот", RU: "Ночная жизнь" },
-        title: { EN: "Sharm el-Sheikh at night: top experiences after sunset", BG: "Шарм ел-Шейх през нощта след залез слънце", RU: "Шарм-эль-Шейх ночью после заката" },
-        excerpt: { EN: "Illuminated mosques, Bedouin telescope stargazing, and cliffside lanterns...", BG: "Освещени джамии, наблюдение на звездите и фенери...", RU: "Подсвеченные мечети, телескоп в пустыне и фонари..." },
+        readTime: { EN: "4 min read", BG: "4 мин четене", RU: "4 мин чтения", AR: "قراءة 4 دقايق" },
+        tag: { EN: "Nightlife", BG: "Нощен живот", RU: "Ночная жизнь", AR: "ليل شرم" },
+        title: { EN: "Sharm el-Sheikh at night: top experiences after sunset", BG: "Шарм ел-Шейх през нощта след залез слънце", RU: "Шарм-эль-Шейх ночью после заката", AR: "شرم الشيخ بالليل: أحلى حاجات بعد الغروب" },
+        excerpt: { EN: "Illuminated mosques, Bedouin telescope stargazing, and cliffside lanterns...", BG: "Освещени джамии, наблюдение на звездите и фенери...", RU: "Подсвеченные мечети, телескоп в пустыне и фонари...", AR: "جوامع منوّرة، ورصد نجوم بتليسكوب، وفوانيس على البحر..." },
         image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Mosque_in_Sharm_El_Sheikh%2C_Egypt_Night_picture.jpg",
         fullContent: {
           EN: ["When the sun dips behind Sinai peaks, Sharm transforms into a lantern-lit oasis.", "Visit Al Sahaba Mosque at dusk and enjoy Farsha Café overlooking the reef."],
           BG: ["След залез Шарм се превръща в оазис от фенери.", "Посетете джамията Ал Сахаба и кафене Фарша."],
-          RU: ["После заката Шарм превращается в оазис восточных фонарей.", "Посетите мечеть Аль-Сахаба и кафе Фарша."]
+          RU: ["После заката Шарм превращается в оазис восточных фонарей.", "Посетите мечеть Аль-Сахаба и кафе Фарша."],
+            AR: ["لما الشمس تغيب ورا جبال سيناء، شرم بتتحول لواحة فوانيس.", "زور جامع الصحابة وقت الغروب واقعد في قهوة الفرشا على الشعاب."]
         },
         relatedSearch: "Old Market"
       }
     ];
 
     const UI_STRINGS = {
+      AR: {
+        catSnorkeling: "سنوركلينج وغطس",
+        catQuads: "كواد وبيتش باجي",
+        navInspiration: "أفكار للرحلات",
+        searchPlaceholder: "دوّر على رحلة، الجزيرة البيضاء، بيتش باجي، قهوة الفرشا...",
+        searchBtn: "دوّر",
+        crumbHome: "الرئيسية", crumbEgypt: "مصر", crumbSinai: "جنوب سيناء", crumbSharm: "شرم الشيخ",
+        heroTitle: "اكتشف شرم الشيخ",
+        heroSubtitle: "شعاب مرجانية مخفية، وسفاري في صحراء سيناء، وأماكن محلية مميزة مع شارم سيكريتس.",
+        selectDateLabel: "اختار التاريخ", travelersLabel: "المسافرين",
+        guestOpt1: "فرد واحد", guestOpt2: "فردين", guestOpt4: "عيلة (4 أفراد)",
+        airportEyebrow: "المطار", airportTitle: "خدمات المطار في شرم الشيخ (SSH)", airportSub: "استقبال ومساعدة، صالة VIP، وتوصيل للطيارة. اختار المستوى اللي يناسبك.", airportView: "التفاصيل",
+        checkAvailability: "شوف المتاح",
+        toursSectionTitle: "الأنشطة والرحلات في شرم الشيخ",
+        showingCount: (n) => `بنعرض <span class="font-bold text-navy-900">${n}</span> تجربة محلية متأكدة`,
+        filterPickup: "استقبال من الفندق",
+        sortRecommended: "الترتيب: المقترح", sortPriceAsc: "السعر: من الأقل", sortPriceDesc: "السعر: من الأعلى",
+        activeFiltersLabel: "الفلاتر المختارة:", clearAllFilters: "شيل كل الفلاتر",
+        emptyTitle: "مفيش رحلات مطابقة", emptyDesc: "جرّب تشيل كلمات البحث أو ترجع لكل الأنشطة.", showAllBtn: "اعرض كل الأنشطة",
+        fromLabel: "من", perPerson: "للفرد",
+        sightsEyebrow: "أماكن لازم تشوفها", sightsTitle: "أشهر أماكن شرم الشيخ", activitiesBadge: (n) => `${n} نشاط`,
+        guidesEyebrow: "حكايات من أهل البلد", guidesTitle: "دليل السفر وأسرار شرم الشيخ", readGuideBtn: "اقرا الدليل",
+        newsBadge: "عروض وخرايط سرية", newsTitle: "اعرف أسرار شرم الشيخ كل أسبوع",
+        newsDesc: "خصومات يخت الغروب، وأماكن الشعاب المخفية، ودليل رصد النجوم في سيناء على إيميلك.",
+        newsBtn: "افتح الأسرار",
+        modalHighlights: "أهم المميزات", modalItinerary: "خط السير", modalIncluded: "اللي شامل السعر",
+        modalPerAdult: "/ للفرد", modalTourDate: "تاريخ الرحلة", modalAdultsLabel: "كبار (13+)", modalChildrenLabel: "أطفال (3–12)",
+        modalTotal: "الإجمالي", modalReserveBtn: "احجز دلوقتي وادفع بعدين", selectAdultsFirst: "ضيف فرد كبير واحد على الأقل قبل الحجز.",
+        drawerWishlistTitle: "قائمة الأمنيات", drawerCartTitle: "حجوزاتك"
+      },
       EN: {
         catSnorkeling: "Snorkeling & Diving",
         catQuads: "Quads & ATVs",
@@ -1017,8 +1122,9 @@
     }
 
     // RUNTIME UI STATE
+    const PAGE_LANG = 'EN';
     let state = {
-      lang: 'EN',
+      lang: PAGE_LANG,
       currency: 'USD',
       selectedCategory: 'All Activities',
       searchQuery: '',
@@ -1062,11 +1168,15 @@
       }
 
       updateDynamicCounters();
-      applyLanguage('EN');
+      applyLanguage(PAGE_LANG);
+      const lsSel = document.getElementById('language-selector');
+      if (lsSel) lsSel.value = PAGE_LANG;
       updateHeaderBadges();
 
       document.getElementById('language-selector').addEventListener('change', (e) => {
-        applyLanguage(e.target.value);
+        const L = e.target.value;
+        try { localStorage.setItem('ss_lang', L.toLowerCase()); } catch (err) {}
+        location.href = (L === 'EN') ? '/' : '/' + L.toLowerCase() + '/';
       });
 
       document.getElementById('currency-selector').addEventListener('change', (e) => {
@@ -1495,7 +1605,7 @@
     function tourPageUrl(id) {
       const slug = TOUR_SLUGS[id];
       if (!slug) return null;
-      const prefix = state.lang === 'BG' ? '/bg' : (state.lang === 'RU' ? '/ru' : '');
+      const prefix = state.lang === 'AR' ? '/ar' : state.lang === 'BG' ? '/bg' : state.lang === 'RU' ? '/ru' : '';
       return prefix + '/tours/' + slug + '.html';
     }
 
@@ -1651,6 +1761,26 @@
       setTimeout(() => toast.remove(), 3200);
     }
   </script>
+<script>
+(function () {
+  // The language a visitor picked last time sticks as they move between pages. A first-time
+  // visitor always lands on the English page: the browser's own language never redirects anyone.
+  try {
+    var want = localStorage.getItem('ss_lang');
+    if (want) {
+      var here = document.documentElement.lang;
+      if (want !== here) {
+        var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+        if (alt && alt.href && alt.href.indexOf(location.pathname) === -1) location.replace(alt.href);
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[hreflang]') : null;
+      if (a) { try { localStorage.setItem('ss_lang', a.getAttribute('hreflang')); } catch (err) {} }
+    });
+  } catch (err) {}
+})();
+</script>
 </body>
 </html>
 
