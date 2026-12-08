@@ -97,7 +97,7 @@ footer.site p{margin:6px 0}
       var here = document.documentElement.lang;
       if (want !== here) {
         var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
-        if (alt && alt.href && alt.href.indexOf(location.pathname) === -1) location.replace(alt.href);
+        if (alt && alt.href && alt.pathname !== location.pathname) location.replace(alt.href);
       }
     }
     document.addEventListener('click', function (e) {
