@@ -89,7 +89,7 @@
           
           <!-- Brand Logo -->
           <div class="flex items-center gap-4 lg:gap-6 shrink-0">
-            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+            <a href="#" onclick="resetAllFilters(); window.scrollTo({top:0, behavior:'smooth'}); return false;" class="flex items-center gap-2.5 group focus:outline-none">
               <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-coral-500 to-amber-500 p-0.5 shadow-sm group-hover:shadow-md transition">
                 <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center">
                   <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1286,7 +1286,7 @@
         const label = (CATEGORY_LABELS[cat] && CATEGORY_LABELS[cat][state.lang]) || cat;
         return `
           <button
-            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}'); scrollToResults()"
             class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${
               isActive
                 ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
@@ -1347,6 +1347,14 @@
       });
       renderCategoryPills();
       renderToursGrid();
+    }
+
+    function scrollToResults() {
+      const grid = document.getElementById('tours-grid');
+      if (!grid) return;
+      const sticky = document.getElementById('tours-anchor');
+      const offset = (sticky ? sticky.getBoundingClientRect().height : 0) + 8;
+      window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
     }
 
     function scrollToTours() {
