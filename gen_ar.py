@@ -2,7 +2,7 @@
 """Generate the Arabic per-trip pages for Sharm Secrets from the live English pages."""
 import re, html, json, os, urllib.parse
 
-BASE = "https://ihabjaz0406-stack.github.io"
+BASE = "https://sharmsecrets.net"
 WA = "https://wa.me/201033886277"
 
 CSS = """:root{--navy:#1A2B49;--navy7:#2F4D80;--coral:#FF5533;--teal:#007A87;--muted:#6b7280;--line:#e5e7eb;--ink:#1f2937}

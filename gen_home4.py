@@ -2,7 +2,7 @@
 """Four-language home pages for Sharm Secrets: English default, switch that navigates, choice sticks."""
 import io, re, os, json, html as H
 
-BASE = "https://ihabjaz0406-stack.github.io"
+BASE = "https://sharmsecrets.net"
 src = io.open('index.html', encoding='utf-8').read()
 
 SLUGS = {1:"ras-mohamed-white-island-snorkeling",2:"ras-mohamed-dive-and-snorkel",
@@ -253,7 +253,7 @@ for f in others:
 # 12. sitemap
 sm = io.open('sitemap.xml', encoding='utf-8').read()
 for p in ('bg/', 'ru/', 'ar/'):
-    loc = 'https://ihabjaz0406-stack.github.io/' + p
+    loc = 'https://sharmsecrets.net/' + p
     if loc not in sm:
         sm = sm.replace('</urlset>', '  <url><loc>%s</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>' % loc)
 io.open('sitemap.xml', 'w', encoding='utf-8').write(sm)
