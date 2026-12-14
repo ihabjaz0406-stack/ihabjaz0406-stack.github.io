@@ -11,7 +11,7 @@ jobs:
           grep -rl 'ihabjaz0406-stack.github.io' --exclude-dir=.git . | xargs -r sed -i 's/ihabjaz0406-stack\.github\.io/sharmsecrets.net/g'
           for f in $(git ls-files '*.html'); do
             sed -i 's/content="index, follow"/content="noindex, nofollow"/g; s/content="index,follow"/content="noindex, nofollow"/g' "$f"
-            grep -qi 'name="robots"' "$f" || sed -i '0,/<head[^>]*>/s//&\n<meta name="robots" content="noindex, nofollow">/I' "$f"
+            grep -qi 'name="robots"' "$f" || sed -i '0,/<head[^>]*>/s/<head[^>]*>/&\n<meta name="robots" content="noindex, nofollow">/' "$f"
           done
           printf 'User-agent: *\nAllow: /\n' > robots.txt
           echo sharmsecrets.net > CNAME
