@@ -881,7 +881,12 @@
         name: { EN: "Farsha Café", BG: "Кафене Фарша", RU: "Кафе Фарша", AR: "قهوة الفرشا" },
         activitiesCount: 27, searchKeyword: "Farsha",
         tagline: { EN: "Bohemian cliffside lounge glowing with antique lanterns", BG: "Бохемски скален лаундж с антични фенери", RU: "Богемный лаундж на скале с антикварными фонарями", AR: "قهوة على الجبل بفوانيس قديمة" },
-        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+        images: [
+          { src: "/img/farsha/farsha-day.jpg" },
+          { src: "/img/farsha/farsha-night-sign.jpg" },
+          { src: "/img/farsha/farsha-night-aerial.jpg" },
+          { src: "/img/farsha/farsha-logo.png", fit: "contain" }
+        ]
       },
       {
         name: { EN: "Ras Muhammad National Park", BG: "Национален парк Рас Мохамед", RU: "Национальный парк Рас-Мохаммед", AR: "محمية راس محمد" },
@@ -1455,7 +1460,8 @@
       document.getElementById('top-sights-grid').innerHTML = TOP_SIGHTS.map(sight => {
         const sName = sight.name[state.lang] || sight.name.EN;
         const sTagline = sight.tagline[state.lang] || sight.tagline.EN;
-        return `
+        if (!sight.images) {
+          return `
           <div onclick="filterBySearch('${sight.searchKeyword}')" class="group relative h-52 rounded-2xl overflow-hidden cursor-pointer shadow-sm border border-gray-200">
             <img src="${sight.image}" alt="${sName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/35 to-transparent"></div>
@@ -1466,9 +1472,66 @@
               <h3 class="font-display text-lg font-extrabold group-hover:text-coral-400 transition">${sName}</h3>
               <p class="text-xs text-white/80 line-clamp-1 mt-0.5">${sTagline}</p>
             </div>
-          </div>
-        `;
+          </div>`;
+        }
+        const slides = sight.images.map((img, i) => `
+            <div class="w-full h-full shrink-0 relative ${img.fit === 'contain' ? 'bg-navy-900' : ''}">
+              <img ${i === 0 ? `src="${img.src}"` : `data-src="${img.src}"`} alt="${sName}" ${i === 0 ? '' : 'loading="lazy"'} decoding="async"
+                   class="w-full h-full ${img.fit === 'contain' ? 'object-contain' : 'object-cover'}"${img.fit === 'contain' ? ' style="padding:46px 64px 76px"' : ''} />
+            </div>`).join('');
+        const dots = sight.images.map((_, i) => `<button type="button" class="ts-dot ${i === 0 ? 'w-3 bg-white' : 'w-1.5 bg-white/50'} h-1.5 rounded-full transition-all"></button>`).join('');
+        return `
+          <div data-ts-slider onclick="filterBySearch('${sight.searchKeyword}')" style="touch-action: pan-y; overscroll-behavior-x: contain;" class="group relative h-52 rounded-2xl overflow-hidden cursor-pointer shadow-sm border border-gray-200">
+            <div class="ts-track absolute inset-0 flex transition-transform duration-300 ease-out" dir="ltr">${slides}</div>
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/35 to-transparent pointer-events-none"></div>
+            <div class="absolute top-3.5 left-3.5 z-10">
+              <span class="bg-white/95 text-navy-900 text-xs font-extrabold px-3 py-1 rounded-full">${t('activitiesBadge', sight.activitiesCount)}</span>
+            </div>
+            <div dir="ltr" class="absolute top-4 right-3.5 z-10 flex items-center gap-1.5">${dots}</div>
+            <button type="button" dir="ltr" class="ts-prev absolute left-1.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/85 text-navy-900 flex items-center justify-center shadow text-lg leading-none" aria-label="Previous">&#8249;</button>
+            <button type="button" dir="ltr" class="ts-next absolute right-1.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/85 text-navy-900 flex items-center justify-center shadow text-lg leading-none" aria-label="Next">&#8250;</button>
+            <div class="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
+              <h3 class="font-display text-lg font-extrabold group-hover:text-coral-400 transition">${sName}</h3>
+              <p class="text-xs text-white/80 line-clamp-1 mt-0.5">${sTagline}</p>
+            </div>
+          </div>`;
       }).join('');
+      initTopSightSliders();
+    }
+
+    function initTopSightSliders() {
+      document.querySelectorAll('[data-ts-slider]').forEach(box => {
+        const track = box.querySelector('.ts-track');
+        if (!track) return;
+        const dots = Array.from(box.querySelectorAll('.ts-dot'));
+        const n = track.children.length;
+        let i = 0, x0 = null, dx = 0, swiped = false, hydrated = false;
+        const hydrate = () => {
+          if (hydrated) return;
+          hydrated = true;
+          track.querySelectorAll('img[data-src]').forEach(img => {
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+          });
+        };
+        const go = k => {
+          hydrate();
+          i = (k + n) % n;
+          track.style.transform = 'translateX(-' + (i * 100) + '%)';
+          dots.forEach((d, j) => {
+            d.className = 'ts-dot ' + (j === i ? 'w-3 bg-white' : 'w-1.5 bg-white/50') + ' h-1.5 rounded-full transition-all';
+          });
+        };
+        const prev = box.querySelector('.ts-prev'), next = box.querySelector('.ts-next');
+        if (prev) prev.addEventListener('click', e => { e.stopPropagation(); go(i - 1); });
+        if (next) next.addEventListener('click', e => { e.stopPropagation(); go(i + 1); });
+        dots.forEach((d, j) => d.addEventListener('click', e => { e.stopPropagation(); go(j); }));
+        box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dx = 0; swiped = false; hydrate(); }, { passive: true });
+        box.addEventListener('touchmove', e => { if (x0 === null) return; dx = e.touches[0].clientX - x0; if (Math.abs(dx) > 8) swiped = true; }, { passive: true });
+        box.addEventListener('touchend', () => { if (x0 === null) return; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); setTimeout(() => { swiped = false; }, 400); } else { swiped = false; } x0 = null; }, { passive: true });
+        box.addEventListener('click', e => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+        window.addEventListener('load', () => { const later = () => setTimeout(hydrate, 800); if (window.requestIdleCallback) requestIdleCallback(later, { timeout: 3000 }); else later(); }, { once: true });
+      });
     }
 
     function renderTravelGuides() {
