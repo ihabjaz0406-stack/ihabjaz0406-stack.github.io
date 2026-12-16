@@ -80,8 +80,8 @@
 
     /* Header menu (English home) */
     #ss-menu-backdrop{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:45;}
-    #ss-menu-panel{position:fixed;left:0;right:0;top:var(--ss-header-h,64px);z-index:46;background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 18px 40px -18px rgba(26,43,73,.35);max-height:calc(100vh - var(--ss-header-h,64px));overflow-y:auto;-webkit-overflow-scrolling:touch;}
-    #ss-menu-panel .ss-menu-inner{max-width:80rem;margin:0 auto;padding:.75rem 1rem 1.25rem;}
+    #ss-menu-panel{position:fixed;left:0;right:0;top:var(--ss-header-h,64px);z-index:46;background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 18px 40px -18px rgba(26,43,73,.35);max-height:calc(100vh - var(--ss-header-h,64px));max-height:calc(100dvh - var(--ss-header-h,64px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;}
+    #ss-menu-panel .ss-menu-inner{max-width:80rem;margin:0 auto;padding:.75rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));}
     .ss-menu-title{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#94A3B8;font-weight:800;margin:.9rem 0 .3rem;}
     .ss-menu-link{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem;text-decoration:none;}
     .ss-menu-link:hover,.ss-menu-link:focus-visible{background:#F3F4F6;outline:none;}
@@ -213,7 +213,7 @@
           <a class="ss-menu-link" href="/tours/airport-meet-and-assist.html">Meet &amp; Assist<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
           <a class="ss-menu-link" href="/tours/airport-vip-plus-lounge.html">VIP Plus<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
           <a class="ss-menu-link" href="/tours/airport-vip-elite-ramp-transfer.html">VIP Elite<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
-          <div class="ss-menu-static"><span>Private Airport Transfer<span class="ss-menu-note">Included in your trip price</span></span></div>
+          <div class="ss-menu-static"><span>Private Airport Transfer</span></div>
         </div>
         <div class="ss-menu-group">
           <p class="ss-menu-title">Sharm El Sheikh</p>
@@ -1247,11 +1247,19 @@
         const backdrop = document.getElementById('ss-menu-backdrop');
         if (!btn || !panel || !backdrop) return;
         const isOpen = () => !panel.classList.contains('hidden');
+        function sizePanel(){
+          const vv = window.visualViewport;
+          const vh = (vv && vv.height) ? vv.height : window.innerHeight;
+          const top = Math.round(panel.getBoundingClientRect().top);
+          panel.style.maxHeight = Math.max(180, Math.round(vh - top)) + 'px';
+        }
         function openMenu(){
           panel.classList.remove('hidden');
           backdrop.classList.remove('hidden');
           btn.setAttribute('aria-expanded','true');
           document.body.classList.add('ss-menu-open');
+          sizePanel();
+          requestAnimationFrame(sizePanel);
           const first = panel.querySelector('a,button');
           if (first) first.focus();
         }
@@ -1281,7 +1289,23 @@
           if (panel.contains(e.target) || btn.contains(e.target)) return;
           closeMenu(false);
         });
-        window.addEventListener('resize', () => { if (isOpen()) closeMenu(false); });
+        const ssResize = () => {
+          if (!isOpen()) return;
+          sizePanel();
+        };
+        window.addEventListener('resize', ssResize);
+        window.addEventListener('orientationchange', ssResize);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', ssResize);
+          window.visualViewport.addEventListener('scroll', ssResize);
+        }
+        // A big width change means a real layout change: close rather than leave it misaligned.
+        let ssLastW = window.innerWidth;
+        window.addEventListener('resize', () => {
+          const w = window.innerWidth;
+          if (isOpen() && Math.abs(w - ssLastW) > 80) closeMenu(false);
+          ssLastW = w;
+        });
       })();
       const ssHeaderEl = document.querySelector('header');
       const ssSyncHeader = () => { if (ssHeaderEl) document.documentElement.style.setProperty('--ss-header-h', Math.round(ssHeaderEl.getBoundingClientRect().height) + 'px'); };
