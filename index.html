@@ -306,16 +306,6 @@
       </div>
     </section>
 
-    <!-- AIRPORT SERVICES: own category, at the top -->
-    <section id="airport-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
-      <div class="mb-4">
-        <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700" data-i18n="airportEyebrow">Airport</p>
-        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="airportTitle">Airport services at Sharm El-Sheikh (SSH)</h2>
-        <p class="text-sm text-gray-600 mt-1" data-i18n="airportSub">Meet &amp; Assist, VIP lounge and ramp transfer. Pick the level you want.</p>
-      </div>
-      <div id="airport-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
     <!-- MAIN TOURS GRID -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
@@ -395,7 +385,7 @@
     <!-- FOOTER -->
     <footer class="bg-navy-900 text-white mt-16 border-t border-navy-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <h2 data-i18n="footerTrips" class="text-[11px] font-extrabold uppercase tracking-wider text-white/50">Trips &amp; airport services</h2>
+        <h2 data-i18n="footerTrips" class="text-[11px] font-extrabold uppercase tracking-wider text-white/50">Trips</h2>
         <ul id="footer-tour-links" class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-1.5 text-xs"></ul>
       </div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
@@ -974,7 +964,7 @@
         tabCart: "محجوز ({n})",
         noSavedTours: "مفيش رحلات محفوظة لسه.",
         heroBadge: (n) => `دليل شرم الشيخ المحلي • ${n} تجربة مختارة`,
-        footerTrips: "الرحلات وخدمات المطار",
+        footerTrips: "الرحلات",
         subscribed: "أهلاً بيك! شكراً لاشتراكك.",
         catSnorkeling: "سنوركلينج وغطس",
         catQuads: "كواد وبيتش باجي",
@@ -1013,7 +1003,7 @@
         tabCart: "Reserved ({n})",
         noSavedTours: "No saved tours yet.",
         heroBadge: (n) => `SHARM EL-SHEIKH LOCAL GUIDE • ${n} CURATED EXPERIENCES`,
-        footerTrips: "Trips & airport services",
+        footerTrips: "Trips",
         subscribed: "Welcome aboard! Thank you for subscribing.",
         catSnorkeling: "Snorkeling & Diving",
         catQuads: "Quads & ATVs",
@@ -1052,7 +1042,7 @@
         tabCart: "Резервирано ({n})",
         noSavedTours: "Още няма запазени турове.",
         heroBadge: (n) => `МЕСТЕН ПЪТЕВОДИТЕЛ ЗА ШАРМ ЕЛ-ШЕЙХ • ${n} ИЗБРАНИ ИЗЖИВЯВАНИЯ`,
-        footerTrips: "Екскурзии и летищни услуги",
+        footerTrips: "Екскурзии",
         subscribed: "Добре дошли! Благодарим за абонамента.",
         catSnorkeling: "Шнорхелинг и гмуркане",
         catQuads: "АТВ и бъгита",
@@ -1091,7 +1081,7 @@
         tabCart: "Забронировано ({n})",
         noSavedTours: "Пока нет сохранённых туров.",
         heroBadge: (n) => `МЕСТНЫЙ ГИД ПО ШАРМ-ЭЛЬ-ШЕЙХУ • ${n} ОТОБРАННЫХ ВПЕЧАТЛЕНИЙ`,
-        footerTrips: "Туры и аэропортовые услуги",
+        footerTrips: "Экскурсии",
         subscribed: "Добро пожаловать! Спасибо за подписку.",
         catSnorkeling: "Снорклинг и дайвинг",
         catQuads: "Квадроциклы и багги",
@@ -1158,7 +1148,6 @@
       function refresh() {
         try {
           if (typeof renderToursGrid === 'function') renderToursGrid();
-          if (typeof renderAirportSection === 'function') renderAirportSection();
           if (state.activeTour && typeof renderTourModal === 'function') renderTourModal(state.activeTour);
           if (typeof renderDrawerContent === 'function') renderDrawerContent();
         } catch (e) {}
@@ -1319,7 +1308,6 @@
       document.getElementById('currency-selector').addEventListener('change', (e) => {
         state.currency = e.target.value;
         renderToursGrid();
-        if (typeof renderAirportSection === 'function') renderAirportSection();
         if (state.activeTour) renderTourModal(state.activeTour);
         renderDrawerContent();
       });
@@ -1356,7 +1344,7 @@
     function renderFooterLinks() {
       const ul = document.getElementById('footer-tour-links');
       if (!ul) return;
-      ul.innerHTML = cms.tours.map(tour => {
+      ul.innerHTML = cms.tours.filter(tour => tour.category !== 'Airport services').map(tour => {
         const name = (tour.title && (tour.title[state.lang] || tour.title.EN)) || '';
         const url = tourPageUrl(tour.id) || '#';
         return `<li><a href="${url}" class="text-white/75 hover:text-white underline-offset-2 hover:underline">${name}</a></li>`;
@@ -1394,7 +1382,6 @@
       sortSel.value = state.sortBy;
 
       renderCategoryPills();
-      renderAirportSection();
       renderToursGrid();
       renderTopSights();
       renderTravelGuides();
@@ -1402,30 +1389,6 @@
       renderDrawerContent();
     }
 
-    function renderAirportSection() {
-      const grid = document.getElementById('airport-grid');
-      if (!grid) return;
-      const items = cms.tours.filter(t => t.category === 'Airport services').sort((a, b) => a.priceUSD - b.priceUSD);
-      grid.innerHTML = items.map(tour => {
-        const tourTitle = tour.title[state.lang] || tour.title.EN;
-        const tourDuration = tour.duration[state.lang] || tour.duration.EN;
-        return `
-          <article onclick="openTourModal(${tour.id})" class="group bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col cursor-pointer hover:shadow-lg transition">
-            <div class="relative aspect-[16/9] bg-gray-100 overflow-hidden">
-              <img src="${tour.image}" onerror="this.src='https://placehold.co/600x400/1A2B49/FFFFFF?text=Sharm+Secrets'" alt="${tourTitle}" loading="lazy" class="w-full h-full object-cover" />
-              <span class="absolute top-3 left-3 bg-teal-700 text-white text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg">${t('airportEyebrow')}</span>
-            </div>
-            <div class="p-4 flex-1 flex flex-col">
-              <h3 class="font-display font-extrabold text-navy-900 text-sm leading-snug"><a href="${tourPageUrl(tour.id)}" onclick="event.stopPropagation()" class="hover:text-coral-500 transition">${tourTitle}</a></h3>
-              <p class="text-xs text-gray-500 mt-1">${tourDuration}</p>
-              <div class="mt-3 flex items-center justify-between">
-                <span class="font-display text-xl font-extrabold text-navy-900">${formatPrice(tour.priceUSD)}</span>
-                <span class="text-xs font-bold text-coral-500">${t('airportView')} →</span>
-              </div>
-            </div>
-          </article>`;
-      }).join('');
-    }
 
     function renderCategoryPills() {
       const container = document.getElementById('category-pills-container');
