@@ -66,6 +66,12 @@
     }
     .tour-card:hover .tour-img { transform: scale(1.05); }
     .tour-img { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  
+    /* --- Mobile width guards: nothing may widen the page --- */
+    html, body { max-width: 100%; }
+    body { overflow-x: clip; }
+    img, video, canvas { max-width: 100%; }
+    .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
   </style>
 <link rel="alternate" hreflang="en" href="https://sharmsecrets.net/">
 <link rel="alternate" hreflang="ar" href="https://sharmsecrets.net/ar/">
@@ -86,7 +92,7 @@
     <!-- STICKY HEADER NAVIGATION -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 lg:h-20 gap-2 sm:gap-3">
+        <div class="flex flex-wrap items-center justify-between h-auto sm:h-16 lg:h-20 gap-2 sm:gap-3 py-2 sm:py-0">
           
           <!-- Brand Logo -->
           <div class="flex items-center gap-4 lg:gap-6 shrink-0">
@@ -117,7 +123,7 @@
           </div>
 
           <!-- Search Bar -->
-          <div class="flex-1 max-w-md lg:max-w-lg min-w-0">
+          <div class="order-3 basis-full w-full sm:order-none sm:basis-auto sm:w-auto sm:flex-1 max-w-full sm:max-w-md lg:max-w-lg min-w-0">
             <div class="relative flex items-center">
               <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
@@ -135,7 +141,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div class="order-2 sm:order-none flex items-center gap-1 sm:gap-1.5 shrink-0 ml-auto sm:ml-0">
             <div class="relative">
               <select id="language-selector" aria-label="Select language" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-bold pl-2.5 pr-6 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-coral-500 transition">
                 <option value="EN">🇬🇧 EN</option>
@@ -192,9 +198,9 @@
         </nav>
 
         <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+          <div class="inline-flex max-w-full items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
             <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span>
-            <span id="hero-badge-dynamic">SHARM EL-SHEIKH LOCAL GUIDE &bull; 16 CURATED EXPERIENCES</span>
+            <span id="hero-badge-dynamic" class="min-w-0">SHARM EL-SHEIKH LOCAL GUIDE &bull; 16 CURATED EXPERIENCES</span>
           </div>
           <h1 data-i18n="heroTitle" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Explore Sharm El-Sheikh

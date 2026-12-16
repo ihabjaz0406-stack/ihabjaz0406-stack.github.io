@@ -74,7 +74,13 @@
     font-size: 14px;
   }
   strong { font-weight: 600; }
-</style>
+
+    /* --- Mobile width guards: nothing may widen the page --- */
+    html, body { max-width: 100%; }
+    body { overflow-x: clip; }
+    img, video, canvas { max-width: 100%; }
+    .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  </style>
 </head>
 <body>
 <main>

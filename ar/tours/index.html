@@ -62,7 +62,13 @@ footer.site{background:var(--navy);color:rgba(255,255,255,.75);margin-top:32px;p
 footer.site a{color:#fff}
 footer.site p{margin:6px 0}
 @media(min-width:640px){h1{font-size:2rem}}
-</style>
+
+    /* --- Mobile width guards: nothing may widen the page --- */
+    html, body { max-width: 100%; }
+    body { overflow-x: clip; }
+    img, video, canvas { max-width: 100%; }
+    .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "الرحلات وخدمات المطار في شرم الشيخ", "url": "https://sharmsecrets.net/ar/tours/", "inLanguage": "ar"}</script>
 </head>
 <body>
