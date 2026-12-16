@@ -281,17 +281,17 @@
               </div>
               <div class="w-full">
                 <span data-i18n="travelersLabel" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Travelers</span>
-                <div id="hero-party" class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div id="hero-party" dir="ltr" class="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span class="inline-flex items-center gap-1">
                     <span data-i18n="adultsLabel" class="text-[11px] font-bold text-gray-500">Adults</span>
                     <button type="button" onclick="heroParty('adults',-1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">-</button>
-                    <span id="hero-adults" class="w-4 text-center text-sm font-bold text-navy-900">0</span>
+                    <input id="hero-adults" type="number" inputmode="numeric" min="0" max="15" step="1" value="0" aria-label="Adults" class="w-10 text-center text-sm font-bold text-navy-900 bg-transparent outline-none border border-gray-200 rounded-md py-0.5">
                     <button type="button" onclick="heroParty('adults',1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">+</button>
                   </span>
                   <span class="inline-flex items-center gap-1">
                     <span data-i18n="childrenLabel" class="text-[11px] font-bold text-gray-500">Children</span>
                     <button type="button" onclick="heroParty('children',-1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">-</button>
-                    <span id="hero-children" class="w-4 text-center text-sm font-bold text-navy-900">0</span>
+                    <input id="hero-children" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" aria-label="Children" class="w-10 text-center text-sm font-bold text-navy-900 bg-transparent outline-none border border-gray-200 rounded-md py-0.5">
                     <button type="button" onclick="heroParty('children',1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">+</button>
                   </span>
                 </div>
@@ -1240,8 +1240,9 @@
         heroDateInput.addEventListener('change', saveParty);
       }
       const hAd = document.getElementById('hero-adults'), hCh = document.getElementById('hero-children');
-      if (hAd) hAd.textContent = state.bookingForm.adults;
-      if (hCh) hCh.textContent = state.bookingForm.children;
+      if (hAd) hAd.value = state.bookingForm.adults;
+      if (hCh) hCh.value = state.bookingForm.children;
+      bindPartyInputs();
 
       updateDynamicCounters();
       applyLanguage(PAGE_LANG);
@@ -1485,11 +1486,32 @@
     function heroParty(k, d) {
       const el = document.getElementById('hero-' + k);
       if (!el) return;
-      const cur = parseInt(el.textContent, 10) || 0;
+      const cur = parseInt(el.value, 10) || 0;
       const v = Math.max(0, Math.min(k === 'adults' ? 15 : 10, cur + d));
-      el.textContent = v;
+      el.value = v;
       state.bookingForm[k] = v;
       saveParty();
+    }
+
+    // the counts can also be typed straight into the field
+    function bindPartyInputs() {
+      [['hero-adults', 'adults', 15], ['hero-children', 'children', 10]].forEach(function (p) {
+        const el = document.getElementById(p[0]);
+        if (!el || el.dataset.bound) return;
+        el.dataset.bound = '1';
+        el.addEventListener('input', function () {
+          const v = Math.max(0, Math.min(p[2], parseInt(el.value, 10) || 0));
+          state.bookingForm[p[1]] = v;
+          saveParty();
+        });
+        el.addEventListener('change', function () {
+          const v = Math.max(0, Math.min(p[2], parseInt(el.value, 10) || 0));
+          el.value = v;
+          state.bookingForm[p[1]] = v;
+          saveParty();
+        });
+        el.addEventListener('blur', function () { if (el.value === '') { el.value = 0; state.bookingForm[p[1]] = 0; saveParty(); } });
+      });
     }
 
     function saveParty() {
@@ -1506,8 +1528,8 @@
       const dateEl = document.getElementById('hero-date-input');
       const aEl = document.getElementById('hero-adults'), cEl = document.getElementById('hero-children');
       if (dateEl && dateEl.value) state.bookingForm.date = dateEl.value;
-      if (aEl) state.bookingForm.adults = parseInt(aEl.textContent, 10) || 0;
-      if (cEl) state.bookingForm.children = parseInt(cEl.textContent, 10) || 0;
+      if (aEl) state.bookingForm.adults = Math.max(0, Math.min(15, parseInt(aEl.value, 10) || 0));
+      if (cEl) state.bookingForm.children = Math.max(0, Math.min(10, parseInt(cEl.value, 10) || 0));
       saveParty();
       scrollToTours();
     }
