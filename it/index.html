@@ -313,7 +313,7 @@
     <!-- HORIZONTAL CATEGORY PILLS -->
     <section id="tours-anchor" class="sticky top-16 lg:top-20 z-30 bg-white border-b border-gray-200 shadow-xs">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-        <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="category-pills-container" dir="ltr" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
     </section>
 
@@ -1463,26 +1463,40 @@
     }
 
 
+    // The five chips the owner asked for, in this order, in every language.
+    // All activities and Culture and history filter the list; the other three open their page.
+    const CHIP_LABELS = {
+      EN: { all: 'All activities', airport: 'Airport services', sharm: 'Sharm el Sheikh', culture: 'Culture and history', transport: 'Transportation' },
+      AR: { all: 'كل الأنشطة', airport: 'خدمات المطار', sharm: 'شرم الشيخ', culture: 'ثقافة وتاريخ', transport: 'المواصلات' },
+      BG: { all: 'Всички дейности', airport: 'Летищни услуги', sharm: 'Шарм ел-Шейх', culture: 'Култура и история', transport: 'Транспорт' },
+      RU: { all: 'Все экскурсии', airport: 'Аэропортовые услуги', sharm: 'Шарм-эль-Шейх', culture: 'Культура и история', transport: 'Транспорт' },
+      IT: { all: 'Tutte le attività', airport: 'Servizi aeroportuali', sharm: 'Sharm el Sheikh', culture: 'Cultura e storia', transport: 'Trasporti' }
+    };
+    const HOME_CHIPS = [
+      { key: 'all', type: 'filter', cat: 'All Activities' },
+      { key: 'airport', type: 'link', href: '/airport-services.html' },
+      { key: 'sharm', type: 'link', href: '/tours/' },
+      { key: 'culture', type: 'filter', cat: 'Culture & history' },
+      { key: 'transport', type: 'link', href: '/transportation.html' }
+    ];
+
     function renderCategoryPills() {
       const container = document.getElementById('category-pills-container');
-      container.innerHTML = CATEGORIES.filter(cat => cat !== 'Airport services').map(cat => {
-        const count = cat === 'All Activities'
-          ? cms.tours.filter(t => t.category !== 'Airport services').length
-          : cms.tours.filter(t => t.category !== 'Airport services' && t.tags.includes(cat)).length;
-        const isActive = state.selectedCategory === cat;
-        const label = (CATEGORY_LABELS[cat] && CATEGORY_LABELS[cat][state.lang]) || cat;
-        return `
-          <button
-            onclick="selectCategory('${cat.replace(/'/g, "\\'")}'); scrollToResults()"
-            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${
-              isActive
-                ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
-                : 'bg-white text-navy-900 border-gray-300 hover:border-navy-900 hover:bg-gray-50'
-            }"
-          >
-            ${label} <span class="${isActive ? 'text-white/75' : 'text-gray-400'} ml-0.5">(${count})</span>
-          </button>
-        `;
+      if (!container) return;
+      const labels = CHIP_LABELS[state.lang] || CHIP_LABELS.EN;
+      const prefix = state.lang === 'EN' ? '' : '/' + state.lang.toLowerCase();
+      const listed = cms.tours.filter(t => t.category !== 'Airport services');
+      container.innerHTML = HOME_CHIPS.map(chip => {
+        const isActive = chip.type === 'filter' && state.selectedCategory === chip.cat && !state.searchQuery;
+        const count = chip.type === 'filter'
+          ? (chip.cat === 'All Activities' ? listed.length : listed.filter(t => t.tags.includes(chip.cat)).length)
+          : null;
+        const cls = `shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${isActive ? 'bg-navy-900 text-white border-navy-900 shadow-xs' : 'bg-white text-navy-900 border-gray-300 hover:border-navy-900 hover:bg-gray-50'}`;
+        const label = labels[chip.key] || chip.key;
+        if (chip.type === 'link') {
+          return `<a href="${prefix}${chip.href}" class="${cls} inline-block">${label}</a>`;
+        }
+        return `<button onclick="selectCategory('${chip.cat.replace(/'/g, "\\'")}'); scrollToResults()" class="${cls}">${label} <span class="${isActive ? 'text-white/75' : 'text-gray-400'} ml-0.5">(${count})</span></button>`;
       }).join('');
     }
 
