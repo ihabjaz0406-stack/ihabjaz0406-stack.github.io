@@ -265,6 +265,10 @@ footer.site p{margin:6px 0}
 (function(){
   var PRICE=313, CHILD=157, NAME='Шарм ел-Шейх: Еднодневна екскурзия до Кайро със самолет, Пирамидите и музея GEM';
   var a=0, c=0;
+  // date and party picked in the home hero (sessionStorage), carried into this form
+  var PF=null; try{ PF=JSON.parse(sessionStorage.getItem('ss_party')||'null'); }catch(e){}
+  if(PF){ a=Math.max(0,Math.min(15,PF.adults|0)); c=Math.max(0,Math.min(10,PF.children|0));
+    if(PF.date){ var _d=document.getElementById('ss-date'); if(_d) _d.value=PF.date; } }
   var fa=document.getElementById('ss-adults'), fc=document.getElementById('ss-children'),
       tot=document.getElementById('ss-total'), go=document.getElementById('ss-go');
   if(!fa||!go) return;
@@ -285,6 +289,7 @@ footer.site p{margin:6px 0}
     if(on){
       var name=(document.getElementById('ss-name').value||'').trim();
       var date=document.getElementById('ss-date').value;
+      try{ sessionStorage.setItem('ss_party', JSON.stringify({date:date, adults:a, children:c})); }catch(e){}
       var msg='Здравейте, Sharm Secrets! Искам да резервирам: '+NAME+'.'
         +(name?' Име: '+name+'.':'')+(date?' Дата: '+date+'.':'')
         +' Възрастни: '+a+', деца: '+c+'. Общо: $'+t+' (USD).';

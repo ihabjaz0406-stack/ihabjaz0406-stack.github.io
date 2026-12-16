@@ -524,6 +524,8 @@ footer.site p{margin:6px 0}
     var unitEl = panels[i] && panels[i].querySelector('.ss-unit');
     if (!form || !go) return;
     var n = 1;
+    var PF=null; try{ PF=JSON.parse(sessionStorage.getItem('ss_party')||'null'); }catch(e){}
+    if(PF){ n=Math.max(1,Math.min(15,(PF.adults|0)+(PF.children|0))); var _d=el('date'); if(_d&&PF.date) _d.value=PF.date; }
     function paint(){
       fp.textContent = n;
       var tt = total(t, n);
@@ -537,7 +539,8 @@ footer.site p{margin:6px 0}
       go.href = 'https://wa.me/201033886277?text=' + encodeURIComponent(msg);
     }
     Array.prototype.forEach.call(form.querySelectorAll('.step-c button'), function(b){
-      b.addEventListener('click', function(){ n = Math.max(1, n + parseInt(b.getAttribute('data-d'), 10)); paint(); });
+      b.addEventListener('click', function(){ n = Math.max(1, n + parseInt(b.getAttribute('data-d'), 10)); paint();
+        try{ sessionStorage.setItem('ss_party', JSON.stringify({date:(el('date')||{}).value||'', adults:n, children:0})); }catch(e){} });
     });
     ['name','date'].forEach(function(id){ var x = el(id); if (x) x.addEventListener('input', paint); });
     painters.push(paint);

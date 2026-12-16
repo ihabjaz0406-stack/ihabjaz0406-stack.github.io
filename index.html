@@ -283,14 +283,27 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </div>
               <div class="w-full">
-                <label for="hero-guests-select" data-i18n="travelersLabel" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Travelers</label>
-                <select id="hero-guests-select" class="w-full text-sm font-semibold text-navy-900 bg-transparent outline-none cursor-pointer"></select>
+                <span data-i18n="travelersLabel" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Travelers</span>
+                <div id="hero-party" class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="inline-flex items-center gap-1">
+                    <span data-i18n="adultsLabel" class="text-[11px] font-bold text-gray-500">Adults</span>
+                    <button type="button" onclick="heroParty('adults',-1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">-</button>
+                    <span id="hero-adults" class="w-4 text-center text-sm font-bold text-navy-900">0</span>
+                    <button type="button" onclick="heroParty('adults',1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">+</button>
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <span data-i18n="childrenLabel" class="text-[11px] font-bold text-gray-500">Children</span>
+                    <button type="button" onclick="heroParty('children',-1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">-</button>
+                    <span id="hero-children" class="w-4 text-center text-sm font-bold text-navy-900">0</span>
+                    <button type="button" onclick="heroParty('children',1)" class="w-6 h-6 rounded-md border border-gray-200 text-navy-900 font-bold leading-none">+</button>
+                  </span>
+                </div>
               </div>
             </div>
 
             <div class="sm:col-span-3">
               <button onclick="applyHeroAvailability()" class="w-full bg-coral-500 hover:bg-coral-600 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-coral-500/25 transition flex items-center justify-center gap-2">
-                <span data-i18n="checkAvailability">Check availability</span>
+                <span data-i18n="checkAvailability">Show tours</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </button>
             </div>
@@ -974,10 +987,10 @@
         crumbHome: "الرئيسية", crumbEgypt: "مصر", crumbSinai: "جنوب سيناء", crumbSharm: "شرم الشيخ",
         heroTitle: "اكتشف شرم الشيخ",
         heroSubtitle: "شعاب مرجانية مخفية، وسفاري في صحراء سيناء، وأماكن محلية مميزة مع شارم سيكريتس.",
-        selectDateLabel: "اختار التاريخ", travelersLabel: "المسافرين",
+        selectDateLabel: "اختار التاريخ", travelersLabel: "المسافرين", adultsLabel: "بالغين", childrenLabel: "أطفال",
         guestOpt1: "فرد واحد", guestOpt2: "فردين", guestOpt4: "عيلة (4 أفراد)",
         airportEyebrow: "المطار", airportTitle: "خدمات المطار في شرم الشيخ (SSH)", airportSub: "استقبال ومساعدة، صالة VIP، وتوصيل للطيارة. اختار المستوى اللي يناسبك.", airportView: "التفاصيل",
-        checkAvailability: "شوف المتاح",
+        checkAvailability: "شوف الرحلات",
         toursSectionTitle: "الأنشطة والرحلات في شرم الشيخ",
         showingCount: (n) => `بنعرض <span class="font-bold text-navy-900">${n}</span> تجربة محلية`,
         filterPickup: "استقبال من الفندق",
@@ -1013,10 +1026,10 @@
         crumbHome: "Home", crumbEgypt: "Egypt", crumbSinai: "South Sinai", crumbSharm: "Sharm El-Sheikh",
         heroTitle: "Explore Sharm El-Sheikh",
         heroSubtitle: "Uncover hidden coral reefs, Sinai desert safaris, and iconic local gems with Sharm Secrets.",
-        selectDateLabel: "Select Date", travelersLabel: "Travelers",
+        selectDateLabel: "Select Date", travelersLabel: "Travelers", adultsLabel: "Adults", childrenLabel: "Children",
         guestOpt1: "1 Adult", guestOpt2: "2 Adults", guestOpt4: "Family (4 Guests)",
         airportEyebrow: "Airport", airportTitle: "Airport services at Sharm El-Sheikh (SSH)", airportSub: "Meet & Assist, VIP lounge and ramp transfer. Pick the level you want.", airportView: "View details",
-        checkAvailability: "Check availability",
+        checkAvailability: "Show tours",
         toursSectionTitle: "Tours & activities in Sharm El-Sheikh",
         showingCount: (n) => `Showing <span class="font-bold text-navy-900">${n}</span> local ${n === 1 ? 'experience' : 'experiences'}`,
         filterPickup: "Hotel pickup",
@@ -1052,10 +1065,10 @@
         crumbHome: "Начало", crumbEgypt: "Египет", crumbSinai: "Южен Синай", crumbSharm: "Шарм ел-Шейх",
         heroTitle: "Разгледайте Шарм ел-Шейх",
         heroSubtitle: "Открийте скрити коралови рифове и сафарита в пустинята Синай с Sharm Secrets.",
-        selectDateLabel: "Изберете дата", travelersLabel: "Пътуващи",
+        selectDateLabel: "Изберете дата", travelersLabel: "Пътуващи", adultsLabel: "Възрастни", childrenLabel: "Деца",
         guestOpt1: "1 Възрастен", guestOpt2: "2 Възрастни", guestOpt4: "Семейство (4 Гости)",
         airportEyebrow: "Летище", airportTitle: "Летищни услуги в Шарм ел-Шейх (SSH)", airportSub: "Meet & Assist, VIP салон и трансфер до самолета.", airportView: "Вижте детайли",
-        checkAvailability: "Провери наличност",
+        checkAvailability: "Вижте екскурзиите",
         toursSectionTitle: "Турове и дейности в Шарм ел-Шейх",
         showingCount: (n) => `Показани <span class="font-bold text-navy-900">${n}</span> местни екскурзии`,
         filterPickup: "Трансфер от хотел",
@@ -1091,10 +1104,10 @@
         crumbHome: "Главная", crumbEgypt: "Египет", crumbSinai: "Южный Синай", crumbSharm: "Шарм-эль-Шейх",
         heroTitle: "Откройте для себя Шарм-эль-Шейх",
         heroSubtitle: "Исследуйте скрытые коралловые рифы и сафари в пустыне Синай с Sharm Secrets.",
-        selectDateLabel: "Выберите дату", travelersLabel: "Участники",
+        selectDateLabel: "Выберите дату", travelersLabel: "Участники", adultsLabel: "Взрослые", childrenLabel: "Дети",
         guestOpt1: "1 Взрослый", guestOpt2: "2 Взрослых", guestOpt4: "Семья (4 Гостя)",
         airportEyebrow: "Аэропорт", airportTitle: "Аэропортовые услуги в Шарм-эль-Шейхе (SSH)", airportSub: "Meet & Assist, VIP-зал и трансфер к самолету.", airportView: "Подробнее",
-        checkAvailability: "Проверить наличие",
+        checkAvailability: "Показать экскурсии",
         toursSectionTitle: "Экскурсии и развлечения в Шарм-эль-Шейхе",
         showingCount: (n) => `Показано <span class="font-bold text-navy-900">${n}</span> местных экскурсий`,
         filterPickup: "Трансфер из отеля",
@@ -1216,9 +1229,22 @@
     document.addEventListener('DOMContentLoaded', () => {
       const heroDateInput = document.getElementById('hero-date-input');
       if (heroDateInput) {
-        heroDateInput.value = state.bookingForm.date;
         heroDateInput.min = new Date().toISOString().split('T')[0];
+        // the date and the party the visitor picked last time come back
+        try {
+          const p = JSON.parse(sessionStorage.getItem('ss_party') || 'null');
+          if (p) {
+            if (p.date) { heroDateInput.value = p.date; state.bookingForm.date = p.date; }
+            state.bookingForm.adults = Math.max(0, Math.min(15, p.adults | 0));
+            state.bookingForm.children = Math.max(0, Math.min(10, p.children | 0));
+          }
+        } catch (e) {}
+        heroDateInput.value = state.bookingForm.date || heroDateInput.value;
+        heroDateInput.addEventListener('change', saveParty);
       }
+      const hAd = document.getElementById('hero-adults'), hCh = document.getElementById('hero-children');
+      if (hAd) hAd.textContent = state.bookingForm.adults;
+      if (hCh) hCh.textContent = state.bookingForm.children;
 
       updateDynamicCounters();
       applyLanguage(PAGE_LANG);
@@ -1363,16 +1389,6 @@
       if (newsEmail) newsEmail.placeholder = t('newsPlaceholder');
       renderFooterLinks();
 
-      const guestsSel = document.getElementById('hero-guests-select');
-      const prevGuests = guestsSel.value || "";
-      guestsSel.innerHTML = `
-        <option value="">${t('travelersLabel')}</option>
-        <option value="1">${t('guestOpt1')}</option>
-        <option value="2">${t('guestOpt2')}</option>
-        <option value="4">${t('guestOpt4')}</option>
-      `;
-      guestsSel.value = prevGuests;
-
       const sortSel = document.getElementById('sort-selector');
       sortSel.innerHTML = `
         <option value="recommended">${t('sortRecommended')}</option>
@@ -1483,11 +1499,33 @@
       }
     }
 
+    function heroParty(k, d) {
+      const el = document.getElementById('hero-' + k);
+      if (!el) return;
+      const cur = parseInt(el.textContent, 10) || 0;
+      const v = Math.max(0, Math.min(k === 'adults' ? 15 : 10, cur + d));
+      el.textContent = v;
+      state.bookingForm[k] = v;
+      saveParty();
+    }
+
+    function saveParty() {
+      try {
+        sessionStorage.setItem('ss_party', JSON.stringify({
+          date: (document.getElementById('hero-date-input') || {}).value || '',
+          adults: state.bookingForm.adults || 0,
+          children: state.bookingForm.children || 0
+        }));
+      } catch (e) {}
+    }
+
     function applyHeroAvailability() {
-      const dateVal = document.getElementById('hero-date-input').value;
-      const guestsVal = parseInt(document.getElementById('hero-guests-select').value, 10);
-      if (dateVal) state.bookingForm.date = dateVal;
-      state.bookingForm.adults = guestsVal || 0;
+      const dateEl = document.getElementById('hero-date-input');
+      const aEl = document.getElementById('hero-adults'), cEl = document.getElementById('hero-children');
+      if (dateEl && dateEl.value) state.bookingForm.date = dateEl.value;
+      if (aEl) state.bookingForm.adults = parseInt(aEl.textContent, 10) || 0;
+      if (cEl) state.bookingForm.children = parseInt(cEl.textContent, 10) || 0;
+      saveParty();
       scrollToTours();
     }
 
