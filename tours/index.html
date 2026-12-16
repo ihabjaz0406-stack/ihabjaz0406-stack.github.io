@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tours and excursions in Sharm El Sheikh | Sharm Secrets</title>
 <meta name="description" content="Every trip below is run with a local team in Sharm El Sheikh and booked directly on WhatsApp. Prices are per person.">
 <link rel="canonical" href="https://sharmsecrets.net/tours/">
@@ -75,19 +75,138 @@ footer.site p{margin:6px 0}
     :root { --ss-header-h: 64px; }
     #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
     #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
-  </style>
+  
+    /* ===== Unified site header (matches the home page bar) ===== */
+    .ss-hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #E5E7EB;padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px)}
+    .ss-hdr-in{max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:4px;row-gap:8px}
+    .ss-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .ss-logo{display:flex;align-items:center;gap:10px;text-decoration:none;outline:none}
+    .ss-logo-tile{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#FF5533,#F59E0B);padding:2px;box-shadow:0 1px 2px rgba(0,0,0,.06);flex-shrink:0}
+    .ss-logo-tile>span{display:flex;width:100%;height:100%;background:#1A2B49;border-radius:10px;align-items:center;justify-content:center}
+    .ss-logo-word{display:none;line-height:1.15}
+    .ss-logo-word b{display:block;font-size:1.125rem;font-weight:800;letter-spacing:-.01em;color:#1A2B49}
+    .ss-logo-word i{display:block;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FF5533;margin-top:-2px}
+    .ss-menu-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:8px;border:0;border-radius:999px;background:#F3F4F6;color:#1A2B49;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;flex-shrink:0;transition:background .15s}
+    .ss-menu-btn:hover{background:#E5E7EB}
+    .ss-menu-btn svg{width:16px;height:16px}
+    .ss-menu-btn span{display:none}
+    .ss-tools{display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:auto}
+    .ss-sel{position:relative;display:flex;align-items:center}
+    .ss-sel select{appearance:none;-webkit-appearance:none;background:#F3F4F6;border:0;border-radius:999px;color:#1A2B49;font:inherit;font-size:.72rem;font-weight:700;padding:8px 1rem 8px .45rem;cursor:pointer;outline:none}
+    .ss-sel select:hover{background:#E5E7EB}
+    .ss-sel select:focus-visible{outline:2px solid #FF5533;outline-offset:2px}
+    .ss-sel svg{position:absolute;right:8px;width:12px;height:12px;color:#1A2B49;pointer-events:none}
+    .ss-search{order:3;flex-basis:100%;width:100%;max-width:100%;min-width:0}
+    .ss-search-in{position:relative;display:flex;align-items:center}
+    .ss-search-in>svg{position:absolute;left:14px;width:16px;height:16px;color:#9CA3AF;pointer-events:none}
+    .ss-search input{width:100%;padding:10px 80px 10px 40px;font:inherit;font-size:.875rem;background:#F3F4F6;border:1px solid transparent;border-radius:999px;outline:none;transition:background .15s,border-color .15s}
+    .ss-search input:focus{background:#fff;border-color:#1A2B49}
+    .ss-search input::placeholder{color:#6B7280}
+    .ss-search button{position:absolute;right:6px;background:#FF5533;color:#fff;border:0;font:inherit;font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+    .ss-search button:hover{background:#E64422}
+    /* Menu panel */
+    #ss-menu-backdrop{position:fixed;inset:0;top:0;background:rgba(15,23,42,.45);z-index:45}
+    #ss-menu-panel{position:fixed;left:0;right:0;top:var(--ss-header-h,64px);z-index:46;background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 18px 40px -18px rgba(26,43,73,.35);max-height:calc(100vh - var(--ss-header-h,64px));max-height:calc(100dvh - var(--ss-header-h,64px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+    #ss-menu-panel[hidden],#ss-menu-backdrop[hidden]{display:none}
+    #ss-menu-panel .ss-menu-inner{max-width:80rem;margin:0 auto;padding:.75rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px))}
+    .ss-menu-title{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#94A3B8;font-weight:800;margin:.9rem 0 .3rem}
+    .ss-menu-link{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem;text-decoration:none}
+    .ss-menu-link:hover,.ss-menu-link:focus-visible{background:#F3F4F6;outline:none}
+    .ss-menu-link .ss-menu-arrow{color:#FF5533;font-weight:800}
+    .ss-menu-static{display:flex;align-items:center;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem}
+    body.ss-menu-open{overflow:hidden}
+    @media(min-width:640px){
+      .ss-hdr-in{padding:0 24px;row-gap:12px;min-height:64px}
+      .ss-logo-word{display:block}
+      .ss-menu-btn{padding:8px 12px;font-size:.875rem}
+      .ss-menu-btn span{display:inline}
+      .ss-tools{gap:6px}
+      .ss-sel select{font-size:.875rem;padding:8px 1.5rem 8px .625rem}
+      .ss-search{order:0;flex-basis:auto;flex:1 1 0%;max-width:28rem}
+    }
+    @media(min-width:1024px){
+      .ss-hdr-in{min-height:80px;padding:0 32px}
+      .ss-search{max-width:32rem}
+    }
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Tours and excursions in Sharm El Sheikh", "url": "https://sharmsecrets.net/tours/", "inLanguage": "en"}</script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="brand" href="/">Sharm <i>Secrets</i></a>
-<nav class="site">
-<a href="/">Home</a>
-<a href="#all-trips">All trips</a>
-<a href="/airport-services.html">Airport services</a>
-<a href="https://wa.me/201033886277" rel="noopener">WhatsApp</a>
-</nav>
+<header class="ss-hdr"><div class="ss-hdr-in">
+  <div class="ss-brand">
+    <a class="ss-logo" href="/" aria-label="Sharm Secrets home">
+      <span class="ss-logo-tile"><span>
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="9" r="3.5" fill="#F59E0B"/>
+          <path d="M6 21L14.5 9L21 18.5L17 21H6Z" fill="#FF5533"/>
+          <path d="M14.5 9L21 18.5L16.2 21L14.5 9Z" fill="#FF8566"/>
+          <path d="M4 23.5C7 22 9.5 25 12.5 23.5C15.5 22 18 25 21 23.5C24 22 26 24.5 28 23.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 27C8.5 25.8 11 28 13.5 27C16 25.8 18.5 28 21 27C23.5 25.8 25 27.5 26.5 27" stroke="#00A8B5" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span></span>
+      <span class="ss-logo-word"><b>Sharm</b><i>Secrets</i></span>
+    </a>
+    <button id="ss-menu-btn" type="button" class="ss-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="ss-menu-panel">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <form class="ss-search" id="ss-search-form" role="search" action="/">
+    <div class="ss-search-in">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      <input id="ss-search-input" type="search" name="q" placeholder="Search tours, White Island, ATV, Farsha Cafe..." aria-label="Search tours">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+
+  <div class="ss-tools">
+    <div class="ss-sel">
+      <select id="language-selector" aria-label="Select language">
+        <option value="EN" selected>&#127468;&#127463; EN</option>
+        <option value="AR">&#127466;&#127468; العربية</option>
+        <option value="BG">&#127463;&#127468; БГ</option>
+        <option value="RU">&#127479;&#127482; РУ</option>
+        <option value="IT">&#127470;&#127481; IT</option>
+      </select>
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+    <div class="ss-sel">
+      <select id="currency-selector" aria-label="Select currency">
+        <option value="USD" selected>USD $</option>
+        <option value="EUR">EUR €</option>
+        <option value="GBP">GBP £</option>
+        <option value="EGP">EGP E£</option>
+      </select>
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </div>
 </div></header>
+
+<div id="ss-menu-backdrop" hidden></div>
+<div id="ss-menu-panel" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="ss-menu-inner">
+    <div class="ss-menu-group">
+      <a class="ss-menu-link" href="/airport-services.html">Airport services<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/transportation.html">Transportation<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ss-menu-group">
+      <p class="ss-menu-title">Sharm El Sheikh</p>
+      <a class="ss-menu-link" href="/tours/ras-mohamed-white-island-snorkeling.html">Snorkeling &amp; diving<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/tours/quad-camel-bedouin-dinner-stargazing.html">Desert safari<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/tours/quad-camel-bedouin-dinner-stargazing.html">Quads<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/tours/sharm-city-tour-old-market-farsha.html">City tours<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/tours/ras-mohammed-vip-yacht-cruise.html">Yacht<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/tours/">Day trips<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ss-menu-group">
+      <p class="ss-menu-title">Culture and history</p>
+      <a class="ss-menu-link" href="/tours/cairo-day-trip-pyramids-gem.html">Cairo trip<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <div class="ss-menu-static"><span>Petra trip</span></div>
+      <div class="ss-menu-static"><span>Saint Catherine and Dahab</span></div>
+    </div>
+  </div>
+</div>
 <main class="wrap">
 <p class="crumbs"><a href="/">Home</a> › All trips</p>
 <h1>Tours and excursions in Sharm El Sheikh</h1>
@@ -120,6 +239,119 @@ footer.site p{margin:6px 0}
       if (a) { try { localStorage.setItem('ss_lang', a.getAttribute('hreflang')); } catch (err) {} }
     });
   } catch (err) {}
+})();
+</script>
+<script>
+(function(){
+  var RATES = { USD:{symbol:'$',rate:1}, EUR:{symbol:'\u20ac',rate:0.92}, GBP:{symbol:'\u00a3',rate:0.79}, EGP:{symbol:'E\u00a3',rate:49.5} };
+  var hdr = document.querySelector('.ss-hdr');
+  function syncHeaderHeight(){
+    if (hdr) document.documentElement.style.setProperty('--ss-header-h', Math.round(hdr.getBoundingClientRect().height) + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  window.addEventListener('orientationchange', syncHeaderHeight);
+
+  // Menu
+  var btn = document.getElementById('ss-menu-btn');
+  var panel = document.getElementById('ss-menu-panel');
+  var backdrop = document.getElementById('ss-menu-backdrop');
+  if (btn && panel && backdrop) {
+    var isOpen = function(){ return !panel.hidden; };
+    function sizePanel(){
+      var vv = window.visualViewport;
+      var vh = (vv && vv.height) ? vv.height : window.innerHeight;
+      var top = hdr ? Math.round(hdr.getBoundingClientRect().bottom) : 0;
+      if (hdr) document.documentElement.style.setProperty('--ss-header-h', Math.round(hdr.getBoundingClientRect().height) + 'px');
+      panel.style.top = top + 'px';
+      panel.style.maxHeight = Math.max(180, Math.round(vh - top)) + 'px';
+    }
+    function openMenu(){
+      panel.hidden = false; backdrop.hidden = false;
+      btn.setAttribute('aria-expanded','true');
+      document.body.classList.add('ss-menu-open');
+      sizePanel(); requestAnimationFrame(sizePanel);
+      var first = panel.querySelector('a,button');
+      if (first) first.focus();
+    }
+    function closeMenu(focusBack){
+      if (!isOpen()) return;
+      panel.hidden = true; backdrop.hidden = true;
+      btn.setAttribute('aria-expanded','false');
+      document.body.classList.remove('ss-menu-open');
+      if (focusBack !== false) btn.focus();
+    }
+    btn.addEventListener('click', function(e){ e.stopPropagation(); isOpen() ? closeMenu() : openMenu(); });
+    backdrop.addEventListener('click', function(){ closeMenu(); });
+    document.addEventListener('keydown', function(e){
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
+      if (e.key === 'Tab') {
+        var items = Array.prototype.slice.call(panel.querySelectorAll('a,button')).filter(function(el){ return el.offsetParent !== null; });
+        if (!items.length) return;
+        var first = items[0], last = items[items.length-1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    document.addEventListener('click', function(e){
+      if (!isOpen()) return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      closeMenu(false);
+    });
+    var lastW = window.innerWidth;
+    var onResize = function(){
+      if (!isOpen()) return;
+      sizePanel();
+      if (Math.abs(window.innerWidth - lastW) > 80) closeMenu(false);
+      lastW = window.innerWidth;
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', onResize); window.visualViewport.addEventListener('scroll', onResize); }
+  }
+
+  // Language: stay on the same page in the chosen language
+  var ls = document.getElementById('language-selector');
+  if (ls) {
+    ls.addEventListener('change', function(e){
+      var L = e.target.value;
+      try { localStorage.setItem('ss_lang', L.toLowerCase()); } catch (err) {}
+      var path = location.pathname.replace(/^\/(ar|bg|ru|it)(?=\/)/, '');
+      if (document.documentElement.getAttribute('data-lang-fallback') === 'home') { location.href = '/' + L.toLowerCase() + '/'; return; }
+      location.href = (L === 'EN') ? path : '/' + L.toLowerCase() + path;
+    });
+  }
+
+  // Currency: convert the prices shown on this page (same rates as the home page)
+  var priceEls = Array.prototype.slice.call(document.querySelectorAll('.facts .price, .cards p, .card p'));
+  priceEls.forEach(function(el){
+    if (!el.hasAttribute('data-orig')) el.setAttribute('data-orig', el.innerHTML);
+    var m = el.getAttribute('data-orig').match(/\$([\d,]+)/);
+    if (m) el.setAttribute('data-usd', m[1].replace(/,/g, ''));
+  });
+  function applyCurrency(code){
+    var c = RATES[code] || RATES.USD;
+    priceEls.forEach(function(el){
+      var usd = el.getAttribute('data-usd');
+      if (!usd) return;
+      var orig = el.getAttribute('data-orig');
+      var shown = c.symbol + Math.round(Number(usd) * c.rate).toLocaleString();
+      el.innerHTML = orig.replace(/\$[\d,]+/, shown);
+    });
+  }
+  var cs = document.getElementById('currency-selector');
+  if (cs) cs.addEventListener('change', function(e){ applyCurrency(e.target.value); });
+
+  // Search: hand the term to the home page, which owns the trip list
+  var form = document.getElementById('ss-search-form');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q = (document.getElementById('ss-search-input').value || '').trim();
+      location.href = q ? '/?q=' + encodeURIComponent(q) : '/';
+    });
+  }
 })();
 </script>
 </body>

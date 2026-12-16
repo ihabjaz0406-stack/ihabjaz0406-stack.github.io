@@ -213,6 +213,7 @@
       <div class="ss-menu-inner">
         <div class="ss-menu-group">
           <a class="ss-menu-link" href="/airport-services.html">Airport services<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/transportation.html">Transportation<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="ss-menu-group">
           <p class="ss-menu-title">Sharm El Sheikh</p>
@@ -224,8 +225,10 @@
           <a class="ss-menu-link" href="/tours/">Day trips<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="ss-menu-group">
-          <p class="ss-menu-title">Day Trips from Sharm</p>
-          <a class="ss-menu-link" href="/tours/cairo-day-trip-pyramids-gem.html">Cairo<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <p class="ss-menu-title">Culture and history</p>
+          <a class="ss-menu-link" href="/tours/cairo-day-trip-pyramids-gem.html">Cairo trip<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <div class="ss-menu-static"><span>Petra trip</span></div>
+          <div class="ss-menu-static"><span>Saint Catherine and Dahab</span></div>
         </div>
       </div>
     </div>
@@ -1340,6 +1343,20 @@
         state.sortBy = e.target.value;
         renderToursGrid();
       });
+
+      // A search handed over from an inner page (?q=...) lands here already filtered.
+      const handoffQ = new URLSearchParams(location.search).get('q');
+      if (handoffQ) {
+        const si = document.getElementById('global-search-input');
+        if (si) {
+          si.value = handoffQ;
+          si.dispatchEvent(new Event('input'));
+          setTimeout(() => {
+            const target = document.getElementById('tours-anchor') || document.getElementById('tours-grid');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 400);
+        }
+      }
     });
 
     // =====================================================================
