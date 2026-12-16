@@ -263,10 +263,10 @@ footer.site p{margin:6px 0}
     <section class="svc-panel" id="level-meet">
       <h2>Meet &amp; Assist at Sharm El Sheikh Airport (SSH)</h2>
       <p class="lead">Airport service at Sharm El-Sheikh International Airport (SSH). Personal greeter waiting inside the terminal with your name sign. Escorted through the security, check-in and passport control queues.</p>
-      <ul class="facts"><li>Price: <b class="price">$30</b><span class="ss-unit"> per flight</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
+      <ul class="facts"><li>Price: <b class="price">$30</b><span class="ss-unit" id="ss-l1-unit"> per person</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
       <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%D8%AA%D8%B1%D8%AD%D9%8A%D8%A8_%D9%81%D9%8A_%D9%85%D8%B7%D8%A7%D8%B1_%D8%B4%D8%B1%D9%85_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE.jpg/960px-%D8%AA%D8%B1%D8%AD%D9%8A%D8%A8_%D9%81%D9%8A_%D9%85%D8%B7%D8%A7%D8%B1_%D8%B4%D8%B1%D9%85_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE.jpg" alt="Meet &amp; Assist at Sharm El Sheikh Airport (SSH)" width="900" height="600" loading="lazy" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
       <section class="booking">
-        <div class="prices"><span><b id="ss-l1-pa" dir="ltr">$30</b><span class="ss-unit"> per flight</span></span></div>
+        <div class="prices"><span id="ss-l1-prices"><b>$30</b> per person</span></div>
         <form id="ss-l1-form" onsubmit="return false">
           <label class="fld">Guest full name<input id="ss-l1-name" type="text" autocomplete="name" placeholder="Full name"></label>
           <label class="fld">Flight date<input id="ss-l1-date" type="date"></label>
@@ -283,10 +283,10 @@ footer.site p{margin:6px 0}
     <section class="svc-panel" id="level-vip">
       <h2>VIP Plus: Meet &amp; Assist + VIP Lounge at SSH Airport</h2>
       <p class="lead">Airport service at Sharm El-Sheikh International Airport (SSH). Everything in Meet &amp; Assist: name-sign greeting and all queues escorted. VIP lounge access while you wait, with drinks and snacks.</p>
-      <ul class="facts"><li>Price: <b class="price">$100</b><span class="ss-unit"> per flight</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
+      <ul class="facts"><li>Price: <b class="price">$100</b><span class="ss-unit" id="ss-l2-unit"> per person</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
       <figure><img src="https://images.pexels.com/photos/38393828/pexels-photo-38393828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="VIP Plus: Meet &amp; Assist + VIP Lounge at SSH Airport" width="900" height="600" loading="lazy" decoding="async"><figcaption>Photo: Pexels (destination photo) · Sharm Secrets</figcaption></figure>
       <section class="booking">
-        <div class="prices"><span><b id="ss-l2-pa" dir="ltr">$100</b><span class="ss-unit"> per flight</span></span></div>
+        <div class="prices"><span id="ss-l2-prices"><b>$100</b> per person</span></div>
         <form id="ss-l2-form" onsubmit="return false">
           <label class="fld">Guest full name<input id="ss-l2-name" type="text" autocomplete="name" placeholder="Full name"></label>
           <label class="fld">Flight date<input id="ss-l2-date" type="date"></label>
@@ -303,10 +303,10 @@ footer.site p{margin:6px 0}
     <section class="svc-panel" id="level-elite">
       <h2>VIP Elite Service: Lounge + Ramp Transfer at SSH Airport</h2>
       <p class="lead">Airport service at Sharm El-Sheikh International Airport (SSH). Everything in VIP Plus: greeting, queue escort and VIP lounge. Ramp service: a bus takes you from the gate straight to the aircraft.</p>
-      <ul class="facts"><li>Price: <b class="price">$150</b><span class="ss-unit"> per flight</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
+      <ul class="facts"><li>Price: <b class="price">$150</b><span class="ss-unit" id="ss-l3-unit"> first traveler · $75 each additional</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
       <figure><img src="https://images.unsplash.com/photo-1708165544862-c480f3d2d4f3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="VIP Elite Service: Lounge + Ramp Transfer at SSH Airport" width="900" height="600" loading="lazy" decoding="async"><figcaption>Photo: Unsplash (destination photo) · Sharm Secrets</figcaption></figure>
       <section class="booking">
-        <div class="prices"><span><b id="ss-l3-pa" dir="ltr">$150</b><span class="ss-unit"> per flight</span></span></div>
+        <div class="prices"><span id="ss-l3-prices"><b>$150</b> first traveler · <b>$75</b> each additional</span></div>
         <form id="ss-l3-form" onsubmit="return false">
           <label class="fld">Guest full name<input id="ss-l3-name" type="text" autocomplete="name" placeholder="Full name"></label>
           <label class="fld">Flight date<input id="ss-l3-date" type="date"></label>
@@ -478,40 +478,48 @@ footer.site p{margin:6px 0}
 </script>
 <script>
 (function(){
-  /* ONE place for the price wording after the number: switch this string to change
-     the booking price line AND the price chip in the facts row. */
-  var SS_UNIT = "per flight";
-  Array.prototype.forEach.call(document.querySelectorAll('.ss-unit'), function(e){ e.textContent = ' ' + SS_UNIT; });
-  var CFG = [{"p": "l1", "price": 30, "name": "Meet & Assist at Sharm El Sheikh Airport (SSH)"}, {"p": "l2", "price": 100, "name": "VIP Plus: Meet & Assist + VIP Lounge at SSH Airport"}, {"p": "l3", "price": 150, "name": "VIP Elite Service: Lounge + Ramp Transfer at SSH Airport"}];
+  /* ===== ONE place for the airport price rules =====
+     first = price for the first traveler, more = price for each additional traveler.
+     first === more means one flat price per traveler.
+     Meet & Assist $30 per person | VIP $100 per person | Elite $150 first + $75 each additional.
+     Children pay the same as adults and every traveler counts. */
+  var TIERS = {"l1": {"first": 30, "more": 30}, "l2": {"first": 100, "more": 100}, "l3": {"first": 150, "more": 75}};
+  /* wording after a price; the flat tiers use UNIT, the tiered one uses FIRST/MORE */
+  var UNIT = "per person";
+  var FIRST = "first traveler", MORE = "each additional";
+  var CFG = [{"p": "l1", "name": "Meet & Assist at Sharm El Sheikh Airport (SSH)"}, {"p": "l2", "name": "VIP Plus: Meet & Assist + VIP Lounge at SSH Airport"}, {"p": "l3", "name": "VIP Elite Service: Lounge + Ramp Transfer at SSH Airport"}];
   var CR = {USD:{s:'$',r:1},EUR:{s:'\u20ac',r:0.92},GBP:{s:'\u00a3',r:0.79},EGP:{s:'E\u00a3',r:49.5},RUB:{s:'\u20bd',r:83}};
   var MSG = {pre:"Hello Sharm Secrets! I would like to book: ",name:" Name: ",date:" Date: ",pax:" Travelers: ",tot:". Total: "};
   var sel = document.getElementById('currency-selector');
   function cur(){ var v = sel && sel.value; return CR[v] ? v : 'USD'; }
   function X(k){ var d = window.SS_RATES && window.SS_RATES[k]; return d ? {s:d.symbol,r:d.rate} : (CR[k] || CR.USD); }
   function money(n){ var k = cur(), x = X(k); return (k !== 'USD' ? '\u2248' : '') + x.s + Math.round(n * x.r).toLocaleString('en-US'); }
-  var painters = [];
-  CFG.forEach(function(c){
+  function total(t, n){ return t.first + t.more * (n - 1); }
+  function line(t){ return t.first === t.more ? '<b>' + money(t.first) + '</b> ' + UNIT
+      : '<b>' + money(t.first) + '</b> ' + FIRST + ' · <b>' + money(t.more) + '</b> ' + MORE; }
+  function unitText(t){ return t.first === t.more ? ' ' + UNIT : ' ' + FIRST + ' · ' + money(t.more) + ' ' + MORE; }
+  var panels = document.querySelectorAll('.svc-panel'), painters = [];
+  CFG.forEach(function(c, i){
+    var t = TIERS[c.p]; if (!t) return;
     var el = function(s){ return document.getElementById('ss-' + c.p + '-' + s); };
-    var form = el('form'), go = el('go'), tot = el('total'), pa = el('pa'), fp = el('pax');
+    var form = el('form'), go = el('go'), tot = el('total'), pl = el('prices'), fp = el('pax');
+    var unitEl = panels[i] && panels[i].querySelector('.ss-unit');
     if (!form || !go) return;
     var n = 1;
     function paint(){
       fp.textContent = n;
-      if (pa) pa.textContent = money(c.price);
-      var t = n * c.price;
-      tot.textContent = money(t);
+      var tt = total(t, n);
+      tot.textContent = money(tt);
+      if (pl) pl.innerHTML = line(t);
+      if (unitEl) unitEl.textContent = unitText(t);
       var nameEl = el('name'), dateEl = el('date');
       var name = (nameEl && nameEl.value || '').trim(), date = (dateEl && dateEl.value || '');
       var msg = MSG.pre + c.name + '.' + (name ? MSG.name + name + '.' : '') + (date ? MSG.date + date + '.' : '')
-        + MSG.pax + n + MSG.tot + '$' + t + ' (USD).';
+        + MSG.pax + n + MSG.tot + '$' + tt + ' (USD).';
       go.href = 'https://wa.me/201033886277?text=' + encodeURIComponent(msg);
     }
     Array.prototype.forEach.call(form.querySelectorAll('.step-c button'), function(b){
-      b.addEventListener('click', function(){
-        var dd = parseInt(b.getAttribute('data-d'), 10);
-        n = Math.max(1, n + dd);
-        paint();
-      });
+      b.addEventListener('click', function(){ n = Math.max(1, n + parseInt(b.getAttribute('data-d'), 10)); paint(); });
     });
     ['name','date'].forEach(function(id){ var x = el(id); if (x) x.addEventListener('input', paint); });
     painters.push(paint);
