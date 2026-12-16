@@ -167,7 +167,15 @@ footer.site p{margin:6px 0}
 .total b{font-size:1.25rem;color:var(--coral);font-weight:800}
 .booking{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#FBFCFE}
 .booking .cta{display:block;text-align:center;margin:0}
-.svc-panel + .svc-panel{margin-top:22px}
+.svc-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 10px;overflow:hidden}
+.svc-item .svc-panel{border:0;border-radius:0;padding:16px}
+.svc-item[open]{border-color:var(--navy)}
+.svc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:14px 16px;font-size:1rem;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+.svc-row::-webkit-details-marker{display:none}
+.svc-row:after{content:"\002B";font-weight:800;font-size:1.1rem;line-height:1}
+.svc-item[open] .svc-row{background:var(--navy);color:#fff}
+.svc-item[open] .svc-row:after{content:"\2212"}
+@media(min-width:640px){.svc-row{font-size:1.05rem}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Летищни услуги на летище Шарм ел-Шейх (SSH)", "url": "https://sharmsecrets.net/bg/airport-services.html", "inLanguage": "bg"}</script>
 </head>
@@ -259,9 +267,11 @@ footer.site p{margin:6px 0}
 <main class="wrap">
 <p class="crumbs"><a href="/bg/">Начало</a> › Летищни услуги</p>
 <h1>Летищни услуги на летище Шарм ел-Шейх (SSH)</h1>
-<p class="lead">Meet &amp; Assist в терминала, в три нива. Всяко ниво добавя към предишното. И трите са отворени по-долу, всяко със своя цена и резервация.</p>
+<p class="lead">Meet &amp; Assist в терминала, в три нива. Всяко ниво добавя към предишното. Докоснете ниво, за да видите какво включва и да резервирате.</p>
 <div class="svc">
-    <section class="svc-panel" id="level-meet">
+    <details class="svc-item" open>
+      <summary class="svc-row"><span>Посрещане и съпровод</span></summary>
+      <div class="svc-panel" id="level-meet">
       <h2>Meet &amp; Assist на летище Шарм ел-Шейх (SSH)</h2>
       <p class="lead">Летищна услуга на летище Шарм ел-Шейх (SSH). Личен посрещач в терминала с табелка с вашето име. Придружаване през опашките за проверка, чек-ин и паспортен контрол.</p>
       <ul class="facts"><li>Цена: <b class="price">$30</b><span class="ss-unit" id="ss-l1-unit"> на човек</span></li><li>Къде: <b>Летище Шарм ел-Шейх (SSH)</b></li><li>Категория: <b>Летищна услуга</b></li></ul>
@@ -280,8 +290,11 @@ footer.site p{margin:6px 0}
       <section><h2>Акценти</h2><ul class="checks"><li>Личен посрещач в терминала с табелка с вашето име</li><li>Придружаване през опашките за проверка, чек-ин и паспортен контрол</li><li>Пристигания и заминавания на SSH, уговорено в WhatsApp</li></ul></section>
       <section><h2>Програма</h2><p>Посрещачът ви очаква в терминала с табелка и ви води през всяка опашка, докато тръгнете.</p></section>
       <section><h2>Включено в цената</h2><ul class="checks"><li>Посрещане с табелка</li><li>Придружаване на всички опашки</li><li>Координация в WhatsApp</li></ul></section>
-    </section>
-    <section class="svc-panel" id="level-vip">
+      </div>
+    </details>
+    <details class="svc-item">
+      <summary class="svc-row"><span>ВИП услуга</span></summary>
+      <div class="svc-panel" id="level-vip">
       <h2>VIP Plus: Meet &amp; Assist + VIP лаундж на летище SSH</h2>
       <p class="lead">Летищна услуга на летище Шарм ел-Шейх (SSH). Всичко от Meet &amp; Assist: табелка и придружаване на опашките. Достъп до VIP лаундж с напитки и закуски, докато чакате.</p>
       <ul class="facts"><li>Цена: <b class="price">$100</b><span class="ss-unit" id="ss-l2-unit"> на човек</span></li><li>Къде: <b>Летище Шарм ел-Шейх (SSH)</b></li><li>Категория: <b>Летищна услуга</b></li></ul>
@@ -300,8 +313,11 @@ footer.site p{margin:6px 0}
       <section><h2>Акценти</h2><ul class="checks"><li>Всичко от Meet &amp; Assist: табелка и придружаване на опашките</li><li>Достъп до VIP лаундж с напитки и закуски, докато чакате</li><li>Пристигания и заминавания на SSH, уговорено в WhatsApp</li></ul></section>
       <section><h2>Програма</h2><p>Посрещане с табелка, придружаване през опашките и почивка във VIP лаунджа до качване.</p></section>
       <section><h2>Включено в цената</h2><ul class="checks"><li>Посрещане с табелка</li><li>Придружаване на всички опашки</li><li>Достъп до VIP лаундж</li></ul></section>
-    </section>
-    <section class="svc-panel" id="level-elite">
+      </div>
+    </details>
+    <details class="svc-item">
+      <summary class="svc-row"><span>Елитна услуга</span></summary>
+      <div class="svc-panel" id="level-elite">
       <h2>VIP Elite: Лаундж + трансфер до самолета на летище SSH</h2>
       <p class="lead">Летищна услуга на летище Шарм ел-Шейх (SSH). Всичко от VIP Plus: посрещане, опашки и VIP лаундж. Трансфер на перона: автобус от гейта до самолета.</p>
       <ul class="facts"><li>Цена: <b class="price">$150</b><span class="ss-unit" id="ss-l3-unit"> първи пътник · $75 за всеки следващ</span></li><li>Къде: <b>Летище Шарм ел-Шейх (SSH)</b></li><li>Категория: <b>Летищна услуга</b></li></ul>
@@ -320,7 +336,8 @@ footer.site p{margin:6px 0}
       <section><h2>Акценти</h2><ul class="checks"><li>Всичко от VIP Plus: посрещане, опашки и VIP лаундж</li><li>Трансфер на перона: автобус от гейта до самолета</li><li>Пълно VIP обслужване на SSH, пристигания и заминавания</li></ul></section>
       <section><h2>Програма</h2><p>Табелка, опашки, VIP лаундж и накрая автобус от гейта до стълбите на самолета.</p></section>
       <section><h2>Включено в цената</h2><ul class="checks"><li>Посрещане с табелка</li><li>Придружаване на всички опашки</li><li>VIP лаундж</li><li>Автобус до самолета</li></ul></section>
-    </section>
+      </div>
+    </details>
 </div>
 <p class="plain-line">Личен трансфер от и до летището</p>
 <p class="langs">Тази страница на: <a href="/ar/airport-services.html" hreflang="ar">العربية</a><a href="/bg/airport-services.html" hreflang="bg">BG</a><a href="/ru/airport-services.html" hreflang="ru">RU</a><a href="/airport-services.html" hreflang="en">EN</a><a href="/it/airport-services.html" hreflang="it">IT</a></p>
@@ -529,6 +546,18 @@ footer.site p{margin:6px 0}
   function all(){ painters.forEach(function(p){ p(); }); }
   if (sel) sel.addEventListener('change', all);
   window.addEventListener('ss-rates', all);
+})();
+</script>
+<script>
+(function(){
+  /* one service open at a time */
+  var items = [].slice.call(document.querySelectorAll('.svc-item'));
+  items.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      items.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
 })();
 </script>
 </body>

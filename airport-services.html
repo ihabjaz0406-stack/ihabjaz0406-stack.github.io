@@ -166,7 +166,15 @@ footer.site p{margin:6px 0}
 .total b{font-size:1.25rem;color:var(--coral);font-weight:800}
 .booking{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#FBFCFE}
 .booking .cta{display:block;text-align:center;margin:0}
-.svc-panel + .svc-panel{margin-top:22px}
+.svc-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 10px;overflow:hidden}
+.svc-item .svc-panel{border:0;border-radius:0;padding:16px}
+.svc-item[open]{border-color:var(--navy)}
+.svc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:14px 16px;font-size:1rem;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+.svc-row::-webkit-details-marker{display:none}
+.svc-row:after{content:"\002B";font-weight:800;font-size:1.1rem;line-height:1}
+.svc-item[open] .svc-row{background:var(--navy);color:#fff}
+.svc-item[open] .svc-row:after{content:"\2212"}
+@media(min-width:640px){.svc-row{font-size:1.05rem}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Airport services at Sharm El-Sheikh Airport (SSH)", "url": "https://sharmsecrets.net/airport-services.html", "inLanguage": "en"}</script>
 </head>
@@ -258,9 +266,11 @@ footer.site p{margin:6px 0}
 <main class="wrap">
 <p class="crumbs"><a href="/">Home</a> &rsaquo; Airport services</p>
 <h1>Airport services</h1>
-<p class="lead">Meet &amp; Assist inside the terminal, in three levels. Each level adds to the one before it. All three are open below, each with its own price and booking.</p>
+<p class="lead">Meet &amp; Assist inside the terminal, in three levels. Each level adds to the one before it. Tap a level to see what it includes and book it.</p>
 <div class="svc">
-    <section class="svc-panel" id="level-meet">
+    <details class="svc-item" open>
+      <summary class="svc-row"><span>Meet &amp; Assist</span></summary>
+      <div class="svc-panel" id="level-meet">
       <h2>Meet &amp; Assist at Sharm El Sheikh Airport (SSH)</h2>
       <p class="lead">Airport service at Sharm El-Sheikh International Airport (SSH). Personal greeter waiting inside the terminal with your name sign. Escorted through the security, check-in and passport control queues.</p>
       <ul class="facts"><li>Price: <b class="price">$30</b><span class="ss-unit" id="ss-l1-unit"> per person</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
@@ -279,8 +289,11 @@ footer.site p{margin:6px 0}
       <section><h2>Highlights</h2><ul class="checks"><li>Personal greeter waiting inside the terminal with your name sign</li><li>Escorted through the security, check-in and passport control queues</li><li>Arrivals and departures at SSH, coordinated on WhatsApp</li></ul></section>
       <section><h2>Itinerary</h2><p>Your greeter meets you inside the terminal holding your name sign, then walks you through every queue until you are on your way.</p></section>
       <section><h2>What is included</h2><ul class="checks"><li>Name-sign greeting</li><li>Escort at security, check-in &amp; passport queues</li><li>WhatsApp coordination before your flight</li></ul></section>
-    </section>
-    <section class="svc-panel" id="level-vip">
+      </div>
+    </details>
+    <details class="svc-item">
+      <summary class="svc-row"><span>VIP Service</span></summary>
+      <div class="svc-panel" id="level-vip">
       <h2>VIP Plus: Meet &amp; Assist + VIP Lounge at SSH Airport</h2>
       <p class="lead">Airport service at Sharm El-Sheikh International Airport (SSH). Everything in Meet &amp; Assist: name-sign greeting and all queues escorted. VIP lounge access while you wait, with drinks and snacks.</p>
       <ul class="facts"><li>Price: <b class="price">$100</b><span class="ss-unit" id="ss-l2-unit"> per person</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
@@ -299,8 +312,11 @@ footer.site p{margin:6px 0}
       <section><h2>Highlights</h2><ul class="checks"><li>Everything in Meet &amp; Assist: name-sign greeting and all queues escorted</li><li>VIP lounge access while you wait, with drinks and snacks</li><li>Arrivals and departures at SSH, coordinated on WhatsApp</li></ul></section>
       <section><h2>Itinerary</h2><p>Greeting with your name sign, escort through every queue, then relax in the VIP lounge until boarding.</p></section>
       <section><h2>What is included</h2><ul class="checks"><li>Name-sign greeting</li><li>Escort at all queues</li><li>VIP lounge access</li></ul></section>
-    </section>
-    <section class="svc-panel" id="level-elite">
+      </div>
+    </details>
+    <details class="svc-item">
+      <summary class="svc-row"><span>Elite Service</span></summary>
+      <div class="svc-panel" id="level-elite">
       <h2>VIP Elite Service: Lounge + Ramp Transfer at SSH Airport</h2>
       <p class="lead">Airport service at Sharm El-Sheikh International Airport (SSH). Everything in VIP Plus: greeting, queue escort and VIP lounge. Ramp service: a bus takes you from the gate straight to the aircraft.</p>
       <ul class="facts"><li>Price: <b class="price">$150</b><span class="ss-unit" id="ss-l3-unit"> first traveler · $75 each additional</span></li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Category: <b>Airport service</b></li></ul>
@@ -319,7 +335,8 @@ footer.site p{margin:6px 0}
       <section><h2>Highlights</h2><ul class="checks"><li>Everything in VIP Plus: greeting, queue escort and VIP lounge</li><li>Ramp service: a bus takes you from the gate straight to the aircraft</li><li>The full VIP treatment at SSH, arrivals and departures</li></ul></section>
       <section><h2>Itinerary</h2><p>Name-sign greeting, escorted queues, VIP lounge, then a ramp bus drives you from the gate to the aircraft stairs.</p></section>
       <section><h2>What is included</h2><ul class="checks"><li>Name-sign greeting</li><li>Escort at all queues</li><li>VIP lounge access</li><li>Ramp bus to the aircraft</li></ul></section>
-    </section>
+      </div>
+    </details>
 </div>
 <p class="plain-line">Private Airport Transfer</p>
 <p class="langs">This page in: <a href="/ar/airport-services.html" hreflang="ar">العربية</a><a href="/bg/airport-services.html" hreflang="bg">BG</a><a href="/ru/airport-services.html" hreflang="ru">RU</a><a href="/">Home</a><a href="/it/airport-services.html" hreflang="it">IT</a></p>
@@ -528,6 +545,18 @@ footer.site p{margin:6px 0}
   function all(){ painters.forEach(function(p){ p(); }); }
   if (sel) sel.addEventListener('change', all);
   window.addEventListener('ss-rates', all);
+})();
+</script>
+<script>
+(function(){
+  /* one service open at a time */
+  var items = [].slice.call(document.querySelectorAll('.svc-item'));
+  items.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      items.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
 })();
 </script>
 </body>

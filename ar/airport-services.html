@@ -165,7 +165,15 @@ footer.site p{margin:6px 0}
 .total b{font-size:1.25rem;color:var(--coral);font-weight:800}
 .booking{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#FBFCFE}
 .booking .cta{display:block;text-align:center;margin:0}
-.svc-panel + .svc-panel{margin-top:22px}
+.svc-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 10px;overflow:hidden}
+.svc-item .svc-panel{border:0;border-radius:0;padding:16px}
+.svc-item[open]{border-color:var(--navy)}
+.svc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:14px 16px;font-size:1rem;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+.svc-row::-webkit-details-marker{display:none}
+.svc-row:after{content:"\002B";font-weight:800;font-size:1.1rem;line-height:1}
+.svc-item[open] .svc-row{background:var(--navy);color:#fff}
+.svc-item[open] .svc-row:after{content:"\2212"}
+@media(min-width:640px){.svc-row{font-size:1.05rem}}
 </style>
 </head>
 <body>
@@ -256,9 +264,11 @@ footer.site p{margin:6px 0}
 <main class="wrap">
 <p class="crumbs"><a href="/ar/">الرئيسية</a> › خدمات المطار</p>
 <h1>خدمات المطار في مطار شرم الشيخ (SSH)</h1>
-<p class="lead">استقبال ومساعدة داخل الترمينال على ثلاث مستويات، وكل مستوى بيضيف على اللي قبله. التلاتة مفتوحين تحت، وكل واحد بسعره وحجزه.</p>
+<p class="lead">استقبال ومساعدة داخل الترمينال على ثلاث مستويات، وكل مستوى بيضيف على اللي قبله. اضغط على المستوى لتشوف اللي بيشمله وتحجزه.</p>
 <div class="svc">
-    <section class="svc-panel" id="level-meet">
+    <details class="svc-item" open>
+      <summary class="svc-row"><span>استقبال ومساعدة</span></summary>
+      <div class="svc-panel" id="level-meet">
       <h2>استقبال ومساعدة في مطار شرم الشيخ</h2>
       <p class="lead">خدمة مطار في مطار شرم الشيخ الدولي: مندوب بيستناك جوّه الصالة بلوحة اسمك، ويمشي معاك في طوابير الأمن والتسجيل والجوازات.</p>
       <ul class="facts"><li>السعر: <b class="price">$30</b><span class="ss-unit" id="ss-l1-unit"> للفرد</span></li><li>المكان: <b>مطار شرم الشيخ (SSH)</b></li><li>النوع: <b>خدمة مطار</b></li></ul>
@@ -277,8 +287,11 @@ footer.site p{margin:6px 0}
       <section><h2>أهم المميزات</h2><ul class="checks"><li>مندوب بيستناك جوّه الصالة بلوحة اسمك</li><li>مرافقة في طوابير الأمن والتسجيل والجوازات</li><li>للوصول والمغادرة، والتنسيق على واتساب</li></ul></section>
       <section><h2>خط السير</h2><p>المندوب بيقابلك جوّه الصالة بلوحة اسمك، ويمشي معاك في كل الطوابير لحد ما تخلص وتطلع في طريقك.</p></section>
       <section><h2>اللي شامل السعر</h2><ul class="checks"><li>استقبال بلوحة الاسم</li><li>مرافقة في الأمن والتسجيل والجوازات</li><li>تنسيق على واتساب قبل الرحلة</li></ul></section>
-    </section>
-    <section class="svc-panel" id="level-vip">
+      </div>
+    </details>
+    <details class="svc-item">
+      <summary class="svc-row"><span>خدمة VIP</span></summary>
+      <div class="svc-panel" id="level-vip">
       <h2>استقبال VIP في مطار شرم الشيخ مع صالة كبار الزوار</h2>
       <p class="lead">كل حاجة في خدمة الاستقبال: مندوب بلوحة اسمك ومرافقة في كل الطوابير، وكمان دخول صالة VIP بمشروبات وسناكس وانت مستني.</p>
       <ul class="facts"><li>السعر: <b class="price">$100</b><span class="ss-unit" id="ss-l2-unit"> للفرد</span></li><li>المكان: <b>مطار شرم الشيخ (SSH)</b></li><li>النوع: <b>خدمة مطار</b></li></ul>
@@ -297,8 +310,11 @@ footer.site p{margin:6px 0}
       <section><h2>أهم المميزات</h2><ul class="checks"><li>كل حاجة في خدمة الاستقبال: لوحة الاسم ومرافقة في الطوابير</li><li>دخول صالة VIP بمشروبات وسناكس</li><li>للوصول والمغادرة، والتنسيق على واتساب</li></ul></section>
       <section><h2>خط السير</h2><p>استقبال بلوحة الاسم، مرافقة في كل الطوابير، وبعدين ترتاح في صالة VIP لحد الطيارة.</p></section>
       <section><h2>اللي شامل السعر</h2><ul class="checks"><li>استقبال بلوحة الاسم</li><li>مرافقة في كل الطوابير</li><li>دخول صالة VIP</li></ul></section>
-    </section>
-    <section class="svc-panel" id="level-elite">
+      </div>
+    </details>
+    <details class="svc-item">
+      <summary class="svc-row"><span>خدمة النخبة</span></summary>
+      <div class="svc-panel" id="level-elite">
       <h2>خدمة VIP Elite في مطار شرم الشيخ: صالة كبار الزوار وتوصيل للطيارة</h2>
       <p class="lead">كل حاجة في VIP Plus: استقبال، مرافقة في الطوابير، وصالة VIP. وكمان أتوبيس من البوابة لسلم الطيارة مباشرة.</p>
       <ul class="facts"><li>السعر: <b class="price">$150</b><span class="ss-unit" id="ss-l3-unit"> أول مسافر · $75 لكل مسافر إضافي</span></li><li>المكان: <b>مطار شرم الشيخ (SSH)</b></li><li>النوع: <b>خدمة مطار</b></li></ul>
@@ -317,7 +333,8 @@ footer.site p{margin:6px 0}
       <section><h2>أهم المميزات</h2><ul class="checks"><li>كل حاجة في VIP Plus: استقبال ومرافقة وصالة</li><li>أتوبيس من البوابة للطيارة مباشرة</li><li>خدمة VIP كاملة في الوصول والمغادرة</li></ul></section>
       <section><h2>خط السير</h2><p>استقبال بلوحة الاسم، مرافقة في كل الطوابير، صالة VIP، وبعدين أتوبيس من البوابة لسلم الطيارة.</p></section>
       <section><h2>اللي شامل السعر</h2><ul class="checks"><li>استقبال بلوحة الاسم</li><li>مرافقة في كل الطوابير</li><li>دخول صالة VIP</li><li>أتوبيس للطيارة</li></ul></section>
-    </section>
+      </div>
+    </details>
 </div>
 <p class="plain-line">توصيل خاص من وإلى المطار</p>
 <p class="langs">الصفحة دي بلغات: <a href="/ar/airport-services.html" hreflang="ar">العربية</a><a href="/bg/airport-services.html" hreflang="bg">BG</a><a href="/ru/airport-services.html" hreflang="ru">RU</a><a href="/airport-services.html" hreflang="en">EN</a><a href="/it/airport-services.html" hreflang="it">IT</a></p>
@@ -526,6 +543,18 @@ footer.site p{margin:6px 0}
   function all(){ painters.forEach(function(p){ p(); }); }
   if (sel) sel.addEventListener('change', all);
   window.addEventListener('ss-rates', all);
+})();
+</script>
+<script>
+(function(){
+  /* one service open at a time */
+  var items = [].slice.call(document.querySelectorAll('.svc-item'));
+  items.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      items.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
 })();
 </script>
 </body>
