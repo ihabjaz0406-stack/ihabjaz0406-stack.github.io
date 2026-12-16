@@ -326,10 +326,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button id="filter-pickup-btn" onclick="toggleQuickFilter('pickup')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-gray-300 bg-white text-navy-900 hover:border-navy-900 transition">
-            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-            <span data-i18n="filterPickup">Hotel pickup</span>
-          </button>
 
           <div class="relative">
             <select id="sort-selector" aria-label="Sort tours" class="appearance-none bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-semibold pl-3.5 pr-8 py-2 rounded-full cursor-pointer outline-none focus:ring-2 focus:ring-navy-900 transition"></select>
@@ -1270,7 +1266,6 @@
       selectedCategory: 'All Activities',
       searchQuery: '',
       sortBy: 'recommended',
-      quickFilters: { pickup: false },
       wishlist: [],
       activeTour: null,
       bookingForm: {
@@ -1497,16 +1492,6 @@
       renderToursGrid();
     }
 
-    function toggleQuickFilter(key) {
-      state.quickFilters[key] = !state.quickFilters[key];
-      const btn = document.getElementById(`filter-${key}-btn`);
-      btn.classList.toggle('bg-navy-900', state.quickFilters[key]);
-      btn.classList.toggle('text-white', state.quickFilters[key]);
-      btn.classList.toggle('border-navy-900', state.quickFilters[key]);
-      btn.classList.toggle('bg-white', !state.quickFilters[key]);
-      btn.classList.toggle('text-navy-900', !state.quickFilters[key]);
-      renderToursGrid();
-    }
 
     function filterBySearch(keyword) {
       state.searchQuery = keyword;
@@ -1529,14 +1514,8 @@
       state.selectedCategory = 'All Activities';
       state.searchQuery = '';
       state.sortBy = 'recommended';
-      state.quickFilters = { pickup: false };
       document.getElementById('global-search-input').value = '';
       document.getElementById('clear-search-btn').classList.add('hidden');
-      ['pickup'].forEach(key => {
-        const btn = document.getElementById(`filter-${key}-btn`);
-        btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
-        btn.classList.add('bg-white', 'text-navy-900', 'border-gray-300');
-      });
       renderCategoryPills();
       renderToursGrid();
     }
@@ -1625,7 +1604,6 @@
           return terms.some(term => hay.includes(term));
         });
       }
-      if (state.quickFilters.pickup) filtered = filtered.filter(tour => tour.pickup);
 
       switch (state.sortBy) {
         case 'price-asc': filtered.sort((a, b) => a.priceUSD - b.priceUSD); break;
@@ -1639,7 +1617,6 @@
       const activeParts = [];
       if (state.selectedCategory !== 'All Activities') activeParts.push(CATEGORY_LABELS[state.selectedCategory]?.[state.lang] || state.selectedCategory);
       if (state.searchQuery) activeParts.push(`"${state.searchQuery}"`);
-      if (state.quickFilters.pickup) activeParts.push(t('filterPickup'));
 
       const ssFiltering = !!state.searchQuery || state.selectedCategory !== 'All Activities';
       const airportSection = document.getElementById('airport-section');
