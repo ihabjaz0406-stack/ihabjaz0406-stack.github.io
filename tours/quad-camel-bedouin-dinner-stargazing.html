@@ -246,7 +246,7 @@ footer.site p{margin:6px 0}
 <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/In_Dahab_-_South_Sinai_-_Camels.jpg/960px-In_Dahab_-_South_Sinai_-_Camels.jpg" alt="Sharm El Sheikh: 5-in-1 Quad, Camel, Bedouin Dinner &amp; Stargazing" width="900" height="600" loading="eager" decoding="async" fetchpriority="high">
 <figcaption>Photo: Nohafawzy, Wikimedia Commons, CC BY-SA 4.0 · Sharm Secrets</figcaption></figure>
 <section class="booking">
-<div class="prices"><span><b>$30</b> / adult</span><span><b>$15</b> / child</span></div>
+<div class="prices"><span><b id="ss-pa">$30</b> / adult</span><span><b id="ss-pc">$15</b> / child</span></div>
 <form id="ss-form" onsubmit="return false">
 <label class="fld">Guest full name<input id="ss-name" type="text" autocomplete="name" placeholder="Full name"></label>
 <label class="fld">Tour date<input id="ss-date" type="date"></label>
@@ -264,9 +264,14 @@ footer.site p{margin:6px 0}
   var fa=document.getElementById('ss-adults'), fc=document.getElementById('ss-children'),
       tot=document.getElementById('ss-total'), go=document.getElementById('ss-go');
   if(!fa||!go) return;
-  function money(n){ return '$'+n; }
+  var CR={USD:{s:'$',r:1},EUR:{s:'\u20ac',r:0.92},GBP:{s:'\u00a3',r:0.79},EGP:{s:'E\u00a3',r:49.5}};
+  var sel=document.getElementById('currency-selector');
+  function cur(){ var v=sel&&sel.value; return CR[v]?v:'USD'; }
+  function money(n){ var k=cur(), x=CR[k]; return x.s+Math.round(n*x.r).toLocaleString('en-US'); }
+  var pa=document.getElementById('ss-pa'), pc=document.getElementById('ss-pc');
   function paint(){
     fa.textContent=a; fc.textContent=c;
+    if(pa) pa.textContent=money(PRICE); if(pc) pc.textContent=money(CHILD);
     var t=a*PRICE+c*CHILD; tot.textContent=money(t);
     var on=a>0;
     go.classList.toggle('is-off', !on);
@@ -276,7 +281,7 @@ footer.site p{margin:6px 0}
       var date=document.getElementById('ss-date').value;
       var msg='Hello Sharm Secrets! I would like to book: '+NAME+'.'
         +(name?' Name: '+name+'.':'')+(date?' Date: '+date+'.':'')
-        +' Adults: '+a+', children: '+c+'. Total: '+money(t)+'.';
+        +' Adults: '+a+', children: '+c+'. Total: '+money(t)+(cur()!=='USD'?' ('+cur()+', about $'+t+' USD)':' (USD)')+'.';
       go.href='https://wa.me/201033886277?text='+encodeURIComponent(msg);
     } else { go.removeAttribute('href'); }
   }
@@ -287,6 +292,7 @@ footer.site p{margin:6px 0}
       paint();
     });
   });
+  if(sel) sel.addEventListener('change', paint);
   ['ss-name','ss-date'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input', paint); });
   paint();
 })();
