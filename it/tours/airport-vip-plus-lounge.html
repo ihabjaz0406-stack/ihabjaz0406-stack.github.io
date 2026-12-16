@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH | Sharm Secrets</title>
 <meta name="description" content="VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH. $100 per flight, booked on WhatsApp with a local team in Sharm El Sheikh.">
 <link rel="canonical" href="https://sharmsecrets.net/it/tours/airport-vip-plus-lounge.html">
@@ -27,7 +27,7 @@
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
 a{color:var(--navy7)}
 .wrap{max-width:880px;margin:0 auto;padding:0 16px}
-header.site{background:var(--navy)}
+header.site{background:var(--navy);padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;flex-wrap:wrap}
 .brand{font-weight:800;color:#fff;text-decoration:none;font-size:1.05rem;letter-spacing:.2px}
 .brand i{color:var(--coral);font-style:normal}
@@ -58,9 +58,11 @@ ul.checks li:before{content:"\2713";position:absolute;left:0;color:var(--teal);f
 .card:hover{border-color:var(--coral)}
 .card h3{margin:0 0 5px;font-size:.95rem;color:var(--navy);line-height:1.35}
 .card p{margin:0;font-size:.83rem;color:var(--muted)}
+.card .meta{font-size:.82rem;color:var(--muted);margin:0 0 8px}.card .price{font-size:1.02rem;color:var(--coral);font-weight:800;margin:0}.card .price b{font-size:1.18rem;font-weight:800}.card .price span{font-size:.74rem;color:var(--muted);font-weight:600}
+
 .langs{font-size:.8rem;color:var(--muted);margin:20px 0 0}
 .langs a{margin-inline-end:10px}
-footer.site{background:var(--navy);color:rgba(255,255,255,.75);margin-top:32px;padding:20px 0;font-size:.79rem}
+footer.site{background:var(--navy);color:rgba(255,255,255,.75);margin-top:32px;padding:20px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:.79rem}
 footer.site a{color:#fff}
 footer.site p{margin:6px 0}
 @media(min-width:640px){h1{font-size:2rem}}
@@ -75,42 +77,174 @@ footer.site p{margin:6px 0}
     :root { --ss-header-h: 64px; }
     #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
     #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
-  </style>
+  .backbar{margin:0 0 6px}
+.backbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;cursor:pointer;line-height:1}
+.backbtn:hover,.backbtn:focus-visible{border-color:var(--coral);color:var(--coral);outline:none}
+
+    /* ===== Unified site header (matches the home page bar) ===== */
+    .ss-hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #E5E7EB;padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px)}
+    .ss-hdr-in{max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:4px;row-gap:8px}
+    .ss-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .ss-logo{display:flex;align-items:center;gap:10px;text-decoration:none;outline:none}
+    .ss-logo-tile{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#FF5533,#F59E0B);padding:2px;box-shadow:0 1px 2px rgba(0,0,0,.06);flex-shrink:0}
+    .ss-logo-tile>span{display:flex;width:100%;height:100%;background:#1A2B49;border-radius:10px;align-items:center;justify-content:center}
+    .ss-logo-word{display:none;line-height:1.15}
+    .ss-logo-word b{display:block;font-size:1.125rem;font-weight:800;letter-spacing:-.01em;color:#1A2B49}
+    .ss-logo-word i{display:block;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FF5533;margin-top:-2px}
+.ss-back-btn{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px;border:0;border-radius:999px;background:#F3F4F6;color:#1A2B49;flex-shrink:0;transition:background .15s}
+.ss-back-btn:hover,.ss-back-btn:focus-visible{background:#E5E7EB;outline:none}
+.ss-back-btn svg{width:20px;height:20px}
+    .ss-menu-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:8px;border:0;border-radius:999px;background:#F3F4F6;color:#1A2B49;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;flex-shrink:0;transition:background .15s}
+    .ss-menu-btn:hover{background:#E5E7EB}
+    .ss-menu-btn svg{width:16px;height:16px}
+    .ss-menu-btn span{display:none}
+    .ss-tools{display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:auto}
+    .ss-sel{position:relative;display:flex;align-items:center}
+    .ss-sel select{appearance:none;-webkit-appearance:none;background:#F3F4F6;border:0;border-radius:999px;color:#1A2B49;font:inherit;font-size:.72rem;font-weight:700;padding:8px 1rem 8px .45rem;cursor:pointer;outline:none}
+    .ss-sel select:hover{background:#E5E7EB}
+    .ss-sel select:focus-visible{outline:2px solid #FF5533;outline-offset:2px}
+    .ss-sel svg{position:absolute;right:8px;width:12px;height:12px;color:#1A2B49;pointer-events:none}
+    .ss-search{order:3;flex-basis:100%;width:100%;max-width:100%;min-width:0}
+    .ss-search-in{position:relative;display:flex;align-items:center}
+    .ss-search-in>svg{position:absolute;left:14px;width:16px;height:16px;color:#9CA3AF;pointer-events:none}
+    .ss-search input{width:100%;padding:10px 80px 10px 40px;font:inherit;font-size:.875rem;background:#F3F4F6;border:1px solid transparent;border-radius:999px;outline:none;transition:background .15s,border-color .15s}
+    .ss-search input:focus{background:#fff;border-color:#1A2B49}
+    .ss-search input::placeholder{color:#6B7280}
+    .ss-search button{position:absolute;right:6px;background:#FF5533;color:#fff;border:0;font:inherit;font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+    .ss-search button:hover{background:#E64422}
+    /* Menu panel */
+    #ss-menu-backdrop{position:fixed;inset:0;top:0;background:rgba(15,23,42,.45);z-index:45}
+    #ss-menu-panel{position:fixed;left:0;right:0;top:var(--ss-header-h,64px);z-index:46;background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 18px 40px -18px rgba(26,43,73,.35);max-height:calc(100vh - var(--ss-header-h,64px));max-height:calc(100dvh - var(--ss-header-h,64px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+    #ss-menu-panel[hidden],#ss-menu-backdrop[hidden]{display:none}
+    #ss-menu-panel .ss-menu-inner{max-width:80rem;margin:0 auto;padding:.75rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px))}
+    .ss-menu-title{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#94A3B8;font-weight:800;margin:.9rem 0 .3rem}
+    .ss-menu-link{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem;text-decoration:none}
+    .ss-menu-link:hover,.ss-menu-link:focus-visible{background:#F3F4F6;outline:none}
+    .ss-menu-link .ss-menu-arrow{color:#FF5533;font-weight:800}
+    .ss-menu-static{display:flex;align-items:center;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem}
+    body.ss-menu-open{overflow:hidden}
+    @media(min-width:640px){
+      .ss-hdr-in{padding:0 24px;row-gap:12px;min-height:64px}
+      .ss-logo-word{display:block}
+      .ss-menu-btn{padding:8px 12px;font-size:.875rem}
+      .ss-menu-btn span{display:inline}
+      .ss-tools{gap:6px}
+      .ss-sel select{font-size:.875rem;padding:8px 1.5rem 8px .625rem}
+      .ss-search{order:0;flex-basis:auto;flex:1 1 0%;max-width:28rem}
+    }
+    @media(min-width:1024px){
+      .ss-hdr-in{min-height:80px;padding:0 32px}
+      .ss-search{max-width:32rem}
+    }
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH", "description": "VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH. $100 per flight, booked on WhatsApp with a local team in Sharm El Sheikh.", "image": "https://images.pexels.com/photos/38393828/pexels-photo-38393828.jpeg?auto=compress&cs=tinysrgb&w=900", "url": "https://sharmsecrets.net/it/tours/airport-vip-plus-lounge.html", "inLanguage": "it", "provider": {"@type": "TravelAgency", "name": "Sharm Secrets", "url": "https://sharmsecrets.net/", "telephone": "+201033886277", "areaServed": "Sharm El Sheikh, South Sinai, Egypt"}, "serviceType": "Airport Meet and Assist", "areaServed": "Sharm El-Sheikh International Airport (SSH)", "offers": {"@type": "Offer", "price": 100, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://sharmsecrets.net/it/tours/airport-vip-plus-lounge.html"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sharm Secrets", "item": "https://sharmsecrets.net/"}, {"@type": "ListItem", "position": 2, "name": "Servizi aeroportuali", "item": "https://sharmsecrets.net/airport-services.html"}, {"@type": "ListItem", "position": 3, "name": "VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH", "item": "https://sharmsecrets.net/tours/airport-vip-plus-lounge.html"}]}</script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="brand" href="/it/">Sharm <i>Secrets</i></a>
-<nav class="site">
-<a href="/it/">Home</a>
-<a href="/it/tours/">Tutti i tour</a>
-<a href="/it/airport-services.html">Servizi aeroportuali</a>
-<a href="https://wa.me/201033886277" rel="noopener">WhatsApp</a>
-</nav>
+<header class="ss-hdr"><div class="ss-hdr-in">
+  <div class="ss-brand">
+    <a class="ss-logo" href="/it/" aria-label="Sharm Secrets - home">
+      <span class="ss-logo-tile"><span>
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="9" r="3.5" fill="#F59E0B"/>
+          <path d="M6 21L14.5 9L21 18.5L17 21H6Z" fill="#FF5533"/>
+          <path d="M14.5 9L21 18.5L16.2 21L14.5 9Z" fill="#FF8566"/>
+          <path d="M4 23.5C7 22 9.5 25 12.5 23.5C15.5 22 18 25 21 23.5C24 22 26 24.5 28 23.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 27C8.5 25.8 11 28 13.5 27C16 25.8 18.5 28 21 27C23.5 25.8 25 27.5 26.5 27" stroke="#00A8B5" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span></span>
+      <span class="ss-logo-word"><b>Sharm</b><i>Secrets</i></span>
+    </a>
+    <button id="ss-menu-btn" type="button" class="ss-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="ss-menu-panel">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <a id="ss-back" class="ss-back-btn" href="/it/" aria-label="Indietro">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+    </a>
+  </div>
+
+  <form class="ss-search" id="ss-search-form" role="search" action="/it/">
+    <div class="ss-search-in">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      <input id="ss-search-input" type="search" name="q" placeholder="Cerca tour, White Island, quad..." aria-label="Cerca tour">
+      <button type="submit">Cerca</button>
+    </div>
+  </form>
+
+  <div class="ss-tools">
+    <div class="ss-sel">
+      <select id="language-selector" aria-label="Scegli la lingua">
+        <option value="EN">&#127468;&#127463; EN</option>
+        <option value="AR">&#127466;&#127468; العربية</option>
+        <option value="BG">&#127463;&#127468; БГ</option>
+        <option value="RU">&#127479;&#127482; РУ</option>
+        <option value="IT" selected>&#127470;&#127481; IT</option>
+      </select>
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+    <div class="ss-sel">
+      <select id="currency-selector" aria-label="Scegli la valuta">
+        <option value="USD" selected>USD $</option>
+        <option value="EUR">EUR €</option>
+        <option value="GBP">GBP £</option>
+        <option value="EGP">EGP E£</option>
+      </select>
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </div>
 </div></header>
+<script>
+(function(){
+  var b=document.getElementById('ss-back'); if(!b) return;
+  var same=false;
+  try{ same = !!document.referrer && new URL(document.referrer).origin===location.origin && history.length>1; }catch(e){}
+  if(same){ b.addEventListener('click', function(e){ e.preventDefault(); history.back(); }); }
+})();
+</script>
+
+<div id="ss-menu-backdrop" hidden></div>
+<div id="ss-menu-panel" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="ss-menu-inner">
+    <div class="ss-menu-group">
+      <a class="ss-menu-link" href="/it/airport-services.html">Servizi aeroportuali<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/it/transportation.html">Trasporti<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ss-menu-group">
+      <p class="ss-menu-title">Sharm El Sheikh</p>
+      <a class="ss-menu-link" href="/it/tours/cruise.html">Crociere<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/it/tours/desert-safaris.html">Safari nel deserto<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/it/tours/sharm-city-tour-old-market-farsha.html">Tour della città<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ss-menu-group">
+      <p class="ss-menu-title">Cultura e storia</p>
+      <a class="ss-menu-link" href="/it/tours/cairo-day-trip-pyramids-gem.html">Gita al Cairo<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="ss-menu-link" href="/it/tours/petra-day-trip.html">Gita a Petra<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+      <div class="ss-menu-static"><span>Santa Caterina e Dahab</span></div>
+    </div>
+  </div>
+</div>
 <main class="wrap">
-<p class="crumbs"><a href="/it/">Home</a> › <a href="/it/airport-services.html">Servizi aeroportuali</a> › VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH</p>
+
+<p class="crumbs"><a href="/it/">Home</a> › <a href="/it/tours/">Tutti i tour</a> › VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH</p>
 <h1>VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH</h1>
 <p class="lead">Servizio aeroportuale at Sharm El-Sheikh International Airport (SSH). Tutto il Meet & Assist: accoglienza con cartello e tutte le code accompagnate. Lounge VIP con bevande e snack mentre aspetti.</p>
-<ul class="facts"><li>Price: <b class="price">$100</b> per flight</li><li>Where: <b>Sharm El-Sheikh Airport (SSH)</b></li><li>Categoria: <b>Servizio aeroportuale</b></li></ul>
-<figure><img src="https://images.pexels.com/photos/38393828/pexels-photo-38393828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH" width="900" height="600" loading="eager" decoding="async" fetchpriority="high">
-<figcaption>Photo: Pexels (destination photo) · Sharm Secrets</figcaption></figure>
+<ul class="facts"><li>Prezzo: <b class="price" dir="ltr">$100</b> a volo</li><li>Dove: <b>Aeroporto di Sharm El-Sheikh (SSH)</b></li><li>Categoria: <b>Servizio aeroportuale</b></li></ul>
+<figure><img src="https://images.pexels.com/photos/38393828/pexels-photo-38393828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="VIP Plus: Meet &amp; Assist + lounge VIP all&#x27;aeroporto di SSH" width="900" height="600" loading="eager" decoding="async" fetchpriority="high">
+<figcaption>Foto: Pexels (foto della destinazione) · Sharm Secrets</figcaption></figure>
 <p><a class="cta" href="https://wa.me/201033886277?text=Ciao+Sharm+Secrets%21+Vorrei+prenotare%3A+VIP+Plus%3A+Meet+%26+Assist+%2B+VIP+Lounge+at+SSH+Airport.+Data%3A+%2C+adulti%3A+%2C+bambini%3A+." rel="noopener">Prenota su WhatsApp</a></p>
 <p class="note">Indica la data e quanti adulti e bambini. Confermiamo su WhatsApp.</p>
 <section><h2>Punti forti</h2><ul class="checks"><li>Tutto il Meet & Assist: accoglienza con cartello e tutte le code accompagnate</li><li>Lounge VIP con bevande e snack mentre aspetti</li><li>Arrivi e partenze a SSH, coordinati su WhatsApp</li></ul></section>
 <section><h2>Programma</h2><p>Accoglienza con il cartello con il tuo nome, accompagnamento in tutte le code e relax in lounge VIP fino all'imbarco.</p></section>
 <section><h2>Cosa è incluso</h2><ul class="checks"><li>Accoglienza con cartello</li><li>Accompagnamento in tutte le code</li><li>Accesso alla lounge VIP</li></ul></section>
-<section><h2>Prenota questo tour</h2>
-<p><a class="cta" href="https://wa.me/201033886277?text=Ciao+Sharm+Secrets%21+Vorrei+prenotare%3A+VIP+Plus%3A+Meet+%26+Assist+%2B+VIP+Lounge+at+SSH+Airport.+Data%3A+%2C+adulti%3A+%2C+bambini%3A+." rel="noopener">Prenota su WhatsApp</a></p>
-<p class="note">Indica la data e quanti adulti e bambini. Confermiamo su WhatsApp.</p></section>
-<section><h2>Altri tour che potrebbero piacerti</h2><div class="cards"><a class="card" href="/it/tours/airport-meet-and-assist.html"><h3>Meet & Assist all'aeroporto di Sharm El Sheikh (SSH)</h3><p>Per volo · $30 a persona</p></a><a class="card" href="/it/tours/airport-vip-elite-ramp-transfer.html"><h3>Servizio VIP Elite: lounge + trasferimento in rampa all'aeroporto di SSH</h3><p>Per volo · $150 a persona</p></a><a class="card" href="/it/tours/ras-mohamed-white-island-snorkeling.html"><h3>Sharm: snorkeling a Ras Mohamed e White Island con pranzo</h3><p>9 ore · $29 a persona</p></a></div></section>
-<p class="langs">Questa pagina in: <a href="/ar/tours/airport-vip-plus-lounge.html" hreflang="ar">العربية</a><a href="/bg/tours/airport-vip-plus-lounge.html" hreflang="bg">BG</a><a href="/ru/tours/airport-vip-plus-lounge.html" hreflang="ru">RU</a><a href="/it/tours/airport-vip-plus-lounge.html" hreflang="it">IT</a><a href="/it/">Home</a></p>
+
+<section><h2>Altri tour che potrebbero piacerti</h2><div class="cards"><a class="card" href="/it/tours/airport-meet-and-assist.html"><h3>Meet & Assist all'aeroporto di Sharm El Sheikh (SSH)</h3><p class="meta">Aeroporto di Sharm El-Sheikh (SSH)</p><p class="price">Da <b dir="ltr">$30</b> <span>a volo</span></p></a><a class="card" href="/it/tours/airport-vip-elite-ramp-transfer.html"><h3>Servizio VIP Elite: lounge + trasferimento in rampa all'aeroporto di SSH</h3><p class="meta">Aeroporto di Sharm El-Sheikh (SSH)</p><p class="price">Da <b dir="ltr">$150</b> <span>a volo</span></p></a><a class="card" href="/it/tours/ras-mohamed-white-island-snorkeling.html"><h3>Sharm: snorkeling a Ras Mohamed e White Island con pranzo</h3><p class="meta">9 ore</p><p class="price">Da <b dir="ltr">$29</b> <span>a persona</span></p></a></div></section>
+<p class="langs">Questa pagina in: <a href="/ar/tours/airport-vip-plus-lounge.html" hreflang="ar">العربية</a><a href="/bg/tours/airport-vip-plus-lounge.html" hreflang="bg">BG</a><a href="/ru/tours/airport-vip-plus-lounge.html" hreflang="ru">RU</a><a href="/tours/airport-vip-plus-lounge.html" hreflang="en">EN</a><a href="/it/tours/airport-vip-plus-lounge.html" hreflang="it">IT</a></p>
 </main>
 <footer class="site"><div class="wrap">
 <p>Sharm Secrets — tour, escursioni e servizi aeroportuali a Sharm El Sheikh, Sinai del Sud, Egitto.</p>
 <p>WhatsApp: <a href="https://wa.me/201033886277" rel="noopener">+20 103 388 6277</a></p>
-<p style="color:rgba(255,255,255,.5)">Photo: Pexels (destination photo) · Sharm Secrets</p>
+<p style="color:rgba(255,255,255,.5)">Foto: Pexels (foto della destinazione) · Sharm Secrets</p>
 </div></footer>
 <script>
 (function () {
@@ -130,6 +264,119 @@ footer.site p{margin:6px 0}
       if (a) { try { localStorage.setItem('ss_lang', a.getAttribute('hreflang')); } catch (err) {} }
     });
   } catch (err) {}
+})();
+</script>
+<script>
+(function(){
+  var RATES = { USD:{symbol:'$',rate:1}, EUR:{symbol:'\u20ac',rate:0.92}, GBP:{symbol:'\u00a3',rate:0.79}, EGP:{symbol:'E\u00a3',rate:49.5} };
+  var hdr = document.querySelector('.ss-hdr');
+  function syncHeaderHeight(){
+    if (hdr) document.documentElement.style.setProperty('--ss-header-h', Math.round(hdr.getBoundingClientRect().height) + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  window.addEventListener('orientationchange', syncHeaderHeight);
+
+  // Menu
+  var btn = document.getElementById('ss-menu-btn');
+  var panel = document.getElementById('ss-menu-panel');
+  var backdrop = document.getElementById('ss-menu-backdrop');
+  if (btn && panel && backdrop) {
+    var isOpen = function(){ return !panel.hidden; };
+    function sizePanel(){
+      var vv = window.visualViewport;
+      var vh = (vv && vv.height) ? vv.height : window.innerHeight;
+      var top = hdr ? Math.round(hdr.getBoundingClientRect().bottom) : 0;
+      if (hdr) document.documentElement.style.setProperty('--ss-header-h', Math.round(hdr.getBoundingClientRect().height) + 'px');
+      panel.style.top = top + 'px';
+      panel.style.maxHeight = Math.max(180, Math.round(vh - top)) + 'px';
+    }
+    function openMenu(){
+      panel.hidden = false; backdrop.hidden = false;
+      btn.setAttribute('aria-expanded','true');
+      document.body.classList.add('ss-menu-open');
+      sizePanel(); requestAnimationFrame(sizePanel);
+      var first = panel.querySelector('a,button');
+      if (first) first.focus();
+    }
+    function closeMenu(focusBack){
+      if (!isOpen()) return;
+      panel.hidden = true; backdrop.hidden = true;
+      btn.setAttribute('aria-expanded','false');
+      document.body.classList.remove('ss-menu-open');
+      if (focusBack !== false) btn.focus();
+    }
+    btn.addEventListener('click', function(e){ e.stopPropagation(); isOpen() ? closeMenu() : openMenu(); });
+    backdrop.addEventListener('click', function(){ closeMenu(); });
+    document.addEventListener('keydown', function(e){
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
+      if (e.key === 'Tab') {
+        var items = Array.prototype.slice.call(panel.querySelectorAll('a,button')).filter(function(el){ return el.offsetParent !== null; });
+        if (!items.length) return;
+        var first = items[0], last = items[items.length-1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    document.addEventListener('click', function(e){
+      if (!isOpen()) return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      closeMenu(false);
+    });
+    var lastW = window.innerWidth;
+    var onResize = function(){
+      if (!isOpen()) return;
+      sizePanel();
+      if (Math.abs(window.innerWidth - lastW) > 80) closeMenu(false);
+      lastW = window.innerWidth;
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', onResize); window.visualViewport.addEventListener('scroll', onResize); }
+  }
+
+  // Language: stay on the same page in the chosen language
+  var ls = document.getElementById('language-selector');
+  if (ls) {
+    ls.addEventListener('change', function(e){
+      var L = e.target.value;
+      try { localStorage.setItem('ss_lang', L.toLowerCase()); } catch (err) {}
+      var path = location.pathname.replace(/^\/(ar|bg|ru|it)(?=\/)/, '');
+      if (document.documentElement.getAttribute('data-lang-fallback') === 'home') { location.href = '/' + L.toLowerCase() + '/'; return; }
+      location.href = (L === 'EN') ? path : '/' + L.toLowerCase() + path;
+    });
+  }
+
+  // Currency: convert the prices shown on this page (same rates as the home page)
+  var priceEls = Array.prototype.slice.call(document.querySelectorAll('.facts .price, .cards p, .card p'));
+  priceEls.forEach(function(el){
+    if (!el.hasAttribute('data-orig')) el.setAttribute('data-orig', el.innerHTML);
+    var m = el.getAttribute('data-orig').match(/\$([\d,]+)/);
+    if (m) el.setAttribute('data-usd', m[1].replace(/,/g, ''));
+  });
+  function applyCurrency(code){
+    var c = RATES[code] || RATES.USD;
+    priceEls.forEach(function(el){
+      var usd = el.getAttribute('data-usd');
+      if (!usd) return;
+      var orig = el.getAttribute('data-orig');
+      var shown = c.symbol + Math.round(Number(usd) * c.rate).toLocaleString();
+      el.innerHTML = orig.replace(/\$[\d,]+/, shown);
+    });
+  }
+  var cs = document.getElementById('currency-selector');
+  if (cs) cs.addEventListener('change', function(e){ applyCurrency(e.target.value); });
+
+  // Search: hand the term to the home page, which owns the trip list
+  var form = document.getElementById('ss-search-form');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q = (document.getElementById('ss-search-input').value || '').trim();
+      location.href = q ? '/it/?q=' + encodeURIComponent(q) : '/it/';
+    });
+  }
 })();
 </script>
 </body>
