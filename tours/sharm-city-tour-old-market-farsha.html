@@ -268,11 +268,12 @@ footer.site p{margin:6px 0}
   var sel=document.getElementById('currency-selector');
   function cur(){ var v=sel&&sel.value; return CR[v]?v:'USD'; }
   function money(n){ var k=cur(), x=CR[k]; return x.s+Math.round(n*x.r).toLocaleString('en-US'); }
+  function lt(){ var x=CR[cur()]; return x.s+(a*Math.round(PRICE*x.r)+c*Math.round(CHILD*x.r)).toLocaleString('en-US'); }
   var pa=document.getElementById('ss-pa'), pc=document.getElementById('ss-pc');
   function paint(){
     fa.textContent=a; fc.textContent=c;
     if(pa) pa.textContent=money(PRICE); if(pc) pc.textContent=money(CHILD);
-    var t=a*PRICE+c*CHILD; tot.textContent=money(t);
+    var t=a*PRICE+c*CHILD; tot.textContent=lt();
     var on=a>0;
     go.classList.toggle('is-off', !on);
     go.setAttribute('aria-disabled', on ? 'false' : 'true');
@@ -281,7 +282,7 @@ footer.site p{margin:6px 0}
       var date=document.getElementById('ss-date').value;
       var msg='Hello Sharm Secrets! I would like to book: '+NAME+'.'
         +(name?' Name: '+name+'.':'')+(date?' Date: '+date+'.':'')
-        +' Adults: '+a+', children: '+c+'. Total: '+money(t)+(cur()!=='USD'?' ('+cur()+', about $'+t+' USD)':' (USD)')+'.';
+        +' Adults: '+a+', children: '+c+'. Total: '+lt()+(cur()!=='USD'?' ('+cur()+', about $'+t+' USD)':' (USD)')+'.';
       go.href='https://wa.me/201033886277?text='+encodeURIComponent(msg);
     } else { go.removeAttribute('href'); }
   }
