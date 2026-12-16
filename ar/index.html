@@ -425,6 +425,53 @@
       "Luxury", "Pyramids & Cairo", "Airport services"
     ];
 
+    const SEARCH_ALIASES = [
+      ["وايت ايلاند", "white island", "الجزيرة البيضاء", "белия остров", "белый остров", "isola bianca"],
+      ["فرشة", "فرشا", "فارشا", "farsha"],
+      ["غطس", "سنوركلينج", "سنوركلنج", "snorkeling", "snorkel", "diving", "dive", "шнорхелинг", "гмуркане", "снорклинг", "дайвинг", "immersione", "immersioni"],
+      ["راس محمد", "ras mohamed", "ras mohammed", "рас мохамед", "рас-мохаммед"],
+      ["السوق القديم", "old market", "стария пазар", "старый рынок", "mercato vecchio"],
+      ["سفاري", "safari", "сафари"],
+      ["كواد", "بيتش باجي", "quad", "atv", "квадроцикл", "квадроцикли", "buggy"],
+      ["يخت", "boat", "yacht", "круиз", "яхта", "barca", "crociera"],
+      ["اهرامات", "الاهرامات", "pyramids", "пирамид", "piramidi"],
+      ["مطار", "airport", "летище", "аэропорт", "aeroporto"]
+    ];
+    const ssNorm = (v) => (v == null ? '' : String(v)).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+      .replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A')
+      .replace(/\s+/g, ' ').trim();
+    function ssSearchHaystack(tour) {
+      const parts = [];
+      const walk = (v) => {
+        if (v == null) return;
+        if (typeof v === 'string' || typeof v === 'number') { parts.push(String(v)); return; }
+        if (Array.isArray(v)) { v.forEach(walk); return; }
+        if (typeof v === 'object') { Object.values(v).forEach(walk); }
+      };
+      walk(tour.title); walk(tour.features); walk(tour.highlights); walk(tour.itinerary);
+      parts.push(tour.category || '');
+      (tour.tags || []).forEach(tag => {
+        parts.push(tag);
+        const lbl = CATEGORY_LABELS[tag];
+        if (lbl) Object.values(lbl).forEach(v => parts.push(v));
+      });
+      const cl = CATEGORY_LABELS[tour.category];
+      if (cl) Object.values(cl).forEach(v => parts.push(v));
+      return ssNorm(parts.join(' '));
+    }
+    function ssSearchTerms(query) {
+      const nq = ssNorm(query);
+      if (!nq) return [];
+      const terms = new Set([nq]);
+      SEARCH_ALIASES.forEach(group => {
+        const norm = group.map(ssNorm);
+        if (norm.some(g => g.includes(nq) || nq.includes(g))) norm.forEach(g => terms.add(g));
+      });
+      return Array.from(terms);
+    }
     const CATEGORY_LABELS = {
       "All Activities": { EN: "All Activities", BG: "Всички дейности", RU: "Все экскурсии", AR: "كل الأنشطة" },
       "Airport services": { EN: "Airport services", BG: "Летищни услуги", RU: "Аэропортовые услуги", AR: "خدمات المطار" },
@@ -1337,7 +1384,15 @@
     }
 
     function scrollToTours() {
-      document.getElementById('tours-anchor').scrollIntoView({ behavior: 'smooth' });
+      const grid = document.getElementById('tours-grid');
+      const anchor = document.getElementById('tours-anchor');
+      const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ss-header-h'), 10) || 64;
+      const offset = (anchor ? anchor.getBoundingClientRect().height : 0) + headerH + 8;
+      if (grid) {
+        window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+      } else if (anchor) {
+        anchor.scrollIntoView({ behavior: 'smooth' });
+      }
     }
 
     function applyHeroAvailability() {
@@ -1355,13 +1410,11 @@
         filtered = filtered.filter(tour => tour.tags.includes(state.selectedCategory));
       }
       if (state.searchQuery) {
-        const q = state.searchQuery.toLowerCase();
-        filtered = filtered.filter(tour =>
-          tour.title.EN.toLowerCase().includes(q) ||
-          (tour.title.BG || '').toLowerCase().includes(q) ||
-          (tour.title.RU || '').toLowerCase().includes(q) ||
-          tour.category.toLowerCase().includes(q)
-        );
+        const terms = ssSearchTerms(state.searchQuery);
+        filtered = filtered.filter(tour => {
+          const hay = ssSearchHaystack(tour);
+          return terms.some(term => hay.includes(term));
+        });
       }
       if (state.quickFilters.pickup) filtered = filtered.filter(tour => tour.pickup);
 
@@ -1378,6 +1431,10 @@
       if (state.selectedCategory !== 'All Activities') activeParts.push(CATEGORY_LABELS[state.selectedCategory]?.[state.lang] || state.selectedCategory);
       if (state.searchQuery) activeParts.push(`"${state.searchQuery}"`);
       if (state.quickFilters.pickup) activeParts.push(t('filterPickup'));
+
+      const ssFiltering = !!state.searchQuery || state.selectedCategory !== 'All Activities';
+      const airportSection = document.getElementById('airport-section');
+      if (airportSection) airportSection.classList.toggle('hidden', ssFiltering);
 
       if (activeParts.length > 0) {
         activeBanner.classList.remove('hidden');
