@@ -77,6 +77,16 @@
     :root { --ss-header-h: 64px; }
     #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
     #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
+      #ss-menu-backdrop{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:45;}
+    #ss-menu-panel{position:fixed;left:0;right:0;top:var(--ss-header-h,64px);z-index:46;background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 18px 40px -18px rgba(26,43,73,.35);max-height:calc(100vh - var(--ss-header-h,64px));max-height:calc(100dvh - var(--ss-header-h,64px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;}
+    #ss-menu-panel .ss-menu-inner{max-width:80rem;margin:0 auto;padding:.75rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px));}
+    .ss-menu-title{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#94A3B8;font-weight:800;margin:.9rem 0 .3rem;}
+    .ss-menu-link{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem;text-decoration:none;}
+    .ss-menu-link:hover,.ss-menu-link:focus-visible{background:#F3F4F6;outline:none;}
+    .ss-menu-link .ss-menu-arrow{color:#FF5533;font-weight:800;}
+    .ss-menu-static{display:flex;align-items:center;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;color:#1A2B49;font-weight:600;font-size:.95rem;}
+    .ss-menu-note{display:block;font-weight:500;font-size:.8rem;color:#64748B;margin-top:.15rem;}
+    body.ss-menu-open{overflow:hidden;}
   </style>
 <link rel="alternate" hreflang="en" href="https://sharmsecrets.net/">
 <link rel="alternate" hreflang="ar" href="https://sharmsecrets.net/ar/">
@@ -95,7 +105,7 @@
     <!-- TOP ANNOUNCEMENT STRIP -->
 
     <!-- STICKY HEADER NAVIGATION -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+    <header dir="ltr" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between h-auto sm:h-16 lg:h-20 gap-2 sm:gap-3 py-2 sm:py-0">
           
@@ -118,6 +128,12 @@
                 <span class="font-display font-bold text-xs tracking-widest uppercase text-coral-500 block -mt-0.5">Secrets</span>
               </div>
             </a>
+
+            <button id="ss-menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="ss-menu-panel"
+              class="flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] px-2 sm:px-3 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-navy-900 text-xs sm:text-sm font-bold transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+              <span class="hidden sm:inline">القائمة</span>
+            </button>
 
             <!-- Desktop Links -->
             <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold text-navy-900">
@@ -183,6 +199,27 @@
         </div>
       </div>
     </header>
+
+    <div id="ss-menu-backdrop" class="hidden" aria-hidden="true"></div>
+    <div id="ss-menu-panel" class="hidden" role="dialog" aria-modal="true" aria-label="القائمة">
+      <div class="ss-menu-inner">
+        <div class="ss-menu-group">
+          <a class="ss-menu-link" href="/ar/airport-services.html">خدمات المطار<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/ar/transportation.html">المواصلات<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="ss-menu-group">
+          <p class="ss-menu-title">شرم الشيخ</p>
+          <a class="ss-menu-link" href="/ar/tours/cruise.html">رحلات بحرية<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/ar/tours/desert-safaris.html">سفاري الصحراء<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/ar/tours/sharm-city-tour-old-market-farsha.html">جولات المدينة<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="ss-menu-group">
+          <p class="ss-menu-title">الثقافة والتاريخ</p>
+          <a class="ss-menu-link" href="/ar/tours/cairo-day-trip-pyramids-gem.html">رحلة القاهرة<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="ss-menu-link" href="/ar/tours/petra-day-trip.html">رحلة البتراء<span class="ss-menu-arrow" aria-hidden="true">&rarr;</span></a>
+          <div class="ss-menu-static"><span>سانت كاترين ودهب</span></div>
+        </div>
+      </div>
 
     <!-- HERO BANNER -->
     <section class="relative overflow-hidden bg-navy-900">
@@ -1186,6 +1223,76 @@
 
       updateDynamicCounters();
       applyLanguage(PAGE_LANG);
+      (function initHeaderMenu(){
+        const btn = document.getElementById('ss-menu-btn');
+        const panel = document.getElementById('ss-menu-panel');
+        const backdrop = document.getElementById('ss-menu-backdrop');
+        if (!btn || !panel || !backdrop) return;
+        const isOpen = () => !panel.classList.contains('hidden');
+        function sizePanel(){
+          const vv = window.visualViewport;
+          const vh = (vv && vv.height) ? vv.height : window.innerHeight;
+          const hdr = document.querySelector('header');
+          const hh = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
+          const top = hdr ? Math.round(hdr.getBoundingClientRect().bottom) : 0;
+          if (hh) document.documentElement.style.setProperty('--ss-header-h', hh + 'px');
+          panel.style.top = top + 'px';
+          panel.style.maxHeight = Math.max(180, Math.round(vh - top)) + 'px';
+        }
+        function openMenu(){
+          panel.classList.remove('hidden');
+          backdrop.classList.remove('hidden');
+          btn.setAttribute('aria-expanded','true');
+          document.body.classList.add('ss-menu-open');
+          sizePanel();
+          requestAnimationFrame(sizePanel);
+          const first = panel.querySelector('a,button');
+          if (first) first.focus();
+        }
+        function closeMenu(focusBack){
+          if (!isOpen()) return;
+          panel.classList.add('hidden');
+          backdrop.classList.add('hidden');
+          btn.setAttribute('aria-expanded','false');
+          document.body.classList.remove('ss-menu-open');
+          if (focusBack !== false) btn.focus();
+        }
+        btn.addEventListener('click', (e) => { e.stopPropagation(); isOpen() ? closeMenu() : openMenu(); });
+        backdrop.addEventListener('click', () => closeMenu());
+        document.addEventListener('keydown', (e) => {
+          if (!isOpen()) return;
+          if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
+          if (e.key === 'Tab') {
+            const items = Array.from(panel.querySelectorAll('a,button')).filter(el => el.offsetParent !== null);
+            if (!items.length) return;
+            const first = items[0], last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!isOpen()) return;
+          if (panel.contains(e.target) || btn.contains(e.target)) return;
+          closeMenu(false);
+        });
+        const ssResize = () => {
+          if (!isOpen()) return;
+          sizePanel();
+        };
+        window.addEventListener('resize', ssResize);
+        window.addEventListener('orientationchange', ssResize);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', ssResize);
+          window.visualViewport.addEventListener('scroll', ssResize);
+        }
+        // A big width change means a real layout change: close rather than leave it misaligned.
+        let ssLastW = window.innerWidth;
+        window.addEventListener('resize', () => {
+          const w = window.innerWidth;
+          if (isOpen() && Math.abs(w - ssLastW) > 80) closeMenu(false);
+          ssLastW = w;
+        });
+      })();
       const ssHeaderEl = document.querySelector('header');
       const ssSyncHeader = () => { if (ssHeaderEl) document.documentElement.style.setProperty('--ss-header-h', Math.round(ssHeaderEl.getBoundingClientRect().height) + 'px'); };
       ssSyncHeader(); window.addEventListener('resize', ssSyncHeader); window.addEventListener('orientationchange', ssSyncHeader);

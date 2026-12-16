@@ -133,7 +133,10 @@ footer.site p{margin:6px 0}
       .ss-hdr-in{min-height:80px;padding:0 32px}
       .ss-search{max-width:32rem}
     }
-#currency-selector{direction:ltr}
+.ss-back-btn{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px;border:0;border-radius:999px;background:#F3F4F6;color:#1A2B49;flex-shrink:0;transition:background .15s}
+.ss-back-btn:hover,.ss-back-btn:focus-visible{background:#E5E7EB;outline:none}
+.ss-back-btn svg{width:20px;height:20px}
+#currency-selector{direction:ltr}.ss-hdr,.ss-hdr-in{direction:ltr}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Экскурсии в Шарм-эль-Шейхе", "url": "https://sharmsecrets.net/ru/tours/", "inLanguage": "ru"}</script>
 </head>
@@ -156,6 +159,9 @@ footer.site p{margin:6px 0}
       <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span>Меню</span>
     </button>
+    <a id="ss-back" class="ss-back-btn" href="/tours/" aria-label="Back">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+    </a>
   </div>
 
   <form class="ss-search" id="ss-search-form" role="search" action="/ru/">
@@ -189,6 +195,14 @@ footer.site p{margin:6px 0}
     </div>
   </div>
 </div></header>
+<script>
+(function(){
+  var b=document.getElementById('ss-back'); if(!b) return;
+  var same=false;
+  try{ same = !!document.referrer && new URL(document.referrer).origin===location.origin && history.length>1; }catch(e){}
+  if(same){ b.addEventListener('click', function(e){ e.preventDefault(); history.back(); }); }
+})();
+</script>
 
 <div id="ss-menu-backdrop" hidden></div>
 <div id="ss-menu-panel" role="dialog" aria-modal="true" aria-label="Меню" hidden>
