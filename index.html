@@ -1208,7 +1208,7 @@
     function updateDynamicCounters() {
       const heroBadge = document.getElementById('hero-badge-dynamic');
       if (heroBadge) {
-        heroBadge.textContent = t('heroBadge', cms.tours.length);
+        heroBadge.textContent = t('heroBadge', cms.tours.filter(x => x.category !== 'Airport services').length);
       }
     }
 
