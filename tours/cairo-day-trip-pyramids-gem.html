@@ -89,6 +89,9 @@ footer.site p{margin:6px 0}
     .ss-logo-word{display:none;line-height:1.15}
     .ss-logo-word b{display:block;font-size:1.125rem;font-weight:800;letter-spacing:-.01em;color:#1A2B49}
     .ss-logo-word i{display:block;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FF5533;margin-top:-2px}
+.ss-back-btn{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px;border:0;border-radius:999px;background:#F3F4F6;color:#1A2B49;flex-shrink:0;transition:background .15s}
+.ss-back-btn:hover,.ss-back-btn:focus-visible{background:#E5E7EB;outline:none}
+.ss-back-btn svg{width:20px;height:20px}
     .ss-menu-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:8px;border:0;border-radius:999px;background:#F3F4F6;color:#1A2B49;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;flex-shrink:0;transition:background .15s}
     .ss-menu-btn:hover{background:#E5E7EB}
     .ss-menu-btn svg{width:16px;height:16px}
@@ -154,6 +157,9 @@ footer.site p{margin:6px 0}
       <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span>Menu</span>
     </button>
+    <a id="ss-back" class="ss-back-btn" href="/" aria-label="Back">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+    </a>
   </div>
 
   <form class="ss-search" id="ss-search-form" role="search" action="/">
@@ -186,6 +192,14 @@ footer.site p{margin:6px 0}
     </div>
   </div>
 </div></header>
+<script>
+(function(){
+  var b=document.getElementById('ss-back'); if(!b) return;
+  var same=false;
+  try{ same = !!document.referrer && new URL(document.referrer).origin===location.origin && history.length>1; }catch(e){}
+  if(same){ b.addEventListener('click', function(e){ e.preventDefault(); history.back(); }); }
+})();
+</script>
 
 <div id="ss-menu-backdrop" hidden></div>
 <div id="ss-menu-panel" role="dialog" aria-modal="true" aria-label="Menu" hidden>
@@ -209,15 +223,6 @@ footer.site p{margin:6px 0}
   </div>
 </div>
 <main class="wrap">
-<p class="backbar"><a class="backbtn" href="/" id="ss-back">&larr; Back</a></p>
-<script>
-(function(){
-  var b=document.getElementById('ss-back'); if(!b) return;
-  var same=false;
-  try{ same = !!document.referrer && new URL(document.referrer).origin===location.origin && history.length>1; }catch(e){}
-  if(same){ b.addEventListener('click', function(e){ e.preventDefault(); history.back(); }); }
-})();
-</script>
 
 <p class="crumbs"><a href="/">Home</a> › <a href="/tours/">All trips</a> › Sharm El Sheikh: Cairo Day Trip by Flight, Pyramids &amp; GEM Museum</p>
 <h1>Sharm El Sheikh: Cairo Day Trip by Flight, Pyramids &amp; GEM Museum</h1>
