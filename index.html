@@ -987,7 +987,7 @@
         airportEyebrow: "المطار", airportTitle: "خدمات المطار في شرم الشيخ (SSH)", airportSub: "استقبال ومساعدة، صالة VIP، وتوصيل للطيارة. اختار المستوى اللي يناسبك.", airportView: "التفاصيل",
         checkAvailability: "شوف المتاح",
         toursSectionTitle: "الأنشطة والرحلات في شرم الشيخ",
-        showingCount: (n) => `بنعرض <span class="font-bold text-navy-900">${n}</span> تجربة محلية متأكدة`,
+        showingCount: (n) => `بنعرض <span class="font-bold text-navy-900">${n}</span> تجربة محلية`,
         filterPickup: "استقبال من الفندق",
         sortRecommended: "الترتيب: المقترح", sortPriceAsc: "السعر: من الأقل", sortPriceDesc: "السعر: من الأعلى",
         activeFiltersLabel: "الفلاتر المختارة:", clearAllFilters: "شيل كل الفلاتر",
@@ -1026,7 +1026,7 @@
         airportEyebrow: "Airport", airportTitle: "Airport services at Sharm El-Sheikh (SSH)", airportSub: "Meet & Assist, VIP lounge and ramp transfer. Pick the level you want.", airportView: "View details",
         checkAvailability: "Check availability",
         toursSectionTitle: "Tours & activities in Sharm El-Sheikh",
-        showingCount: (n) => `Showing <span class="font-bold text-navy-900">${n}</span> verified local ${n === 1 ? 'experience' : 'experiences'}`,
+        showingCount: (n) => `Showing <span class="font-bold text-navy-900">${n}</span> local ${n === 1 ? 'experience' : 'experiences'}`,
         filterPickup: "Hotel pickup",
         sortRecommended: "Sort by: Recommended", sortPriceAsc: "Price: Low to High", sortPriceDesc: "Price: High to Low",
         activeFiltersLabel: "Active filters:", clearAllFilters: "Clear all filters",
@@ -1065,7 +1065,7 @@
         airportEyebrow: "Летище", airportTitle: "Летищни услуги в Шарм ел-Шейх (SSH)", airportSub: "Meet & Assist, VIP салон и трансфер до самолета.", airportView: "Вижте детайли",
         checkAvailability: "Провери наличност",
         toursSectionTitle: "Турове и дейности в Шарм ел-Шейх",
-        showingCount: (n) => `Показани <span class="font-bold text-navy-900">${n}</span> проверени екскурзии`,
+        showingCount: (n) => `Показани <span class="font-bold text-navy-900">${n}</span> местни екскурзии`,
         filterPickup: "Трансфер от хотел",
         sortRecommended: "Сортиране: Препоръчани", sortPriceAsc: "Цена: Ниска към висока", sortPriceDesc: "Цена: Висока към ниска",
         activeFiltersLabel: "Активни филтри:", clearAllFilters: "Изчисти всички",
@@ -1104,7 +1104,7 @@
         airportEyebrow: "Аэропорт", airportTitle: "Аэропортовые услуги в Шарм-эль-Шейхе (SSH)", airportSub: "Meet & Assist, VIP-зал и трансфер к самолету.", airportView: "Подробнее",
         checkAvailability: "Проверить наличие",
         toursSectionTitle: "Экскурсии и развлечения в Шарм-эль-Шейхе",
-        showingCount: (n) => `Показано <span class="font-bold text-navy-900">${n}</span> проверенных экскурсий`,
+        showingCount: (n) => `Показано <span class="font-bold text-navy-900">${n}</span> местных экскурсий`,
         filterPickup: "Трансфер из отеля",
         sortRecommended: "Сортировка: Рекомендуемые", sortPriceAsc: "Цена: по возрастанию", sortPriceDesc: "Цена: по убыванию",
         activeFiltersLabel: "Активные фильтры:", clearAllFilters: "Сбросить",
@@ -1557,7 +1557,7 @@
           <article onclick="openTourModal(${tour.id})" class="tour-card group bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col cursor-pointer">
             <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
               <img src="${tour.image}" onerror="this.src='https://placehold.co/600x400/1A2B49/FFFFFF?text=Sharm+Secrets'" alt="${tourTitle}" loading="lazy" class="tour-img w-full h-full object-cover" />
-              ${tourBadge ? `<span class="absolute top-3 left-3 ${tour.badgeColor || 'bg-navy-900 text-white'} text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg shadow-sm">${tourBadge}</span>` : ''}
+              
               <button type="button" onclick="event.stopPropagation(); toggleWishlist(${tour.id});" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition">
                 <svg class="w-5 h-5 ${isWishlisted ? 'text-coral-500 fill-coral-500' : 'text-navy-900'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
               </button>
