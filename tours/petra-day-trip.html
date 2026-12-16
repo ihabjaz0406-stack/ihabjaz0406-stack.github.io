@@ -37,6 +37,17 @@ h1{font-size:1.65rem;line-height:1.28;margin:.1em 0 .5em;color:var(--navy)}
 figure{margin:16px 0}
 figure img{width:100%;height:auto;border-radius:14px;display:block;background:#eef2f7}
 figcaption{font-size:.74rem;color:var(--muted);margin-top:6px}
+.ss-slider{margin:12px 0 0;position:relative}
+.ss-slider-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:10px;scrollbar-width:none;-ms-overflow-style:none}
+.ss-slider-track::-webkit-scrollbar{display:none;height:0}
+.ss-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:center;margin:0}
+.ss-slide img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#eef2f7}
+.ss-slide figcaption{font-size:.74rem;color:var(--muted);margin-top:6px}
+.ss-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.ss-dots button{width:8px;height:8px;min-width:8px;min-height:8px;padding:0;border:0;border-radius:999px;background:#cbd5e1;cursor:pointer;transition:width .15s,background .15s}
+.ss-dots button[aria-current="true"]{width:20px;background:#FF5533}
+.ss-dots button:focus-visible{outline:2px solid #FF5533;outline-offset:2px}
+
 .facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
 .facts li{background:#f3f6fa;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.84rem}
 .facts b{color:var(--navy)}
@@ -236,9 +247,28 @@ footer.site p{margin:6px 0}
 <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tours/">All trips</a> &rsaquo; Petra trip</p>
 <h1>Petra trip</h1>
 <p class="lead">A day trip to Petra by ferry from Sharm El Sheikh.</p>
-<figure><img src="/img/petra/petra-1.jpg" alt="Petra, the Treasury seen from above" width="1271" height="803" loading="eager" fetchpriority="high" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
-<figure><img src="/img/petra/petra-2.jpg" alt="The Treasury in Petra seen from the valley floor" width="1280" height="733" loading="lazy" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
-<figure><img src="/img/petra/petra-3.jpg" alt="The treasury facade at Petra" width="1280" height="899" loading="lazy" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
+<div class="ss-slider" id="ss-slider"><div class="ss-slider-track">
+<figure class="ss-slide"><img src="/img/petra/petra-1.jpg" alt="Petra, the Treasury seen from above" width="1271" height="803" loading="eager" fetchpriority="high" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
+<figure class="ss-slide"><img src="/img/petra/petra-2.jpg" alt="The Treasury in Petra seen from the valley floor" width="1280" height="733" loading="lazy" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
+<figure class="ss-slide"><img src="/img/petra/petra-3.jpg" alt="The treasury facade at Petra" width="1280" height="899" loading="lazy" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
+</div><div class="ss-dots" role="group" aria-label="Photos"><button type="button" aria-label="Photo 1 of 3" aria-current="true"></button><button type="button" aria-label="Photo 2 of 3" aria-current="false"></button><button type="button" aria-label="Photo 3 of 3" aria-current="false"></button></div></div>
+<script>
+(function(){
+  var root=document.getElementById('ss-slider'); if(!root) return;
+  var track=root.querySelector('.ss-slider-track');
+  var dots=[].slice.call(root.querySelectorAll('.ss-dots button'));
+  if(!track||!dots.length) return;
+  function idx(){ var w=track.clientWidth+10; return Math.round(track.scrollLeft/w); }
+  function paint(){ var i=Math.max(0,Math.min(dots.length-1,idx()));
+    dots.forEach(function(d,n){ d.setAttribute('aria-current', n===i ? 'true' : 'false'); }); }
+  track.addEventListener('scroll', function(){ window.requestAnimationFrame(paint); }, {passive:true});
+  dots.forEach(function(d,n){ d.addEventListener('click', function(){
+    track.scrollTo({left:n*(track.clientWidth+10), behavior:'smooth'}); }); });
+  window.addEventListener('resize', paint);
+  paint();
+})();
+</script>
+
 <p><a class="cta" href="https://wa.me/201033886277?text=Hello+Sharm+Secrets%21+I+would+like+to+book%3A+Petra+trip.+Date%3A+%2C+adults%3A+%2C+children%3A+." rel="noopener">Book on WhatsApp</a></p>
 <p class="note">Send the date and how many adults and children. We confirm on WhatsApp.</p>
 </main>
