@@ -70,6 +70,11 @@ footer.site p{margin:6px 0}
     body { overflow-x: clip; }
     img, video, canvas { max-width: 100%; }
     .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+    /* Keep scroll offsets in sync with the real sticky header height */
+    :root { --ss-header-h: 64px; }
+    #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
+    #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristTrip", "name": "خدمة VIP Elite في مطار شرم الشيخ: صالة كبار الزوار وتوصيل للطيارة", "description": "أعلى مستوى: استقبال بلوحة الاسم، صفوف سريعة، صالة كبار الزوار، وباص من البوابة إلى سلم الطيارة. الحجز على واتساب — ١٥٠ دولار.", "image": "https://images.unsplash.com/photo-1708165544862-c480f3d2d4f3?auto=format&fit=crop&w=900&q=80", "url": "https://sharmsecrets.net/ar/tours/airport-vip-elite-ramp-transfer.html", "inLanguage": "ar", "provider": {"@type": "TravelAgency", "name": "Sharm Secrets", "url": "https://sharmsecrets.net/", "telephone": "+201033886277", "areaServed": "شرم الشيخ، جنوب سيناء، مصر"}, "itinerary": {"@type": "ItemList", "numberOfItems": 3, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كل حاجة في VIP Plus: استقبال ومرافقة وصالة"}, {"@type": "ListItem", "position": 2, "name": "أتوبيس من البوابة للطيارة مباشرة"}, {"@type": "ListItem", "position": 3, "name": "خدمة VIP كاملة في الوصول والمغادرة"}]}, "offers": {"@type": "Offer", "price": 150, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://sharmsecrets.net/ar/tours/airport-vip-elite-ramp-transfer.html"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "شارم سيكريتس", "item": "https://sharmsecrets.net/"}, {"@type": "ListItem", "position": 2, "name": "كل الرحلات", "item": "https://sharmsecrets.net/ar/tours/"}, {"@type": "ListItem", "position": 3, "name": "خدمة VIP Elite في مطار شرم الشيخ: صالة كبار الزوار وتوصيل للطيارة", "item": "https://sharmsecrets.net/ar/tours/airport-vip-elite-ramp-transfer.html"}]}</script>

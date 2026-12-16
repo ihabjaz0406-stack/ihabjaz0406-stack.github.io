@@ -70,6 +70,11 @@ footer.site p{margin:6px 0}
     body { overflow-x: clip; }
     img, video, canvas { max-width: 100%; }
     .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+    /* Keep scroll offsets in sync with the real sticky header height */
+    :root { --ss-header-h: 64px; }
+    #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
+    #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "VIP Elite: Лаундж + трансфер до самолета на летище SSH", "description": "VIP Elite: Лаундж + трансфер до самолета на летище SSH. $150 за полет, резервация в WhatsApp с местен екип в Шарм ел-Шейх.", "image": "https://images.unsplash.com/photo-1708165544862-c480f3d2d4f3?auto=format&fit=crop&w=900&q=80", "url": "https://sharmsecrets.net/bg/tours/airport-vip-elite-ramp-transfer.html", "inLanguage": "bg", "provider": {"@type": "TravelAgency", "name": "Sharm Secrets", "url": "https://sharmsecrets.net/", "telephone": "+201033886277", "areaServed": "Sharm El Sheikh, South Sinai, Egypt"}, "serviceType": "Airport Meet and Assist", "areaServed": "Sharm El-Sheikh International Airport (SSH)", "offers": {"@type": "Offer", "price": 150, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://sharmsecrets.net/bg/tours/airport-vip-elite-ramp-transfer.html"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sharm Secrets", "item": "https://sharmsecrets.net/"}, {"@type": "ListItem", "position": 2, "name": "Летищни услуги", "item": "https://sharmsecrets.net/bg/airport-services.html"}, {"@type": "ListItem", "position": 3, "name": "VIP Elite: Лаундж + трансфер до самолета на летище SSH", "item": "https://sharmsecrets.net/bg/tours/airport-vip-elite-ramp-transfer.html"}]}</script>

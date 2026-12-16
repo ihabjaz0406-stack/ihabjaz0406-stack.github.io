@@ -72,6 +72,11 @@
     body { overflow-x: clip; }
     img, video, canvas { max-width: 100%; }
     .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+    /* Keep scroll offsets in sync with the real sticky header height */
+    :root { --ss-header-h: 64px; }
+    #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
+    #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
   </style>
 <link rel="alternate" hreflang="en" href="https://sharmsecrets.net/">
 <link rel="alternate" hreflang="ar" href="https://sharmsecrets.net/ar/">
@@ -1223,6 +1228,9 @@
 
       updateDynamicCounters();
       applyLanguage(PAGE_LANG);
+      const ssHeaderEl = document.querySelector('header');
+      const ssSyncHeader = () => { if (ssHeaderEl) document.documentElement.style.setProperty('--ss-header-h', Math.round(ssHeaderEl.getBoundingClientRect().height) + 'px'); };
+      ssSyncHeader(); window.addEventListener('resize', ssSyncHeader); window.addEventListener('orientationchange', ssSyncHeader);
       const lsSel = document.getElementById('language-selector');
       if (lsSel) lsSel.value = PAGE_LANG;
       updateHeaderBadges();

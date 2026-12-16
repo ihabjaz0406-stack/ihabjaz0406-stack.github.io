@@ -70,6 +70,11 @@ footer.site p{margin:6px 0}
     body { overflow-x: clip; }
     img, video, canvas { max-width: 100%; }
     .ss-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+    /* Keep scroll offsets in sync with the real sticky header height */
+    :root { --ss-header-h: 64px; }
+    #tours-anchor { top: var(--ss-header-h) !important; scroll-margin-top: var(--ss-header-h); }
+    #tours-grid, #top-sights-grid, #guides-grid, #inspiration-section, #airport-section { scroll-margin-top: calc(var(--ss-header-h) + 12px); }
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Airport services at Sharm El-Sheikh Airport (SSH)", "url": "https://sharmsecrets.net/airport-services.html", "inLanguage": "en"}</script>
 </head>
