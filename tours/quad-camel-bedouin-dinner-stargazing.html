@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sharm El Sheikh: 5-in-1 Quad, Camel, Bedouin Dinner &amp; Stargazing | Sharm Secrets</title>
 <meta name="description" content="Sharm El Sheikh: 5-in-1 Quad, Camel, Bedouin Dinner &amp; Stargazing. 5 hours, from $30 per person. Local team in Sharm El Sheikh, booking on WhatsApp.">
 <link rel="canonical" href="https://sharmsecrets.net/tours/quad-camel-bedouin-dinner-stargazing.html">
@@ -27,7 +27,7 @@
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
 a{color:var(--navy7)}
 .wrap{max-width:880px;margin:0 auto;padding:0 16px}
-header.site{background:var(--navy)}
+header.site{background:var(--navy);padding-top:constant(safe-area-inset-top);padding-top:env(safe-area-inset-top,0px)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;flex-wrap:wrap}
 .brand{font-weight:800;color:#fff;text-decoration:none;font-size:1.05rem;letter-spacing:.2px}
 .brand i{color:var(--coral);font-style:normal}
@@ -60,7 +60,7 @@ ul.checks li:before{content:"\2713";position:absolute;left:0;color:var(--teal);f
 .card p{margin:0;font-size:.83rem;color:var(--muted)}
 .langs{font-size:.8rem;color:var(--muted);margin:20px 0 0}
 .langs a{margin-inline-end:10px}
-footer.site{background:var(--navy);color:rgba(255,255,255,.75);margin-top:32px;padding:20px 0;font-size:.79rem}
+footer.site{background:var(--navy);color:rgba(255,255,255,.75);margin-top:32px;padding:20px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:.79rem}
 footer.site a{color:#fff}
 footer.site p{margin:6px 0}
 @media(min-width:640px){h1{font-size:2rem}}
