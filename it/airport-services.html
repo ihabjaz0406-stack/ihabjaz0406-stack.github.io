@@ -150,6 +150,24 @@ footer.site p{margin:6px 0}
       .ss-search{max-width:32rem}
     }
 #currency-selector{direction:ltr}.ss-hdr,.ss-hdr-in{direction:ltr}
+
+/* Three levels stacked, each with the trip-page booking block */
+.svc-panel{background:#fff}
+.prices{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:0 0 12px}
+.prices span{font-size:.95rem;color:var(--muted);font-weight:600}
+.prices b{font-size:1.35rem;color:var(--coral);font-weight:800}
+.fld{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin:0 0 10px}
+.fld input{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.95rem;color:var(--ink);background:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:.85rem;font-weight:700;color:var(--navy)}
+.step-c{display:flex;align-items:center;gap:6px}
+.step-c button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:1.1rem;font-weight:800;color:var(--navy);cursor:pointer}
+.step-c button:active{background:#F3F4F6}
+.step-c output{min-width:28px;text-align:center;font-size:1rem;font-weight:800;color:var(--navy)}
+.total{display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;font-weight:700;color:var(--navy)}
+.total b{font-size:1.25rem;color:var(--coral);font-weight:800}
+.booking{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#FBFCFE}
+.booking .cta{display:block;text-align:center;margin:0}
+.svc-panel + .svc-panel{margin-top:22px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Servizi aeroportuali all'aeroporto di Sharm El-Sheikh (SSH)", "url": "https://sharmsecrets.net/it/airport-services.html", "inLanguage": "it"}</script>
 </head>
@@ -241,49 +259,73 @@ footer.site p{margin:6px 0}
 <main class="wrap">
 <p class="crumbs"><a href="/it/">Home</a> › Servizi aeroportuali</p>
 <h1>Servizi aeroportuali all'aeroporto di Sharm El-Sheikh (SSH)</h1>
-<p class="lead">Meet & Assist dentro il terminal, in tre livelli. Ogni livello aggiunge qualcosa al precedente. Tocca un livello per vedere cosa include.</p>
+<p class="lead">Meet & Assist dentro il terminal, in tre livelli. Ogni livello aggiunge qualcosa al precedente. Tutti e tre sono aperti qui sotto, ognuno con il suo prezzo e la prenotazione.</p>
 <div class="svc">
-  <div class="svc-tabs" role="tablist" aria-orientation="vertical" aria-label="Livelli del servizio aeroportuale">
-      <button class="svc-tab" role="tab" id="tab-meet" aria-controls="panel-meet" aria-selected="false" tabindex="-1">Meet & Assist</button>
-      <button class="svc-tab" role="tab" id="tab-vip" aria-controls="panel-vip" aria-selected="false" tabindex="-1">Servizio VIP</button>
-      <button class="svc-tab" role="tab" id="tab-elite" aria-controls="panel-elite" aria-selected="false" tabindex="-1">Servizio Elite</button>
-  </div>
-    <div class="svc-panel" role="tabpanel" id="panel-meet" aria-labelledby="tab-meet" tabindex="0">
+    <section class="svc-panel" id="level-meet">
       <h2>Meet & Assist all'aeroporto di Sharm El Sheikh (SSH)</h2>
       <p class="lead">Servizio aeroportuale at Sharm El-Sheikh International Airport (SSH). Accoglienza in terminal con cartello con il tuo nome. Accompagnamento nelle code di sicurezza, check-in e controlli passaporti.</p>
       <ul class="facts"><li>Prezzo: <b class="price" dir="ltr">$30</b> a volo</li><li>Dove: <b>Aeroporto di Sharm El-Sheikh (SSH)</b></li><li>Categoria: <b>Servizio aeroportuale</b></li></ul>
       <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%D8%AA%D8%B1%D8%AD%D9%8A%D8%A8_%D9%81%D9%8A_%D9%85%D8%B7%D8%A7%D8%B1_%D8%B4%D8%B1%D9%85_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE.jpg/960px-%D8%AA%D8%B1%D8%AD%D9%8A%D8%A8_%D9%81%D9%8A_%D9%85%D8%B7%D8%A7%D8%B1_%D8%B4%D8%B1%D9%85_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE.jpg" alt="Meet &amp; Assist all&#x27;aeroporto di Sharm El Sheikh (SSH)" width="900" height="600" loading="lazy" decoding="async"><figcaption>Sharm Secrets</figcaption></figure>
-      <p><a class="cta" href="https://wa.me/201033886277?text=Ciao+Sharm+Secrets%21+Vorrei+prenotare%3A+Meet+%26+Assist+at+Sharm+El+Sheikh+Airport+%28SSH%29.+Data%3A+%2C+adulti%3A+%2C+bambini%3A+." rel="noopener">Prenota su WhatsApp</a></p>
-      <p class="note">Indica la data e quanti adulti e bambini. Confermiamo su WhatsApp.</p>
+      <section class="booking">
+        <div class="prices"><span><b id="ss-l1-pa" dir="ltr">$30</b> / a volo</span></div>
+        <form id="ss-l1-form" onsubmit="return false">
+          <label class="fld">Nome e cognome dell'ospite<input id="ss-l1-name" type="text" autocomplete="name" placeholder="Nome e cognome"></label>
+          <label class="fld">Data del volo<input id="ss-l1-date" type="date"></label>
+          <div class="step"><span>Voli</span><div class="step-c"><button type="button" data-k="flights" data-d="-1" aria-label="Meno voli">&minus;</button><output id="ss-l1-flights">1</output><button type="button" data-k="flights" data-d="1" aria-label="Più voli">+</button></div></div>
+          <div class="step"><span>Passeggeri</span><div class="step-c"><button type="button" data-k="pax" data-d="-1" aria-label="Meno passeggeri">&minus;</button><output id="ss-l1-pax">1</output><button type="button" data-k="pax" data-d="1" aria-label="Più passeggeri">+</button></div></div>
+          <p class="total">Totale <b id="ss-l1-total" dir="ltr">$30</b></p>
+          <a id="ss-l1-go" class="cta" href="#" rel="noopener">Prenota su WhatsApp</a>
+        </form>
+        <p class="note">Il prezzo è per volo, indipendentemente dal numero di passeggeri. Indica la data e confermiamo su WhatsApp.</p>
+      </section>
       <section><h2>Punti forti</h2><ul class="checks"><li>Accoglienza in terminal con cartello con il tuo nome</li><li>Accompagnamento nelle code di sicurezza, check-in e controlli passaporti</li><li>Arrivi e partenze a SSH, coordinati su WhatsApp</li></ul></section>
       <section><h2>Programma</h2><p>Il nostro addetto ti aspetta in terminal con il cartello con il tuo nome e ti accompagna in ogni coda fino alla partenza.</p></section>
       <section><h2>Cosa è incluso</h2><ul class="checks"><li>Accoglienza con cartello</li><li>Accompagnamento alle code di sicurezza, check-in e passaporti</li><li>Coordinamento su WhatsApp prima del volo</li></ul></section>
-    </div>
-    <div class="svc-panel" role="tabpanel" id="panel-vip" aria-labelledby="tab-vip" tabindex="0" hidden>
+    </section>
+    <section class="svc-panel" id="level-vip">
       <h2>VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH</h2>
       <p class="lead">Servizio aeroportuale at Sharm El-Sheikh International Airport (SSH). Tutto il Meet & Assist: accoglienza con cartello e tutte le code accompagnate. Lounge VIP con bevande e snack mentre aspetti.</p>
       <ul class="facts"><li>Prezzo: <b class="price" dir="ltr">$100</b> a volo</li><li>Dove: <b>Aeroporto di Sharm El-Sheikh (SSH)</b></li><li>Categoria: <b>Servizio aeroportuale</b></li></ul>
       <figure><img src="https://images.pexels.com/photos/38393828/pexels-photo-38393828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="VIP Plus: Meet &amp; Assist + lounge VIP all&#x27;aeroporto di SSH" width="900" height="600" loading="lazy" decoding="async"><figcaption>Foto: Pexels (foto della destinazione) · Sharm Secrets</figcaption></figure>
-      <p><a class="cta" href="https://wa.me/201033886277?text=Ciao+Sharm+Secrets%21+Vorrei+prenotare%3A+VIP+Plus%3A+Meet+%26+Assist+%2B+VIP+Lounge+at+SSH+Airport.+Data%3A+%2C+adulti%3A+%2C+bambini%3A+." rel="noopener">Prenota su WhatsApp</a></p>
-      <p class="note">Indica la data e quanti adulti e bambini. Confermiamo su WhatsApp.</p>
+      <section class="booking">
+        <div class="prices"><span><b id="ss-l2-pa" dir="ltr">$100</b> / a volo</span></div>
+        <form id="ss-l2-form" onsubmit="return false">
+          <label class="fld">Nome e cognome dell'ospite<input id="ss-l2-name" type="text" autocomplete="name" placeholder="Nome e cognome"></label>
+          <label class="fld">Data del volo<input id="ss-l2-date" type="date"></label>
+          <div class="step"><span>Voli</span><div class="step-c"><button type="button" data-k="flights" data-d="-1" aria-label="Meno voli">&minus;</button><output id="ss-l2-flights">1</output><button type="button" data-k="flights" data-d="1" aria-label="Più voli">+</button></div></div>
+          <div class="step"><span>Passeggeri</span><div class="step-c"><button type="button" data-k="pax" data-d="-1" aria-label="Meno passeggeri">&minus;</button><output id="ss-l2-pax">1</output><button type="button" data-k="pax" data-d="1" aria-label="Più passeggeri">+</button></div></div>
+          <p class="total">Totale <b id="ss-l2-total" dir="ltr">$100</b></p>
+          <a id="ss-l2-go" class="cta" href="#" rel="noopener">Prenota su WhatsApp</a>
+        </form>
+        <p class="note">Il prezzo è per volo, indipendentemente dal numero di passeggeri. Indica la data e confermiamo su WhatsApp.</p>
+      </section>
       <section><h2>Punti forti</h2><ul class="checks"><li>Tutto il Meet & Assist: accoglienza con cartello e tutte le code accompagnate</li><li>Lounge VIP con bevande e snack mentre aspetti</li><li>Arrivi e partenze a SSH, coordinati su WhatsApp</li></ul></section>
       <section><h2>Programma</h2><p>Accoglienza con il cartello con il tuo nome, accompagnamento in tutte le code e relax in lounge VIP fino all'imbarco.</p></section>
       <section><h2>Cosa è incluso</h2><ul class="checks"><li>Accoglienza con cartello</li><li>Accompagnamento in tutte le code</li><li>Accesso alla lounge VIP</li></ul></section>
-    </div>
-    <div class="svc-panel" role="tabpanel" id="panel-elite" aria-labelledby="tab-elite" tabindex="0" hidden>
+    </section>
+    <section class="svc-panel" id="level-elite">
       <h2>Servizio VIP Elite: lounge + trasferimento in rampa all'aeroporto di SSH</h2>
       <p class="lead">Servizio aeroportuale at Sharm El-Sheikh International Airport (SSH). Tutto il VIP Plus: accoglienza, code accompagnate e lounge VIP. Servizio in rampa: un bus ti porta dal gate direttamente all'aereo.</p>
       <ul class="facts"><li>Prezzo: <b class="price" dir="ltr">$150</b> a volo</li><li>Dove: <b>Aeroporto di Sharm El-Sheikh (SSH)</b></li><li>Categoria: <b>Servizio aeroportuale</b></li></ul>
       <figure><img src="https://images.unsplash.com/photo-1708165544862-c480f3d2d4f3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Servizio VIP Elite: lounge + trasferimento in rampa all&#x27;aeroporto di SSH" width="900" height="600" loading="lazy" decoding="async"><figcaption>Foto: Unsplash (foto della destinazione) · Sharm Secrets</figcaption></figure>
-      <p><a class="cta" href="https://wa.me/201033886277?text=Ciao+Sharm+Secrets%21+Vorrei+prenotare%3A+VIP+Elite+Service%3A+Lounge+%2B+Ramp+Transfer+at+SSH+Airport.+Data%3A+%2C+adulti%3A+%2C+bambini%3A+." rel="noopener">Prenota su WhatsApp</a></p>
-      <p class="note">Indica la data e quanti adulti e bambini. Confermiamo su WhatsApp.</p>
+      <section class="booking">
+        <div class="prices"><span><b id="ss-l3-pa" dir="ltr">$150</b> / a volo</span></div>
+        <form id="ss-l3-form" onsubmit="return false">
+          <label class="fld">Nome e cognome dell'ospite<input id="ss-l3-name" type="text" autocomplete="name" placeholder="Nome e cognome"></label>
+          <label class="fld">Data del volo<input id="ss-l3-date" type="date"></label>
+          <div class="step"><span>Voli</span><div class="step-c"><button type="button" data-k="flights" data-d="-1" aria-label="Meno voli">&minus;</button><output id="ss-l3-flights">1</output><button type="button" data-k="flights" data-d="1" aria-label="Più voli">+</button></div></div>
+          <div class="step"><span>Passeggeri</span><div class="step-c"><button type="button" data-k="pax" data-d="-1" aria-label="Meno passeggeri">&minus;</button><output id="ss-l3-pax">1</output><button type="button" data-k="pax" data-d="1" aria-label="Più passeggeri">+</button></div></div>
+          <p class="total">Totale <b id="ss-l3-total" dir="ltr">$150</b></p>
+          <a id="ss-l3-go" class="cta" href="#" rel="noopener">Prenota su WhatsApp</a>
+        </form>
+        <p class="note">Il prezzo è per volo, indipendentemente dal numero di passeggeri. Indica la data e confermiamo su WhatsApp.</p>
+      </section>
       <section><h2>Punti forti</h2><ul class="checks"><li>Tutto il VIP Plus: accoglienza, code accompagnate e lounge VIP</li><li>Servizio in rampa: un bus ti porta dal gate direttamente all'aereo</li><li>Il trattamento VIP completo a SSH, in arrivo e in partenza</li></ul></section>
       <section><h2>Programma</h2><p>Accoglienza con cartello, code accompagnate, lounge VIP e poi il bus in rampa dal gate alla scaletta dell'aereo.</p></section>
       <section><h2>Cosa è incluso</h2><ul class="checks"><li>Accoglienza con cartello</li><li>Accompagnamento in tutte le code</li><li>Accesso alla lounge VIP</li><li>Bus in rampa fino all'aereo</li></ul></section>
-    </div>
+    </section>
 </div>
 <p class="plain-line">Trasferimento privato da e per l'aeroporto</p>
-<noscript><style>.svc-panel[hidden]{display:block!important}</style></noscript>
 <p class="langs">Questa pagina in: <a href="/ar/airport-services.html" hreflang="ar">العربية</a><a href="/bg/airport-services.html" hreflang="bg">BG</a><a href="/ru/airport-services.html" hreflang="ru">RU</a><a href="/airport-services.html" hreflang="en">EN</a><a href="/it/airport-services.html" hreflang="it">IT</a></p>
 </main>
 <footer class="site"><div class="wrap">
@@ -309,34 +351,6 @@ footer.site p{margin:6px 0}
       if (a) { try { localStorage.setItem('ss_lang', a.getAttribute('hreflang')); } catch (err) {} }
     });
   } catch (err) {}
-})();
-</script>
-<script>
-(function(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.svc-tab'));
-  if (!tabs.length) return;
-  var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
-  function select(i, moveFocus){
-    tabs.forEach(function(t, j){
-      var on = (i === j);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      t.classList.toggle('is-on', on);
-      if (panels[j]) panels[j].hidden = !on;
-    });
-    if (moveFocus) tabs[i].focus();
-  }
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ select(i); });
-    t.addEventListener('keydown', function(e){
-      var k = e.key;
-      if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabs.length, true); }
-      else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
-      else if (k === 'Home') { e.preventDefault(); select(0, true); }
-      else if (k === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
-    });
-  });
-  select(0);
 })();
 </script>
 <script>
@@ -464,6 +478,48 @@ footer.site p{margin:6px 0}
       location.href = q ? '/it/?q=' + encodeURIComponent(q) : '/it/';
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var CFG = [{"p": "l1", "price": 30, "name": "Meet & Assist all'aeroporto di Sharm El Sheikh (SSH)"}, {"p": "l2", "price": 100, "name": "VIP Plus: Meet & Assist + lounge VIP all'aeroporto di SSH"}, {"p": "l3", "price": 150, "name": "Servizio VIP Elite: lounge + trasferimento in rampa all'aeroporto di SSH"}];
+  var CR = {USD:{s:'$',r:1},EUR:{s:'\u20ac',r:0.92},GBP:{s:'\u00a3',r:0.79},EGP:{s:'E\u00a3',r:49.5},RUB:{s:'\u20bd',r:83}};
+  var MSG = {pre:"Ciao Sharm Secrets! Vorrei prenotare: ",name:" Nome: ",date:" Data: ",fl:" Voli: ",pax:", passeggeri: ",tot:". Totale: $"};
+  var sel = document.getElementById('currency-selector');
+  function cur(){ var v = sel && sel.value; return CR[v] ? v : 'USD'; }
+  function X(k){ var d = window.SS_RATES && window.SS_RATES[k]; return d ? {s:d.symbol,r:d.rate} : (CR[k] || CR.USD); }
+  function money(n){ var k = cur(), x = X(k); return (k !== 'USD' ? '\u2248' : '') + x.s + Math.round(n * x.r).toLocaleString('en-US'); }
+  var painters = [];
+  CFG.forEach(function(c){
+    var el = function(s){ return document.getElementById('ss-' + c.p + '-' + s); };
+    var form = el('form'), go = el('go'), tot = el('total'), pa = el('pa'), ff = el('flights'), fp = el('pax');
+    if (!form || !go) return;
+    var st = {flights: 1, pax: 1};
+    function paint(){
+      ff.textContent = st.flights; fp.textContent = st.pax;
+      if (pa) pa.textContent = money(c.price);
+      var t = st.flights * c.price;
+      tot.textContent = money(t);
+      var nameEl = el('name'), dateEl = el('date');
+      var name = (nameEl && nameEl.value || '').trim(), date = (dateEl && dateEl.value || '');
+      var msg = MSG.pre + c.name + '.' + (name ? MSG.name + name + '.' : '') + (date ? MSG.date + date + '.' : '')
+        + MSG.fl + st.flights + MSG.pax + st.pax + MSG.tot + '$' + t + ' (USD).';
+      go.href = 'https://wa.me/201033886277?text=' + encodeURIComponent(msg);
+    }
+    Array.prototype.forEach.call(form.querySelectorAll('.step-c button'), function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-k'), dd = parseInt(b.getAttribute('data-d'), 10);
+        if (k === 'flights') st.flights = Math.max(1, st.flights + dd); else st.pax = Math.max(1, st.pax + dd);
+        paint();
+      });
+    });
+    ['name','date'].forEach(function(id){ var x = el(id); if (x) x.addEventListener('input', paint); });
+    painters.push(paint);
+    paint();
+  });
+  function all(){ painters.forEach(function(p){ p(); }); }
+  if (sel) sel.addEventListener('change', all);
+  window.addEventListener('ss-rates', all);
 })();
 </script>
 </body>
