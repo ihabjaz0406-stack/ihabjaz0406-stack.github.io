@@ -40,9 +40,13 @@ for lang, path in FILES.items():
         svc = by_slug[slug]
         c = svc['c'][lang]
         href = '%s%s.html' % (PREFIX[lang], slug)
-        img = ''
+        IMGSTYLE = 'width:100%%;height:170px;object-fit:cover;border-radius:10px;margin:0 0 9px;display:block'
         if svc.get('img'):
-            img = '<img src="%s" alt="%s" loading="lazy" decoding="async">' % (html.escape(svc['img']['src'], quote=True), html.escape(c['name']))
+            img = '<img src="%s" alt="%s" loading="lazy" decoding="async" style="%s">' % (
+                html.escape(svc['img']['src'], quote=True), html.escape(c['name']), IMGSTYLE)
+        else:
+            img = ('<div aria-hidden="true" style="width:100%%;height:170px;border-radius:10px;margin:0 0 9px;'
+                   'background:linear-gradient(135deg,#1A2B49,#33517d)"></div>')
         meta = META[lang].get(slug) or META[lang]['_']
         cards.append('<a class="card" href="%s">%s<p class="cat">%s</p><h3>%s</h3><p class="meta">%s</p><p class="price"><b>%s</b></p></a>'
                      % (href, img, CAT[lang][slug], html.escape(c['name']), html.escape(meta), L[lang]['on_request']))
