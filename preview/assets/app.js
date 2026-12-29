@@ -23,9 +23,13 @@
   function guestsLine(i) {
     var p = [];
     var low = function (w) { return String(w || "").toLowerCase(); };
-    if (i.adults) p.push(i.adults + " " + (low(L.adults) || "adults"));
-    if (i.children) p.push(i.children + " " + (low(L.children) || "children"));
-    if (i.infants) p.push(i.infants + " " + (low(L.infants) || "infants"));
+    var add = function (n, one, many, label) {
+      if (!n) return;
+      p.push(isRTL ? n + " " + (label || many) : n + " " + (n === 1 ? one : many));
+    };
+    add(i.adults, "adult", "adults", low(L.adults));
+    add(i.children, "child", "children", low(L.children));
+    add(i.infants, "infant", "infants", low(L.infants));
     return p.join(" · ") || (L.guests || "Guests");
   }
   function ref() {
@@ -104,6 +108,15 @@
       list.forEach(function (c) { grid.appendChild(c); });
       sortBtn.classList.toggle("on", sorted);
       applyFilters();
+    });
+  }
+
+  /* ---------- hotel later ---------- */
+  var later = $("#hotelLater"), hotelInput = $('[name="hotel"]');
+  if (later && hotelInput) {
+    later.addEventListener("change", function () {
+      hotelInput.disabled = later.checked;
+      if (later.checked) hotelInput.value = "";
     });
   }
 
