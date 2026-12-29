@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 /* Sharm Secrets rebuild - design tokens follow the measured spec (section 7). */
 :root{
   --ink:#1c1917; --ink-2:#44403c; --muted:#6b6560; --line:#e7e5e4;
@@ -33,7 +34,7 @@ small{font-size:13px;font-weight:400}
 .bw1{font-weight:700;font-size:19px;color:var(--navy);letter-spacing:-.3px}
 .bw2{font-weight:700;font-size:9.5px;color:#e2500f;text-transform:uppercase;letter-spacing:.18em;margin-top:3px}
 .nav{display:flex;gap:4px;font-size:14px;font-weight:600;color:var(--navy)}
-.menu-btn{display:none;align-items:center;gap:7px;height:38px;padding:0 13px;border:1px solid var(--line,#e6e6e4);border-radius:12px;background:#fff;cursor:pointer;font:700 13.5px "DM Sans",sans-serif;color:var(--navy)}
+.menu-btn{display:flex;align-items:center;gap:7px;height:38px;padding:0 13px;border:1px solid var(--line,#e6e6e4);border-radius:12px;background:#fff;cursor:pointer;font:700 13.5px "DM Sans",sans-serif;color:var(--navy)}
 .hdr-plan{font-size:14px;font-weight:600;color:var(--navy);padding:8px 4px;white-space:nowrap}
 .hdr-plan:hover{color:var(--coral)}
 .lang-wrap{position:relative}
