@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/logo-mark.png" type="image/png">
-<link rel="stylesheet" href="../assets/style.css?v=bb420cad">
+<link rel="stylesheet" href="../assets/style.css?v=431519ee">
 <script>window.SS={"lang": "ar", "i18n": {"from_l": "من", "per_person": "للفرد", "price_request": "السعر عند الطلب", "currency": "USD", "available": "تمام &mdash; {d} متاح!", "starting_at": "يبدأ من", "pick_date": "اختار الميعاد", "choose_option": "اختار الخيار", "per_person_c": "للفرد", "total_c": "الإجمالي", "guests": "الأفراد", "adults": "كبار", "children": "أطفال", "infants": "رضع", "selected_option": "الخيار المختار", "add_cart": "أضف للسلة", "pay_h": "تحب تدفع إزاي؟", "pay_cash": "كاش عند الوصول", "pay_cash_p": "احجز دلوقتي وادفع للمرشد كاش لما الرحلة تبدأ.", "pay_wallet": "تحويل على محفظة إلكترونية", "pay_wallet_p": "حوّل المبلغ على واحدة من محافظنا وابعتلنا صورة التحويل على واتساب. بنأكد الحجز أول ما توصل.", "wallet_hold": "حجزك محفوظ لحد ما نأكد التحويل.", "date": "الميعاد", "option": "الخيار", "guests_l": "الأفراد", "lookup_l": "رقم الحجز", "lookup_btn": "اعرف حجزي", "lookup_bad": "الرقم ده مش شكله رقم حجز. الشكل بيكون SS-4K7P2M.", "lookup_none": "مفيش حجز بالرقم ده. راجع الحروف والأرقام، أو كلّمنا على واتساب وبنلاقيه.", "pay_method": "طريقة الدفع", "pay_state": "حالة الدفع", "unpaid": "مستني التأكيد", "paid": "متأكد", "status": "الحالة", "requested": "طلب", "confirmed_s": "مؤكد", "first": "الاسم الأول", "last": "اسم العائلة", "phone": "الموبايل (واتساب)", "email": "الإيميل (اختياري)", "hotel": "الفندق / مكان الاستلام", "room": "رقم الأوضة (اختياري)", "notes": "أي حاجة محتاجين نعرفها", "terms_line": "بالحجز إنت موافق على الشروط.", "marketing": "ابعتلي أفكار رحلات وعروض (اختياري).", "confirm": "أكد واحجز", "total": "الإجمالي", "subtotal": "المجموع", "remove": "حذف", "cart_empty": "السلة فاضية.", "ref_l": "رقم حجزك", "done_h": "وصلنا حجزك", "next1": "بنأكد حجزك على واتساب.", "next2": "لو اخترت تحويل المحفظة، ابعتلنا صورة التحويل ومعاها رقم الحجز.", "next3": "قبل الرحلة بيوم بنبعتلك ميعاد الاستلام بالظبط.", "wa_send": "ابعت على واتساب", "view_booking": "شوف الحجز", "confirm_n": "أكد واحجز ({n})"}, "wallets": [{"name_en": "Vodafone Cash", "name_ar": "فودافون كاش", "number": null}, {"name_en": "Etisalat Cash", "name_ar": "اتصالات كاش", "number": null}, {"name_en": "Orange Cash", "name_ar": "أورنج كاش", "number": null}, {"name_en": "WE Pay", "name_ar": "WE باي", "number": null}], "whatsapp": "201033886277", "brand": "شارم سيكريت"};</script></head>
 <body data-lang="ar">
 <header class="hdr">
@@ -18,18 +18,48 @@
 <a class="brand" href="index.html" aria-label="Sharm Secrets">
 <img class="brand-mark" src="../assets/logo-mark-2x.webp" srcset="../assets/logo-mark-2x.webp 2x, ../assets/logo-mark.webp 3x" alt="" width="48" height="34" decoding="async">
 <span class="brand-word"><span class="bw1">Sharm</span><span class="bw2">Secrets</span></span></a>
-<button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="sitenav" aria-label="الرحلات"><span></span><span></span><span></span></button>
-<nav class="nav" id="sitenav">
-<a href="index.html" class="">الرحلات</a>
-<a href="airport-services.html" class="">خدمات المطار</a>
-<a href="transportation.html" class="">المواصلات</a>
-<a href="lookup.html" class="">اعرف حجزك</a>
-</nav>
+<button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="sitemega"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-btn-t">الوجهات</span></button>
+<a class="hdr-plan" href="transportation.html">خطط رحلتك</a>
 <div class="hdr-right">
-<button class="pill" type="button" data-search-open><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button>
-<a class="pill" href="../en/cart.html">English</a>
-<span class="pill pill-static">USD</span>
+<div class="lang-wrap">
+<button class="pill lang-btn" type="button" data-lang-btn aria-expanded="false" aria-controls="langmenu"><span>AR</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="lang-menu" id="langmenu" hidden><a class="lang-item" href="../en/cart.html" hreflang="en"><b>English</b><span>EN</span></a><a class="lang-item" href="../de/cart.html" hreflang="de"><b>Deutsch</b><span>DE</span></a><span class="lang-item soon"><b>Français</b><span>FR</span></span><span class="lang-item soon"><b>Italiano</b><span>IT</span></span><span class="lang-item soon"><b>Nederlands</b><span>NL</span></span><span class="lang-item soon"><b>Español</b><span>ES</span></span><span class="lang-item soon"><b>Polski</b><span>PL</span></span><span class="lang-item soon"><b>Türkçe</b><span>TR</span></span><span class="lang-item soon"><b>Română</b><span>RO</span></span><span class="lang-item soon"><b>Русский</b><span>RU</span></span><a class="lang-item on" href="#" aria-current="true"><b>العربية</b><span>AR</span></a><span class="lang-item soon"><b>中文</b><span>ZH</span></span><span class="lang-item soon"><b>हिन्दी</b><span>HI</span></span><span class="lang-item soon"><b>Български</b><span>BG</span></span><span class="lang-item soon"><b>Čeština</b><span>CS</span></span><span class="lang-item soon"><b>Dansk</b><span>DA</span></span><span class="lang-item soon"><b>Ελληνικά</b><span>EL</span></span><span class="lang-item soon"><b>Eesti</b><span>ET</span></span><span class="lang-item soon"><b>Suomi</b><span>FI</span></span><span class="lang-item soon"><b>Magyar</b><span>HU</span></span><span class="lang-item soon"><b>日本語</b><span>JA</span></span><span class="lang-item soon"><b>한국어</b><span>KO</span></span><span class="lang-item soon"><b>Lietuvių</b><span>LT</span></span><span class="lang-item soon"><b>Latviešu</b><span>LV</span></span><span class="lang-item soon"><b>Norsk</b><span>NO</span></span><span class="lang-item soon"><b>Português</b><span>PT</span></span><span class="lang-item soon"><b>Slovenčina</b><span>SK</span></span><span class="lang-item soon"><b>Srpski</b><span>SR</span></span><span class="lang-item soon"><b>Svenska</b><span>SV</span></span></div>
+</div>
+<a class="pill pill-static" href="index.html">USD</a>
 <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg><span class="badge" data-cart-count>0</span></a>
+<a class="icon-btn" href="lookup.html" aria-label="اعرف حجزك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg></a>
+</div>
+</div>
+<div class="mega" id="sitemega" hidden>
+<div class="mega-in">
+<div class="mega-col mega-left">
+<p class="mega-h">الوجهات</p>
+<a class="mega-row" href="index.html?cat=%D8%B3%D9%86%D9%88%D8%B1%D9%83%D9%84%20%D9%88%D8%BA%D9%88%D8%B5"><span class="mega-dot"></span><span>سنوركل وغوص</span><b>1</b></a><a class="mega-row" href="index.html?cat=%D8%B3%D9%81%D8%A7%D8%B1%D9%8A%20%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1"><span class="mega-dot"></span><span>سفاري صحراء</span><b>3</b></a><a class="mega-row" href="index.html?cat=%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D9%88%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE"><span class="mega-dot"></span><span>ثقافة وتاريخ</span><b>1</b></a><a class="mega-row" href="index.html?cat=%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%81%D8%A7%D8%AE%D8%B1%D8%A9"><span class="mega-dot"></span><span>رحلات فاخرة</span><b>1</b></a><a class="mega-row" href="index.html?cat=%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%8A%D9%88%D9%85%D9%8A%D8%A9"><span class="mega-dot"></span><span>رحلات يومية</span><b>4</b></a><a class="mega-row" href="index.html?cat=%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A7%D8%AA"><span class="mega-dot"></span><span>مواصلات</span><b>1</b></a>
+<p class="mega-h">المطار والتوصيل</p>
+<a class="mega-row" href="airport-services.html"><span class="mega-dot"></span><span>خدمات المطار</span></a>
+<a class="mega-row" href="transportation.html"><span class="mega-dot"></span><span>المواصلات</span></a>
+</div>
+<div class="mega-col mega-mid">
+<a class="mega-hero" href="index.html"><span class="mega-hero-k">شرم الشيخ</span><b>رحلات شرم الشيخ وأماكن تزورها</b><span class="mega-hero-go">اكتشف رحلات شرم الشيخ</span></a>
+<div class="mega-mid-head"><b>الأكثر حجزًا في شرم الشيخ</b><a href="index.html">شوف الكل</a></div>
+<div class="mega-cards"><a class="mega-card" href="trips/ras-mohamed-white-island-snorkeling.html"><span class="mega-card-t">رأس محمد وجزيرة وايت آيلاند بالسنوركل مع الغداء</span><span class="mega-card-p"><span class="price-slot">السعر عند الطلب</span></span></a><a class="mega-card" href="trips/quad-camel-bedouin-dinner-stargazing.html"><span class="mega-card-t">سفاري 5 في 1: كواد وكامل وعشاء بدوي ورصد نجوم</span><span class="mega-card-p"><span class="price-slot">السعر عند الطلب</span></span></a><a class="mega-card" href="trips/ras-mohammed-vip-yacht-cruise.html"><span class="mega-card-t">رحلة يخت VIP في رأس محمد مع غداء مشويات بحري</span><span class="mega-card-p"><span class="price-slot">السعر عند الطلب</span></span></a></div>
+<a class="btn-primary mega-cta" href="index.html">اكتشف رحلات شرم الشيخ</a>
+</div>
+<div class="mega-col mega-right">
+<p class="mega-h">تصنيفات الرحلات</p>
+<div class="mega-tiles"><a class="mega-tile" href="index.html?cat=%D8%B3%D9%86%D9%88%D8%B1%D9%83%D9%84%20%D9%88%D8%BA%D9%88%D8%B5"><span>سنوركل وغوص</span></a><a class="mega-tile" href="index.html?cat=%D8%B3%D9%81%D8%A7%D8%B1%D9%8A%20%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1"><span>سفاري صحراء</span></a><a class="mega-tile" href="index.html?cat=%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D9%88%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE"><span>ثقافة وتاريخ</span></a><a class="mega-tile" href="index.html?cat=%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%81%D8%A7%D8%AE%D8%B1%D8%A9"><span>رحلات فاخرة</span></a><a class="mega-tile" href="index.html?cat=%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D9%8A%D9%88%D9%85%D9%8A%D8%A9"><span>رحلات يومية</span></a><a class="mega-tile" href="index.html?cat=%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A7%D8%AA"><span>مواصلات</span></a></div>
+<div class="mega-hotel">
+<b>رحلات من فندقك</b>
+<form data-hotel-form><input id="megaHotel" placeholder="اسم فندقك" autocomplete="off"><button type="submit">دور</button></form>
+<p class="mega-hotel-msg" hidden></p>
+</div>
+</div>
+</div>
+<div class="mega-strip">
+<a href="index.html#reviews">التقييمات</a>
+<a href="https://wa.me/201033886277">كلمنا</a>
+<a href="lookup.html">إدارة الحجز</a>
+<a class="mega-strip-end" href="index.html">كل الرحلات</a>
 </div>
 </div>
 </header><main class="wrap narrow">
@@ -56,6 +86,6 @@
 <div class="ftr-bot"><span>&copy; 2026 شارم سيكريت. كل الحقوق محفوظة.</span><span>كاش أو محفظة إلكترونية. بدون كارت.</span></div>
 </div>
 </footer>
-<script src="../assets/store.js?v=bb420cad"></script>
-<script src="../assets/app.js?v=bb420cad"></script>
+<script src="../assets/store.js?v=431519ee"></script>
+<script src="../assets/app.js?v=431519ee"></script>
 </body></html>

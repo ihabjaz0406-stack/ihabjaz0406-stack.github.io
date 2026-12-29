@@ -40,19 +40,51 @@
     return "SS-" + s;
   }
 
-  /* ---------- mobile menu ---------- */
-  var menuBtn = $("[data-menu]"), navEl = $("#sitenav") || $(".nav");
-  if (menuBtn && navEl) {
+  /* ---------- header: destinations mega menu + language menu ---------- */
+  var menuBtn = $("[data-menu]"), megaEl = $("#sitemega");
+  var langBtn = $("[data-lang-btn]"), langMenu = $("#langmenu");
+  function closeMenus() {
+    if (megaEl) megaEl.hidden = true;
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    if (langMenu) langMenu.hidden = true;
+    if (langBtn) langBtn.setAttribute("aria-expanded", "false");
+  }
+  if (menuBtn && megaEl) {
     menuBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      var open = navEl.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      var willOpen = megaEl.hidden;
+      closeMenus();
+      megaEl.hidden = !willOpen;
+      menuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });
-    $$("a", navEl).forEach(function (a) { a.addEventListener("click", function () { navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }); });
-    document.addEventListener("click", function (e) {
-      if (!navEl.classList.contains("open")) return;
-      if (navEl.contains(e.target) || menuBtn.contains(e.target)) return;
-      navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+  }
+  if (langBtn && langMenu) {
+    langBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = langMenu.hidden;
+      closeMenus();
+      langMenu.hidden = !willOpen;
+      langBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (megaEl && !megaEl.hidden && !megaEl.contains(e.target) && menuBtn && !menuBtn.contains(e.target)) closeMenus();
+    if (langMenu && !langMenu.hidden && !langMenu.contains(e.target) && langBtn && !langBtn.contains(e.target)) closeMenus();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+
+  /* ---------- hotel search in the mega menu ---------- */
+  var hotelForm = $("[data-hotel-form]"), megaHotel = $("#megaHotel"), hotelMsg = $(".mega-hotel-msg");
+  if (hotelForm && megaHotel) {
+    hotelForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = (megaHotel.value || "").trim();
+      if (!v) { megaHotel.focus(); return; }
+      try { localStorage.setItem("ss_hotel_v1", v); } catch (err) {}
+      if (hotelMsg) {
+        hotelMsg.hidden = false;
+        hotelMsg.textContent = (L.hotel_saved || "Saved: we will use {h} as your pickup point at checkout.").replace("{h}", v);
+      }
     });
   }
 
@@ -97,6 +129,12 @@
       $$("[data-filter]").forEach(function (c2) { c2.classList.remove("on"); });
       applyFilters();
     });
+    var qcat = new URLSearchParams(location.search).get("cat");
+    if (qcat) {
+      activeCat = qcat;
+      $$("[data-filter]").forEach(function (c2) { c2.classList.toggle("on", c2.getAttribute("data-filter") === qcat); });
+      applyFilters();
+    }
     var sortBtn = $("[data-sort]"), sorted = false;
     if (sortBtn) sortBtn.addEventListener("click", function () {
       sorted = !sorted;
@@ -266,6 +304,8 @@
     $("#confirmBtn").addEventListener("click", function () {
       var f = guestForm;
       var pay = (f.querySelector("[data-pay]:checked") || {}).value;
+      var hf = f.querySelector('[name="hotel"]');
+      if (hf && !hf.value) { try { var hv = localStorage.getItem("ss_hotel_v1"); if (hv) hf.value = hv; } catch (err) {} }
       var first = f.querySelector('[name="first"]'), last = f.querySelector('[name="last"]');
       if (!first.value.trim() || !last.value.trim()) { first.focus(); first.style.borderColor = "#b91c1c"; return; }
       if (!pay) { $$(".pay")[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
