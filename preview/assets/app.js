@@ -112,13 +112,22 @@
   }
 
   /* ---------- hotel later ---------- */
-  var later = $("#hotelLater"), hotelInput = $('[name="hotel"]');
+  var later = $("#hotelLater"), hotelInput = $("#hotel");
   if (later && hotelInput) {
     later.addEventListener("change", function () {
       hotelInput.disabled = later.checked;
       if (later.checked) hotelInput.value = "";
     });
   }
+
+  /* ---------- trip page tabs ---------- */
+  $$("[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var target = document.getElementById(b.getAttribute("data-tab"));
+      $$("[data-tab]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   /* ---------- trip page ---------- */
   var trip = SS.trip;

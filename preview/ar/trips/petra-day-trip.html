@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=451a64e0">
+<link rel="stylesheet" href="../../assets/style.css?v=e44610e4">
 <script>window.SS={"lang": "ar", "i18n": {"from_l": "من", "per_person": "للفرد", "price_request": "السعر عند الطلب", "currency": "USD", "available": "تمام &mdash; {d} متاح!", "starting_at": "يبدأ من", "pick_date": "اختار الميعاد", "choose_option": "اختار الخيار", "per_person_c": "للفرد", "total_c": "الإجمالي", "guests": "الأفراد", "adults": "كبار", "children": "أطفال", "infants": "رضع", "selected_option": "الخيار المختار", "add_cart": "أضف للسلة", "pay_h": "تحب تدفع إزاي؟", "pay_cash": "كاش عند الوصول", "pay_cash_p": "احجز دلوقتي وادفع للمرشد كاش لما الرحلة تبدأ.", "pay_wallet": "تحويل على محفظة إلكترونية", "pay_wallet_p": "حوّل المبلغ على واحدة من محافظنا وابعتلنا صورة التحويل على واتساب. بنأكد الحجز أول ما توصل.", "wallet_hold": "حجزك محفوظ لحد ما نأكد التحويل.", "date": "الميعاد", "option": "الخيار", "guests_l": "الأفراد", "lookup_l": "رقم الحجز", "lookup_btn": "اعرف حجزي", "lookup_bad": "الرقم ده مش شكله رقم حجز. الشكل بيكون SS-4K7P2M.", "lookup_none": "مفيش حجز بالرقم ده. راجع الحروف والأرقام، أو كلّمنا على واتساب وبنلاقيه.", "pay_method": "طريقة الدفع", "pay_state": "حالة الدفع", "unpaid": "مستني التأكيد", "paid": "متأكد", "status": "الحالة", "requested": "طلب", "confirmed_s": "مؤكد", "first": "الاسم الأول", "last": "اسم العائلة", "phone": "الموبايل (واتساب)", "email": "الإيميل (اختياري)", "hotel": "الفندق / مكان الاستلام", "room": "رقم الأوضة (اختياري)", "notes": "أي حاجة محتاجين نعرفها", "terms_line": "بالحجز إنت موافق على الشروط.", "marketing": "ابعتلي أفكار رحلات وعروض (اختياري).", "confirm": "أكد واحجز", "total": "الإجمالي", "subtotal": "المجموع", "remove": "حذف", "cart_empty": "السلة فاضية.", "ref_l": "رقم حجزك", "done_h": "وصلنا حجزك", "next1": "بنأكد حجزك على واتساب.", "next2": "لو اخترت تحويل المحفظة، ابعتلنا صورة التحويل ومعاها رقم الحجز.", "next3": "قبل الرحلة بيوم بنبعتلك ميعاد الاستلام بالظبط.", "wa_send": "ابعت على واتساب", "view_booking": "شوف الحجز", "confirm_n": "أكد واحجز ({n})"}, "wallets": [{"name_en": "Vodafone Cash", "name_ar": "فودافون كاش", "number": null}, {"name_en": "Etisalat Cash", "name_ar": "اتصالات كاش", "number": null}, {"name_en": "Orange Cash", "name_ar": "أورنج كاش", "number": null}, {"name_en": "WE Pay", "name_ar": "WE باي", "number": null}], "whatsapp": "201033886277", "brand": "شارم سيكريت", "trip": {"slug": "petra-day-trip", "name_en": "Petra Day Trip by Ferry", "name_ar": "رحلة البتراء بالعبارة", "duration_en": "Full day", "duration_ar": "يوم كامل", "price_from": null, "private_option": false, "pickup_en": "Early pickup from your hotel for the ferry.", "pickup_ar": "استلام بدري من فندقك للعبارة."}};</script></head>
 <body data-lang="ar">
 <header class="hdr">
@@ -34,7 +34,7 @@
 </header>
 <main class="wrap trip">
 <nav class="crumb"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html">الرحلات</a><span>/</span><span>رحلة البتراء بالعبارة</span></nav>
-<div class="gal"><div class="ph ph-gal-big"><span>Trip photo 536x396</span></div><div class="gal-sm"><div class="ph ph-gal-sm"><span>264x194</span></div><div class="ph ph-gal-sm"><span>264x194</span></div><div class="ph ph-gal-sm"><span>264x194</span></div><div class="ph ph-gal-sm"><span>264x194</span></div></div></div>
+<div class="gal" id="tripTop"><div class="ph ph-gal-big"><span>Trip photo 536x396</span></div><div class="gal-sm"><div class="ph ph-gal-sm"><span>264x194</span></div><div class="ph ph-gal-sm"><span>264x194</span></div><div class="ph ph-gal-sm"><span>264x194</span></div><div class="ph ph-gal-sm"><span>264x194</span></div></div></div>
 <div class="trip-head">
 <p class="eyebrow">رحلات يومية</p>
 <h1>رحلة البتراء بالعبارة</h1>
@@ -49,15 +49,15 @@
 
 <div class="trip-cols">
 <div class="trip-main">
-<section class="panel before">
+<section class="panel before" id="before">
 <h3>قبل ما تحجز</h3>
 <div class="brow"><span class="bl"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>يشمل</span><ul><li>الاستلام والتوصيل من الفندق في شرم</li><li>تذكرة العبارة</li><li>تذكرة دخول البتراء</li><li>مرشد في البتراء</li><li>الغداء</li></ul></div>
 <div class="brow"><span class="bl"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>مش شامل</span><ul><li>رسوم تأشيرة الأردن إن وجدت</li><li>المشروبات</li><li>الإكراميات</li></ul></div>
 <div class="brow"><span class="bl">الاستلام</span><p>استلام بدري من فندقك للعبارة.</p></div>
 </section>
 
-<section class="tabs">
-<div class="tabbar"><button class="on">نظرة عامة</button><button>أهم الحاجات</button><button>يشمل</button><button>اعرف قبل ما تروح</button></div>
+<section class="tabs" id="tabsBlock">
+<div class="tabbar"><button class="on" type="button" data-tab="tripTop">نظرة عامة</button><button type="button" data-tab="tabsBlock">أهم الحاجات</button><button type="button" data-tab="before">يشمل</button><button type="button" data-tab="pickupBox">اعرف قبل ما تروح</button></div>
 <p>يوم كامل من شرم للبتراء في الأردن: عبارة عبر خليج العقبة، وبعدها المدينة الوردية مع مرشد.</p>
 <p>بلد تاني وألف سنة تانية في نفس اليوم.</p>
 </section>
@@ -67,8 +67,8 @@
 <p class="sub">يوم واحد لكل رحلة. السعر واحد في كل يوم بنشتغل فيه.</p>
 <div class="avail" id="avail" hidden></div>
 <div class="cal" id="cal"></div>
-<div class="gl-row"><span>لغة المرشد</span><b>العربية</b><button class="link" type="button">تغيير</button></div>
-<div class="pickup-box">
+<div class="gl-row"><span>لغة المرشد</span><b>العربية</b></div>
+<div class="pickup-box" id="pickupBox">
 <h4>الاستلام من فندقك</h4>
 <input class="inp" id="hotel" placeholder="اكتب اسم فندقك">
 <label class="check"><input type="checkbox" id="hotelLater"> هبعتلكم بيانات الفندق بعدين</label>
@@ -228,7 +228,7 @@
 <span class="price-slot">السعر عند الطلب</span>
 <p class="bc-pp">/ للفرد</p>
 <button class="btn-primary" type="button" data-go="option">اختار الخيار</button>
-<button class="btn-ghost" type="button">أضف للسلة</button>
+<button class="btn-ghost" type="button" data-go="add">أضف للسلة</button>
 </div>
 <div class="bc-state" data-state="c" hidden>
 <div class="bc-split"><div><span>للفرد</span><b data-bc-pp>-</b></div><div><span>الإجمالي</span><b data-bc-total>-</b></div></div>
@@ -259,6 +259,6 @@
 <div class="ftr-bot"><span>&copy; 2026 شارم سيكريت. كل الحقوق محفوظة.</span><span>كاش أو محفظة إلكترونية. بدون كارت.</span></div>
 </div>
 </footer>
-<script src="../../assets/store.js?v=451a64e0"></script>
-<script src="../../assets/app.js?v=451a64e0"></script>
+<script src="../../assets/store.js?v=e44610e4"></script>
+<script src="../../assets/app.js?v=e44610e4"></script>
 </body></html>
