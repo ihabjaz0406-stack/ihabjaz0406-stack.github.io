@@ -22,9 +22,10 @@
   }
   function guestsLine(i) {
     var p = [];
-    if (i.adults) p.push(i.adults + " " + (L.adults || "adults"));
-    if (i.children) p.push(i.children + " " + (L.children || "children"));
-    if (i.infants) p.push(i.infants + " " + (L.infants || "infants"));
+    var low = function (w) { return String(w || "").toLowerCase(); };
+    if (i.adults) p.push(i.adults + " " + (low(L.adults) || "adults"));
+    if (i.children) p.push(i.children + " " + (low(L.children) || "children"));
+    if (i.infants) p.push(i.infants + " " + (low(L.infants) || "infants"));
     return p.join(" · ") || (L.guests || "Guests");
   }
   function ref() {
@@ -273,7 +274,7 @@
     refEl.textContent = r || "SS------";
     var lines = [];
     if (b) {
-      b.items.forEach(function (i) { lines.push("• " + i.name + " — " + fmtDate(i.date) + " — " + i.adults + "+" + i.children + "+" + i.infants); });
+      b.items.forEach(function (i) { lines.push("• " + i.name + " — " + fmtDate(i.date) + " — " + guestsLine(i)); });
       lines.push((L.pay_method || "Payment") + ": " + (b.payment_method === "cash" ? (L.pay_cash || "Cash on arrival") : (L.pay_wallet || "Mobile wallet")));
       lines.push((L.total || "Total") + ": " + (b.total ? "$" + b.total.toFixed(2) : (L.price_request || "Price on request")));
     }
