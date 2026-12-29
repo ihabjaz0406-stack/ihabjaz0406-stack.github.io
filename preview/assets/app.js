@@ -225,7 +225,7 @@
         $("[data-bc-pp]").textContent = money(trip.price_from);
         $("[data-bc-total]").textContent = money(total());
         $("[data-bc-guests]").textContent = guestsText();
-        $("[data-bc-opt]").textContent = state.option === "private" ? (isRTL ? "رحلة خاصة" : "Private trip") : (isRTL ? "مجموعة مشتركة" : "Shared group");
+        $("[data-bc-opt]").textContent = state.option === "private" ? (L.opt_private || "Private trip") : (L.opt_shared || "Shared group");
         $("[data-bc-detail]").textContent = (L.price_details || "Price details") + ": " + (state.adults || 0) + " x " + money(trip.price_from);
       }
     }
@@ -294,7 +294,7 @@
     var items = readCart();
     var coItems = $("#coItems");
     coItems.innerHTML = items.map(function (i) {
-      return '<div class="line-m" style="margin-bottom:6px"><b>' + i.name + "</b><br>" + fmtDate(i.date) + " · " + (i.option === "private" ? (isRTL ? "رحلة خاصة" : "Private trip") : (isRTL ? "مجموعة مشتركة" : "Shared group")) + " · " + guestsLine(i) + "</div>";
+      return '<div class="line-m" style="margin-bottom:6px"><b>' + i.name + "</b><br>" + fmtDate(i.date) + " · " + (i.option === "private" ? (L.opt_private || "Private trip") : (L.opt_shared || "Shared group")) + " · " + guestsLine(i) + "</div>";
     }).join("");
     var sum = items.reduce(function (a, i) { return a + (i.price == null ? 0 : i.price * (i.adults + i.children * 0.5)); }, 0);
     $("#coTotal").textContent = items.some(function (i) { return i.price == null; }) && !sum ? money(null) : "$" + sum.toFixed(2);
@@ -368,7 +368,7 @@
       msgEl.hidden = true;
       res.innerHTML = '<div class="panel"><p class="bc-lbl">' + (L.ref_l || "Booking reference") + "</p><p class=\"ref\">" + b.reference + "</p>" +
         b.items.map(function (i) {
-          return "<p><b>" + i.name + "</b><br>" + fmtDate(i.date) + " · " + (i.option === "private" ? (isRTL ? "رحلة خاصة" : "Private trip") : (isRTL ? "مجموعة مشتركة" : "Shared group")) + " · " + guestsLine(i) + "</p>";
+          return "<p><b>" + i.name + "</b><br>" + fmtDate(i.date) + " · " + (i.option === "private" ? (L.opt_private || "Private trip") : (L.opt_shared || "Shared group")) + " · " + guestsLine(i) + "</p>";
         }).join("") +
         "<p>" + (L.pay_method || "Payment") + ": " + (b.payment_method === "cash" ? (L.pay_cash || "Cash on arrival") : (L.pay_wallet || "Mobile wallet")) + "</p>" +
         "<p>" + (L.pay_state || "Payment status") + ": " + (b.payment_state === "paid" ? (L.paid || "Confirmed") : (L.unpaid || "Waiting for confirmation")) + "</p>" +
