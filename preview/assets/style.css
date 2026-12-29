@@ -85,6 +85,7 @@ small{font-size:13px;font-weight:400}
 .menu-btn .car{display:block;opacity:.55;transition:transform .18s}
 .menu-btn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .pill-static{cursor:default}
+.chip{white-space:nowrap;flex:none}
 .chip.on{background:var(--navy);color:#fff}
 .nav a{padding:8px 11px;border-radius:999px}
 .nav a:hover{background:#f4f4f3}
